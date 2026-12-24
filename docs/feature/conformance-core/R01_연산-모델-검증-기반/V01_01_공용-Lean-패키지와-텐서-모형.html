@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_01 공용 Lean 패키지와 텐서 모형</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  figure { margin: 12px 0; }
+  figure img { max-width: 100%; border: 1px solid #d9dee4; }
+  figcaption { font-size: 13px; color: #52606d; }
+</style>
+</head>
+<body>
+
+<h1>V01_01 공용 Lean 패키지와 텐서 모형</h1>
+
+<div class="summary">
+  <p><strong>공용 패키지와 텐서 모형의 수용 기준 7개가 모두 통과했다. 2차에서는 <code>R01-A1</code>·<code>R01-A2</code>를 다시 확인했고 나머지 5개는 1차 판정 그대로다.</strong></p>
+  <p class="counts"><span class="pass">통과 7</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_01</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-24</td></tr>
+  <tr><th>확인한 커밋</th><td>20ffc95 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>2</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A1</td><td>이 스펙 <code>lean/</code>의 모든 모듈과 실행 파일이 공용 패키지를 가져다 쓴 채 오류와 경고 없이 빌드된다.</td><td class="pass">통과</td><td>2차: 두 빌드 폴더를 지우고 <code>lake build</code>를 돌려 종료 0, <code>warning:</code>·<code>error:</code> 줄 0이었다. 연결 검사는 종료 0에 <code>link ok</code> 두 줄, 빠진 모듈은 0개였다.</td></tr>
+  <tr><td>R01-A2</td><td>공용 패키지가 내놓는 정의가 이 스펙 <code>lean/</code>에 따로 있지 않다.</td><td class="pass">통과</td><td>2차: "겹친 정의" 명령이 <code>hits=0 folder=False</code>를 냈고, 지운 정의 <code>showBits</code>는 <code>.lean</code> 파일에 0건이었다.</td></tr>
+  <tr><td>R01-A3</td><td>모양마다 정한 원소 수가 올바른 색인의 개수와 같고, 원소가 없는 모양은 0개, 0차원은 1개다.</td><td class="pass">통과</td><td><code>Tests/Shape.lean</code>이 태스크의 코드와 같고 빌드가 통과했다. 네 정리의 공리가 허용한 셋 안에 있었다.</td></tr>
+  <tr><td>R01-A4</td><td><code>R01-R3</code>과 같은 이름의 정리가 이 스펙이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>정리 문장이 태스크의 것과 같고 빌드가 통과했다. 공리는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>였다.</td></tr>
+  <tr><td>R01-A5</td><td>보폭이 양수, 0, 음수인 배치 모두에서 올바른 색인마다 나온 위치가 <code>C00-E3</code>의 불변 조건과 같다.</td><td class="pass">통과</td><td>정리 <code>layoutPosition_eq</code>와 <code>#guard</code> 다섯 줄이 있고 빌드가 통과했다. 공리는 <code>propext</code>, <code>Classical.choice</code>였다.</td></tr>
+  <tr><td>R01-A17</td><td>네 비트 폭마다, 폭의 모든 자리가 쓰인 값과 원소가 없는 텐서·0차원 텐서를 포함해, 적었다 읽은 텐서가 처음과 같다.</td><td class="pass">통과</td><td><code>Tests/TensorText.lean</code>이 태스크의 코드와 같고 빌드가 통과해 왕복 <code>#guard</code> 14개가 모두 참이었다.</td></tr>
+  <tr><td>R01-A18</td><td>적은 글이 <code>C00-E5</code>의 모양이고, 그 모양이 아닌 글은 텐서로 읽히지 않는다.</td><td class="pass">통과</td><td>같은 빌드에서 글 모양 <code>#guard</code> 6개와 거부 <code>#guard</code> 4개(틀린 글 23개 묶음 포함)가 모두 참이었다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A1</b> 공용 패키지를 쓴 전체 빌드</summary>
+  <p>이 스펙 <code>lean/.lake/build</code>와 최상위 <code>lean/.lake/build</code>를 지운 것을 확인한 뒤 <code>lake build</code>를 돌렸다. 종료 0, 문제 줄 0이었다.</p>
+  <p><code>lake env lean Check\R01R18.lean</code>은 종료 0이고 <code>link ok</code> 두 줄만 냈다. "빠진 모듈" 명령은 <code>unbuilt=0</code>이었다.</p>
+  <p><code>lakefile.toml</code>의 <code>lean_lib</code> 넷(<code>Theorems</code>, <code>F32Add</code>, <code>Conformance</code>, <code>Tests</code>)과 <code>lean_exe</code> 넷(<code>oracle-R01-R18</code>, <code>compare-f32-add</code>, <code>diagnose-R01-R18</code>, <code>diagnose-sample</code>)이 모두 <code>defaultTargets</code>에 있고 <code>path = "../../../../../lean"</code>이 있다. <code>.lake/packages</code> 폴더는 생기지 않았다.</p>
+</details>
+<details>
+  <summary><b>R01-A2</b> 겹친 정의 없음</summary>
+  <p>이 스펙 <code>lean/</code>의 모든 <code>.lean</code> 파일(<code>.lake</code> 제외)에서 공용 패키지의 정의 이름과 <code>namespace ArcModel</code>을 찾았다. 맞는 줄이 0건이고 <code>ArcModel</code> 폴더가 없다.</p>
+  <p>"겹친 정의" 명령의 이름 목록은 공용 패키지의 일부 이름만 담는다. <code>showWord</code>는 목록에 없어, 공용 <code>showWord</code>와 같은 일을 하던 <code>showBits</code>를 이 명령은 잡지 못했다(구현 후 검토에서 드러남). 2차에서는 이 스펙과 공용 패키지의 <code>.lean</code> 파일에서 <code>showBits</code>를 따로 찾아 0건이었다.</p>
+</details>
+<details>
+  <summary><b>R01-A3</b> 원소 수와 올바른 색인</summary>
+  <p><code>Tests/Shape.lean</code>을 태스크의 코드와 견줘 줄 끝 말고 다른 것이 없었다. <code>lake build Tests.Shape</code>는 종료 0, 문제 줄 0이었다.</p>
+  <p><code>#print axioms</code>: <code>elementCount_scalar</code>, <code>elementCount_empty</code>는 공리 없음, <code>inBounds_iff</code>, <code>inBounds_count</code>는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>였다.</p>
+</details>
+<details>
+  <summary><b>R01-A4</b> 정리 «R01-R3»</summary>
+  <p><code>Theorems/R01R3.lean</code>의 문장을 태스크의 코드와 견줬다. <code>lake build Theorems.R01R3</code>은 종료 0, 문제 줄 0이었고 <code>sorryAx</code>는 없었다.</p>
+</details>
+<details>
+  <summary><b>R01-A5</b> 보폭 배치의 위치</summary>
+  <p><code>Tests/Layout.lean</code>의 정리 문장과 <code>#guard</code> 다섯 줄이 태스크의 것과 같았다(증명은 <code>rfl</code>). <code>lake build Tests.Layout</code>은 종료 0, 문제 줄 0이었다.</p>
+</details>
+<details>
+  <summary><b>R01-A17</b> 글 모양의 왕복</summary>
+  <p><code>Tests/TensorText.lean</code>을 태스크의 코드와 견줘 줄 끝 말고 다른 것이 없었다. <code>lake build Tests.TensorText</code>는 종료 0, 문제 줄 0이었다.</p>
+</details>
+<details>
+  <summary><b>R01-A18</b> 글 모양과 거부</summary>
+  <p><code>R01-A17</code>과 같은 파일, 같은 빌드다. <code>#guard</code> 하나라도 거짓이면 빌드가 실패한다.</p>
+</details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows 11, PowerShell 7.7.1, Lean·Lake 4.37.1(도구 문서 <code>lean-4.37.1</code>)과 공용 Mathlib v4.37.1(도구 문서 <code>mathlib-4.37.1</code>)로 태스크의 공통 준비를 그대로 돌렸다.</li>
+    <li>저장소의 코드와 설정은 고치지 않았다. 검증 순서가 만드는 빌드 결과(<code>.lake/</code>, <code>adapters/opencl/build/</code>)는 git이 추적하지 않는 곳에 남는다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>1차(2026-12-24): 통과 7, 미달 0, 미확인 0. 2차에서 달라진 것: 구현 후 검토에서 스펙 <code>lean/</code>의 파일 이름과 정의 이름을 바꾸고 <code>showBits</code>를 지워 <code>R01-A1</code>·<code>R01-A2</code>를 다시 확인했고 판정은 같다.</li>
+</ul>
+
+</body>
+</html>

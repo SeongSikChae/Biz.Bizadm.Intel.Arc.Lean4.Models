@@ -1,0 +1,2671 @@
+name	source	status	issue	spec	theorem	verification	exclusion_reason
+Abs	OpenVINO GPU 등록	remaining	10				
+Acos	OpenVINO GPU 등록	remaining	3				
+Acosh	OpenVINO GPU 등록	remaining	3				
+AdaptiveAvgPool	OpenVINO GPU 등록	remaining	14				
+AdaptiveMaxPool	OpenVINO GPU 등록	remaining	14				
+Add	OpenVINO GPU 등록	remaining	10				
+Asin	OpenVINO GPU 등록	remaining	3				
+Asinh	OpenVINO GPU 등록	remaining	3				
+Assign	OpenVINO GPU 등록	remaining	25				
+Atan	OpenVINO GPU 등록	remaining	3				
+Atan2	OpenVINO GPU 등록	remaining	3				
+Atanh	OpenVINO GPU 등록	remaining	3				
+AvgPool	OpenVINO GPU 등록	remaining	14				
+BatchToSpace	OpenVINO GPU 등록	remaining	11				
+BitwiseAnd	OpenVINO GPU 등록	remaining	10				
+BitwiseLeftShift	OpenVINO GPU 등록	remaining	10				
+BitwiseOr	OpenVINO GPU 등록	remaining	10				
+BitwiseRightShift	OpenVINO GPU 등록	remaining	10				
+BitwiseXor	OpenVINO GPU 등록	remaining	10				
+Broadcast	OpenVINO GPU 등록	remaining	11				
+Bucketize	OpenVINO GPU 등록	remaining	11				
+CTCGreedyDecoder	OpenVINO GPU 등록	remaining	19				
+CTCGreedyDecoderSeqLen	OpenVINO GPU 등록	remaining	19				
+CTCLoss	OpenVINO GPU 등록	remaining	23				
+Ceiling	OpenVINO GPU 등록	remaining	10				
+Clamp	OpenVINO GPU 등록	remaining	10				
+Col2Im	OpenVINO GPU 등록	remaining	14				
+Concat	OpenVINO GPU 등록	remaining	11				
+Constant	OpenVINO GPU 등록	remaining	25				
+Convert	OpenVINO GPU 등록	remaining	2				
+ConvertLike	OpenVINO GPU 등록	remaining	2				
+Convolution	OpenVINO GPU 등록	remaining	14				
+ConvolutionBackpropData	OpenVINO GPU 등록	remaining	14				
+Cos	OpenVINO GPU 등록	remaining	3				
+Cosh	OpenVINO GPU 등록	remaining	3				
+CumSum	OpenVINO GPU 등록	remaining	12				
+DFT	OpenVINO GPU 등록	remaining	19				
+DeformableConvolution	OpenVINO GPU 등록	remaining	14				
+DeformablePSROIPooling	OpenVINO GPU 등록	remaining	18				
+DepthToSpace	OpenVINO GPU 등록	remaining	11				
+DetectionOutput	OpenVINO GPU 등록	remaining	18				
+Divide	OpenVINO GPU 등록	remaining	10				
+DynamicQuantize	OpenVINO GPU 등록	remaining	5				
+Elu	OpenVINO GPU 등록	remaining	10				
+EmbeddingBagOffsetsSum	OpenVINO GPU 등록	remaining	12				
+EmbeddingBagPackedSum	OpenVINO GPU 등록	remaining	12				
+EmbeddingSegmentsSum	OpenVINO GPU 등록	remaining	12				
+Equal	OpenVINO GPU 등록	remaining	10				
+Erf	OpenVINO GPU 등록	remaining	3				
+ErfInv	OpenVINO GPU 등록	remaining	3				
+Exp	OpenVINO GPU 등록	remaining	3				
+ExperimentalDetectronDetectionOutput	OpenVINO GPU 등록	remaining	18				
+ExperimentalDetectronGenerateProposalsSingleImage	OpenVINO GPU 등록	remaining	18				
+ExperimentalDetectronPriorGridGenerator	OpenVINO GPU 등록	remaining	18				
+ExperimentalDetectronROIFeatureExtractor	OpenVINO GPU 등록	remaining	18				
+ExperimentalDetectronTopKROIs	OpenVINO GPU 등록	remaining	18				
+ExtractImagePatches	OpenVINO GPU 등록	remaining	14				
+Eye	OpenVINO GPU 등록	remaining	11				
+FakeConvert	OpenVINO GPU 등록	remaining	5				
+FakeQuantize	OpenVINO GPU 등록	remaining	5				
+Floor	OpenVINO GPU 등록	remaining	10				
+FloorMod	OpenVINO GPU 등록	remaining	10				
+FullyConnected	OpenVINO GPU 등록	remaining	13				
+FullyConnectedCompressed	OpenVINO GPU 등록	remaining	13				
+GLU	OpenVINO GPU 등록	remaining	10				
+GRN	OpenVINO GPU 등록	remaining	12				
+GRUSequence	OpenVINO GPU 등록	remaining	16				
+GatedDeltaNet	OpenVINO GPU 등록	remaining	16				
+GatedResidual	OpenVINO GPU 등록	remaining	17				
+Gather	OpenVINO GPU 등록	remaining	11				
+GatherCompressed	OpenVINO GPU 등록	remaining	11				
+GatherElements	OpenVINO GPU 등록	remaining	11				
+GatherMatmul	OpenVINO GPU 등록	remaining	17				
+GatherMatmulCompressed	OpenVINO GPU 등록	remaining	17				
+GatherND	OpenVINO GPU 등록	remaining	11				
+GatherTree	OpenVINO GPU 등록	remaining	11				
+Gelu	OpenVINO GPU 등록	remaining	10				
+Gemm	OpenVINO GPU 등록	remaining	13				
+GenerateProposalsIEInternal	OpenVINO GPU 등록	remaining	18				
+Greater	OpenVINO GPU 등록	remaining	10				
+GreaterEqual	OpenVINO GPU 등록	remaining	10				
+GridSample	OpenVINO GPU 등록	remaining	14				
+GroupConvolutionBackpropData	OpenVINO GPU 등록	remaining	14				
+GroupNormalization	OpenVINO GPU 등록	remaining	12				
+GroupedDepthToSpace	OpenVINO GPU 등록	remaining	11				
+GroupedMatMul	OpenVINO GPU 등록	remaining	17				
+GroupedMatMulCompressed	OpenVINO GPU 등록	remaining	17				
+GroupedSpaceToDepth	OpenVINO GPU 등록	remaining	11				
+HSigmoid	OpenVINO GPU 등록	remaining	10				
+HSwish	OpenVINO GPU 등록	remaining	10				
+HardSigmoid	OpenVINO GPU 등록	remaining	10				
+Histc	OpenVINO GPU 등록	remaining	11				
+I420toBGR	OpenVINO GPU 등록	remaining	18				
+I420toRGB	OpenVINO GPU 등록	remaining	18				
+IDFT	OpenVINO GPU 등록	remaining	19				
+IRDFT	OpenVINO GPU 등록	remaining	19				
+ISTFT	OpenVINO GPU 등록	remaining	19				
+Identity	OpenVINO GPU 등록	remaining	11				
+If	OpenVINO GPU 등록	remaining	25				
+IndirectGemm	OpenVINO GPU 등록	remaining	13				
+IndirectSDPA	OpenVINO GPU 등록	remaining	15				
+Interpolate	OpenVINO GPU 등록	remaining	14				
+IsFinite	OpenVINO GPU 등록	remaining	10				
+IsInf	OpenVINO GPU 등록	remaining	10				
+IsNaN	OpenVINO GPU 등록	remaining	10				
+KVCache	OpenVINO GPU 등록	remaining	15				
+KVCacheCompressed	OpenVINO GPU 등록	remaining	15				
+LRN	OpenVINO GPU 등록	remaining	12				
+LSTMCell	OpenVINO GPU 등록	remaining	16				
+LSTMSequence	OpenVINO GPU 등록	remaining	16				
+Less	OpenVINO GPU 등록	remaining	10				
+LessEqual	OpenVINO GPU 등록	remaining	10				
+Log	OpenVINO GPU 등록	remaining	3				
+LogSoftmax	OpenVINO GPU 등록	remaining	12				
+LogicalAnd	OpenVINO GPU 등록	remaining	10				
+LogicalNot	OpenVINO GPU 등록	remaining	10				
+LogicalOr	OpenVINO GPU 등록	remaining	10				
+LogicalXor	OpenVINO GPU 등록	remaining	10				
+Loop	OpenVINO GPU 등록	remaining	25				
+LoraSubgraph	OpenVINO GPU 등록	remaining	13				
+LoraSubgraphFused	OpenVINO GPU 등록	remaining	13				
+MLIR	OpenVINO GPU 등록	remaining	25				
+MOECompressed	OpenVINO GPU 등록	remaining	17				
+MSDA	OpenVINO GPU 등록	remaining	18				
+MVN	OpenVINO GPU 등록	remaining	12				
+MatMul	OpenVINO GPU 등록	remaining	13				
+MaxPool	OpenVINO GPU 등록	remaining	14				
+Maximum	OpenVINO GPU 등록	remaining	10				
+Minimum	OpenVINO GPU 등록	remaining	10				
+Mish	OpenVINO GPU 등록	remaining	10				
+MoEExpertSort	OpenVINO GPU 등록	remaining	17				
+MoERouterFused	OpenVINO GPU 등록	remaining	17				
+MoEScatterReduce	OpenVINO GPU 등록	remaining	17				
+Mod	OpenVINO GPU 등록	remaining	10				
+MulticlassNmsIEInternal	OpenVINO GPU 등록	remaining	18				
+Multinomial	OpenVINO GPU 등록	remaining	20				
+Multiply	OpenVINO GPU 등록	remaining	10				
+NV12toBGR	OpenVINO GPU 등록	remaining	18				
+NV12toRGB	OpenVINO GPU 등록	remaining	18				
+Negative	OpenVINO GPU 등록	remaining	10				
+NmsStaticShapeIE8	OpenVINO GPU 등록	remaining	18				
+NonMaxSuppression	OpenVINO GPU 등록	remaining	18				
+NonMaxSuppressionIEInternal	OpenVINO GPU 등록	remaining	18				
+NonZero	OpenVINO GPU 등록	remaining	11				
+NormalizeL2	OpenVINO GPU 등록	remaining	12				
+NotEqual	OpenVINO GPU 등록	remaining	10				
+OneHot	OpenVINO GPU 등록	remaining	11				
+PA_KV_Reorder	OpenVINO GPU 등록	remaining	15				
+PRelu	OpenVINO GPU 등록	remaining	10				
+PSROIPooling	OpenVINO GPU 등록	remaining	18				
+Pad	OpenVINO GPU 등록	remaining	11				
+PagedAttentionExtension	OpenVINO GPU 등록	remaining	15				
+PagedCausalConv1D	OpenVINO GPU 등록	remaining	16				
+PagedGatedDeltaNet	OpenVINO GPU 등록	remaining	16				
+PagedGatedDeltaNetGated	OpenVINO GPU 등록	remaining	16				
+PagedQSAIndexer	OpenVINO GPU 등록	remaining	15				
+PagedSelectiveSSM	OpenVINO GPU 등록	remaining	16				
+PagedSparseAttention	OpenVINO GPU 등록	remaining	15				
+Parameter	OpenVINO GPU 등록	remaining	25				
+Placeholder	OpenVINO GPU 등록	remaining	25				
+Power	OpenVINO GPU 등록	remaining	3				
+PriorBox	OpenVINO GPU 등록	remaining	18				
+PriorBoxClustered	OpenVINO GPU 등록	remaining	18				
+Proposal	OpenVINO GPU 등록	remaining	18				
+QSAIndexer	OpenVINO GPU 등록	remaining	15				
+QSAIndexerInPlace	OpenVINO GPU 등록	remaining	15				
+RDFT	OpenVINO GPU 등록	remaining	19				
+RMS	OpenVINO GPU 등록	remaining	12				
+ROIAlign	OpenVINO GPU 등록	remaining	18				
+ROIAlignRotated	OpenVINO GPU 등록	remaining	18				
+ROIPooling	OpenVINO GPU 등록	remaining	18				
+RandomUniform	OpenVINO GPU 등록	remaining	20				
+Range	OpenVINO GPU 등록	remaining	11				
+ReadValue	OpenVINO GPU 등록	remaining	25				
+ReadValues	OpenVINO GPU 등록	remaining	25				
+ReduceL1	OpenVINO GPU 등록	remaining	12				
+ReduceL2	OpenVINO GPU 등록	remaining	12				
+ReduceLogicalAnd	OpenVINO GPU 등록	remaining	12				
+ReduceLogicalOr	OpenVINO GPU 등록	remaining	12				
+ReduceMax	OpenVINO GPU 등록	remaining	12				
+ReduceMean	OpenVINO GPU 등록	remaining	12				
+ReduceMin	OpenVINO GPU 등록	remaining	12				
+ReduceProd	OpenVINO GPU 등록	remaining	12				
+ReduceSum	OpenVINO GPU 등록	remaining	12				
+RegionYolo	OpenVINO GPU 등록	remaining	18				
+Relu	OpenVINO GPU 등록	remaining	10				
+ReorgYolo	OpenVINO GPU 등록	remaining	18				
+Reshape	OpenVINO GPU 등록	remaining	11				
+Result	OpenVINO GPU 등록	remaining	25				
+Reverse	OpenVINO GPU 등록	remaining	11				
+ReverseSequence	OpenVINO GPU 등록	remaining	11				
+RoPE	OpenVINO GPU 등록	remaining	15				
+Roll	OpenVINO GPU 등록	remaining	11				
+Round	OpenVINO GPU 등록	remaining	10				
+SDPA	OpenVINO GPU 등록	remaining	15				
+STFT	OpenVINO GPU 등록	remaining	19				
+ScaledDotProductAttention	OpenVINO GPU 등록	remaining	15				
+ScatterElementsUpdate	OpenVINO GPU 등록	remaining	11				
+ScatterNDUpdate	OpenVINO GPU 등록	remaining	11				
+ScatterUpdate	OpenVINO GPU 등록	remaining	11				
+SearchSorted	OpenVINO GPU 등록	remaining	11				
+SegmentMax	OpenVINO GPU 등록	remaining	11				
+Select	OpenVINO GPU 등록	remaining	11				
+SelectiveSSM	OpenVINO GPU 등록	remaining	16				
+Selu	OpenVINO GPU 등록	remaining	10				
+ShapeOf	OpenVINO GPU 등록	remaining	11				
+ShuffleChannels	OpenVINO GPU 등록	remaining	11				
+Sigmoid	OpenVINO GPU 등록	remaining	10				
+Sign	OpenVINO GPU 등록	remaining	10				
+Sin	OpenVINO GPU 등록	remaining	3				
+Sinh	OpenVINO GPU 등록	remaining	3				
+Slice	OpenVINO GPU 등록	remaining	11				
+SoftPlus	OpenVINO GPU 등록	remaining	10				
+SoftSign	OpenVINO GPU 등록	remaining	10				
+Softmax	OpenVINO GPU 등록	remaining	12				
+SpaceToBatch	OpenVINO GPU 등록	remaining	11				
+SpaceToDepth	OpenVINO GPU 등록	remaining	11				
+SparseAttention	OpenVINO GPU 등록	remaining	15				
+SparseFillEmptyRows	OpenVINO GPU 등록	remaining	11				
+SparseSDPA	OpenVINO GPU 등록	remaining	15				
+Split	OpenVINO GPU 등록	remaining	11				
+Sqrt	OpenVINO GPU 등록	remaining	3				
+SquaredDifference	OpenVINO GPU 등록	remaining	10				
+Squeeze	OpenVINO GPU 등록	remaining	11				
+StatelessKV	OpenVINO GPU 등록	remaining	15				
+StridedSlice	OpenVINO GPU 등록	remaining	11				
+Subtract	OpenVINO GPU 등록	remaining	10				
+Swish	OpenVINO GPU 등록	remaining	10				
+Swoosh	OpenVINO GPU 등록	remaining	19				
+Tan	OpenVINO GPU 등록	remaining	3				
+Tanh	OpenVINO GPU 등록	remaining	3				
+TensorIterator	OpenVINO GPU 등록	remaining	25				
+Tile	OpenVINO GPU 등록	remaining	11				
+TopK	OpenVINO GPU 등록	remaining	11				
+Transpose	OpenVINO GPU 등록	remaining	11				
+Unique	OpenVINO GPU 등록	remaining	11				
+Unsqueeze	OpenVINO GPU 등록	remaining	11				
+VLSDPA	OpenVINO GPU 등록	remaining	15				
+VariadicSplit	OpenVINO GPU 등록	remaining	11				
+Add	OpenVINO GPU 주석 처리	remaining	10				
+BatchNormInference	OpenVINO GPU 주석 처리	remaining	12				
+BinaryConvolution	OpenVINO GPU 주석 처리	remaining	14				
+Convolution	OpenVINO GPU 주석 처리	remaining	14				
+Divide	OpenVINO GPU 주석 처리	remaining	10				
+GRUCell	OpenVINO GPU 주석 처리	remaining	16				
+Greater	OpenVINO GPU 주석 처리	remaining	10				
+GreaterEq	OpenVINO GPU 주석 처리	remaining	10				
+GroupConvolution	OpenVINO GPU 주석 처리	remaining	14				
+Interpolate	OpenVINO GPU 주석 처리	remaining	14				
+LSTMCell	OpenVINO GPU 주석 처리	remaining	16				
+LSTMSequence	OpenVINO GPU 주석 처리	remaining	16				
+Less	OpenVINO GPU 주석 처리	remaining	10				
+LessEq	OpenVINO GPU 주석 처리	remaining	10				
+Maximum	OpenVINO GPU 주석 처리	remaining	10				
+Minimum	OpenVINO GPU 주석 처리	remaining	10				
+Multiply	OpenVINO GPU 주석 처리	remaining	10				
+NonMaxSuppression	OpenVINO GPU 주석 처리	remaining	18				
+NonZero	OpenVINO GPU 주석 처리	remaining	11				
+NotEqual	OpenVINO GPU 주석 처리	remaining	10				
+Power	OpenVINO GPU 주석 처리	remaining	3				
+Quantize	OpenVINO GPU 주석 처리	remaining	5				
+RNNCell	OpenVINO GPU 주석 처리	remaining	16				
+RNNSequence	OpenVINO GPU 주석 처리	remaining	16				
+Range	OpenVINO GPU 주석 처리	remaining	11				
+Select	OpenVINO GPU 주석 처리	remaining	11				
+Subtract	OpenVINO GPU 주석 처리	remaining	10				
+TopK	OpenVINO GPU 주석 처리	remaining	11				
+Xor	OpenVINO GPU 주석 처리	remaining	10				
+NONE	ggml 연산	excluded					메모리에 결과를 만들지 않는 자리 표시자: 계산이 없다
+DUP	ggml 연산	remaining	11				
+ADD	ggml 연산	remaining	10				
+ADD_ID	ggml 연산	remaining	17				
+ACC	ggml 연산	remaining	11				
+SUB	ggml 연산	remaining	10				
+MUL	ggml 연산	remaining	10				
+DIV	ggml 연산	remaining	10				
+SQR	ggml 연산	remaining	10				
+SQRT	ggml 연산	remaining	3				
+LOG	ggml 연산	remaining	3				
+SIN	ggml 연산	remaining	3				
+COS	ggml 연산	remaining	3				
+SUM	ggml 연산	remaining	12				
+SUM_ROWS	ggml 연산	remaining	12				
+CUMSUM	ggml 연산	remaining	12				
+MEAN	ggml 연산	remaining	12				
+ARGMAX	ggml 연산	remaining	11				
+COUNT_EQUAL	ggml 연산	remaining	12				
+REPEAT	ggml 연산	remaining	11				
+REPEAT_BACK	ggml 연산	remaining	23				
+CONCAT	ggml 연산	remaining	11				
+SILU_BACK	ggml 연산	remaining	23				
+NORM	ggml 연산	remaining	12				
+RMS_NORM	ggml 연산	remaining	12				
+RMS_NORM_BACK	ggml 연산	remaining	23				
+GROUP_NORM	ggml 연산	remaining	12				
+L2_NORM	ggml 연산	remaining	12				
+MUL_MAT	ggml 연산	remaining	13				
+MUL_MAT_ID	ggml 연산	remaining	17				
+OUT_PROD	ggml 연산	remaining	13				
+SCALE	ggml 연산	remaining	10				
+SET	ggml 연산	remaining	11				
+CPY	ggml 연산	remaining	11				
+CONT	ggml 연산	remaining	11				
+RESHAPE	ggml 연산	remaining	11				
+VIEW	ggml 연산	remaining	11				
+PERMUTE	ggml 연산	remaining	11				
+TRANSPOSE	ggml 연산	remaining	11				
+GET_ROWS	ggml 연산	remaining	11				
+GET_ROWS_BACK	ggml 연산	remaining	23				
+SET_ROWS	ggml 연산	remaining	11				
+DIAG	ggml 연산	remaining	11				
+SOFT_MAX	ggml 연산	remaining	12				
+SOFT_MAX_BACK	ggml 연산	remaining	23				
+ROPE	ggml 연산	remaining	15				
+ROPE_BACK	ggml 연산	remaining	23				
+CLAMP	ggml 연산	remaining	10				
+CONV_TRANSPOSE_1D	ggml 연산	remaining	14				
+IM2COL	ggml 연산	remaining	14				
+IM2COL_BACK	ggml 연산	remaining	23				
+IM2COL_3D	ggml 연산	remaining	14				
+COL2IM_1D	ggml 연산	remaining	14				
+CONV_2D	ggml 연산	remaining	14				
+CONV_3D	ggml 연산	remaining	14				
+CONV_2D_DW	ggml 연산	remaining	14				
+CONV_TRANSPOSE_2D	ggml 연산	remaining	14				
+POOL_1D	ggml 연산	remaining	14				
+POOL_2D	ggml 연산	remaining	14				
+POOL_2D_BACK	ggml 연산	remaining	23				
+UPSCALE	ggml 연산	remaining	14				
+PAD	ggml 연산	remaining	11				
+PAD_REFLECT_1D	ggml 연산	remaining	11				
+ROLL	ggml 연산	remaining	11				
+ARANGE	ggml 연산	remaining	11				
+TIMESTEP_EMBEDDING	ggml 연산	remaining	27				
+ARGSORT	ggml 연산	remaining	11				
+TOP_K	ggml 연산	remaining	11				
+LEAKY_RELU	ggml 연산	remaining	10				
+TRI	ggml 연산	remaining	11				
+FILL	ggml 연산	remaining	11				
+FLASH_ATTN_EXT	ggml 연산	remaining	15				
+FLASH_ATTN_BACK	ggml 연산	remaining	23				
+SSM_CONV	ggml 연산	remaining	16				
+SSM_SCAN	ggml 연산	remaining	16				
+WIN_PART	ggml 연산	remaining	11				
+WIN_UNPART	ggml 연산	remaining	11				
+GET_REL_POS	ggml 연산	remaining	15				
+ADD_REL_POS	ggml 연산	remaining	15				
+RWKV_WKV6	ggml 연산	remaining	16				
+GATED_LINEAR_ATTN	ggml 연산	remaining	16				
+RWKV_WKV7	ggml 연산	remaining	16				
+SOLVE_TRI	ggml 연산	remaining	21				
+GATED_DELTA_NET	ggml 연산	remaining	16				
+LIGHTNING_INDEXER	ggml 연산	remaining	15				
+DSV4_HC_COMB	ggml 연산	remaining	17				
+DSV4_HC_PRE	ggml 연산	remaining	17				
+DSV4_HC_POST	ggml 연산	remaining	17				
+TOP_K_MASK	ggml 연산	remaining	15				
+UNARY	ggml 연산	remaining	10				
+MAP_CUSTOM1	ggml 연산	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+MAP_CUSTOM2	ggml 연산	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+MAP_CUSTOM3	ggml 연산	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+CUSTOM	ggml 연산	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+CROSS_ENTROPY_LOSS	ggml 연산	remaining	23				
+CROSS_ENTROPY_LOSS_BACK	ggml 연산	remaining	23				
+OPT_STEP_ADAMW	ggml 연산	remaining	24				
+OPT_STEP_SGD	ggml 연산	remaining	24				
+GLU	ggml 연산	remaining	10				
+SLEEP	ggml 연산	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+SIGMOID_BACK	ggml 연산	remaining	23				
+ABS	ggml 단항	remaining	10				
+SGN	ggml 단항	remaining	10				
+NEG	ggml 단항	remaining	10				
+STEP	ggml 단항	remaining	10				
+TANH	ggml 단항	remaining	3				
+ELU	ggml 단항	remaining	10				
+RELU	ggml 단항	remaining	10				
+SIGMOID	ggml 단항	remaining	10				
+GELU	ggml 단항	remaining	10				
+GELU_QUICK	ggml 단항	remaining	10				
+SILU	ggml 단항	remaining	10				
+HARDSWISH	ggml 단항	remaining	10				
+HARDSIGMOID	ggml 단항	remaining	10				
+EXP	ggml 단항	remaining	3				
+EXPM1	ggml 단항	remaining	3				
+SOFTPLUS	ggml 단항	remaining	10				
+GELU_ERF	ggml 단항	remaining	10				
+XIELU	ggml 단항	remaining	10				
+FLOOR	ggml 단항	remaining	10				
+CEIL	ggml 단항	remaining	10				
+ROUND	ggml 단항	remaining	10				
+TRUNC	ggml 단항	remaining	10				
+REGLU	ggml GLU	remaining	10				
+GEGLU	ggml GLU	remaining	10				
+SWIGLU	ggml GLU	remaining	10				
+SWIGLU_OAI	ggml GLU	remaining	10				
+GEGLU_ERF	ggml GLU	remaining	10				
+GEGLU_QUICK	ggml GLU	remaining	10				
+SWIGLU_CLAMP	ggml GLU	remaining	10				
+F32	ggml 형식	remaining	2				
+F16	ggml 형식	remaining	2				
+Q4_0	ggml 형식	remaining	5				
+Q4_1	ggml 형식	remaining	5				
+Q5_0	ggml 형식	remaining	5				
+Q5_1	ggml 형식	remaining	5				
+Q8_0	ggml 형식	remaining	5				
+Q8_1	ggml 형식	remaining	5				
+Q2_K	ggml 형식	remaining	5				
+Q3_K	ggml 형식	remaining	5				
+Q4_K	ggml 형식	remaining	5				
+Q5_K	ggml 형식	remaining	5				
+Q6_K	ggml 형식	remaining	5				
+Q8_K	ggml 형식	remaining	5				
+IQ2_XXS	ggml 형식	remaining	5				
+IQ2_XS	ggml 형식	remaining	5				
+IQ3_XXS	ggml 형식	remaining	5				
+IQ1_S	ggml 형식	remaining	5				
+IQ4_NL	ggml 형식	remaining	5				
+IQ3_S	ggml 형식	remaining	5				
+IQ2_S	ggml 형식	remaining	5				
+IQ4_XS	ggml 형식	remaining	5				
+I8	ggml 형식	remaining	2				
+I16	ggml 형식	remaining	2				
+I32	ggml 형식	remaining	2				
+I64	ggml 형식	remaining	2				
+F64	ggml 형식	remaining	2				
+IQ1_M	ggml 형식	remaining	5				
+BF16	ggml 형식	remaining	2				
+TQ1_0	ggml 형식	remaining	5				
+TQ2_0	ggml 형식	remaining	5				
+MXFP4	ggml 형식	remaining	5				
+NVFP4	ggml 형식	remaining	5				
+Q1_0	ggml 형식	remaining	5				
+Q2_0	ggml 형식	remaining	5				
+F8_E4M3	ggml 형식	remaining	2				
+PTQ1_0	ggml 형식	remaining	5				
+ABS	ggml 지원표	remaining	10				
+ACC	ggml 지원표	remaining	11				
+ADD	ggml 지원표	remaining	10				
+ADD1	ggml 지원표	remaining	10				
+ADD_ID	ggml 지원표	remaining	17				
+ARANGE	ggml 지원표	remaining	11				
+ARGMAX	ggml 지원표	remaining	11				
+ARGSORT	ggml 지원표	remaining	11				
+CEIL	ggml 지원표	remaining	10				
+CLAMP	ggml 지원표	remaining	10				
+COL2IM_1D	ggml 지원표	remaining	14				
+CONCAT	ggml 지원표	remaining	11				
+CONT	ggml 지원표	remaining	11				
+CONV_1D_DW	ggml 지원표	remaining	14				
+CONV_2D	ggml 지원표	remaining	14				
+CONV_2D_DW	ggml 지원표	remaining	14				
+CONV_3D	ggml 지원표	remaining	14				
+CONV_TRANSPOSE_1D	ggml 지원표	remaining	14				
+CONV_TRANSPOSE_2D	ggml 지원표	remaining	14				
+COS	ggml 지원표	remaining	3				
+COUNT_EQUAL	ggml 지원표	remaining	12				
+CPY	ggml 지원표	remaining	11				
+CROSS_ENTROPY_LOSS	ggml 지원표	remaining	23				
+CROSS_ENTROPY_LOSS_BACK	ggml 지원표	remaining	23				
+CUMSUM	ggml 지원표	remaining	12				
+DIAG	ggml 지원표	remaining	11				
+DIV	ggml 지원표	remaining	10				
+DSV4_HC_COMB	ggml 지원표	remaining	17				
+DSV4_HC_POST	ggml 지원표	remaining	17				
+DSV4_HC_PRE	ggml 지원표	remaining	17				
+DUP	ggml 지원표	remaining	11				
+ELU	ggml 지원표	remaining	10				
+EXP	ggml 지원표	remaining	3				
+EXPM1	ggml 지원표	remaining	3				
+FILL	ggml 지원표	remaining	11				
+FLASH_ATTN_EXT	ggml 지원표	remaining	15				
+FLOOR	ggml 지원표	remaining	10				
+GATED_DELTA_NET	ggml 지원표	remaining	16				
+GATED_LINEAR_ATTN	ggml 지원표	remaining	16				
+GEGLU	ggml 지원표	remaining	10				
+GEGLU_ERF	ggml 지원표	remaining	10				
+GEGLU_QUICK	ggml 지원표	remaining	10				
+GELU	ggml 지원표	remaining	10				
+GELU_ERF	ggml 지원표	remaining	10				
+GELU_QUICK	ggml 지원표	remaining	10				
+GET_ROWS	ggml 지원표	remaining	11				
+GET_ROWS_BACK	ggml 지원표	remaining	23				
+GROUP_NORM	ggml 지원표	remaining	12				
+HARDSIGMOID	ggml 지원표	remaining	10				
+HARDSWISH	ggml 지원표	remaining	10				
+IM2COL	ggml 지원표	remaining	14				
+IM2COL_3D	ggml 지원표	remaining	14				
+L2_NORM	ggml 지원표	remaining	12				
+LEAKY_RELU	ggml 지원표	remaining	10				
+LIGHTNING_INDEXER	ggml 지원표	remaining	15				
+LOG	ggml 지원표	remaining	3				
+MEAN	ggml 지원표	remaining	12				
+MUL	ggml 지원표	remaining	10				
+MUL_MAT	ggml 지원표	remaining	13				
+MUL_MAT_HADAMARD	ggml 지원표	remaining	13				
+MUL_MAT_ID	ggml 지원표	remaining	17				
+MUL_MAT_ID_PREC_SRC1_BF16	ggml 지원표	remaining	17				
+MUL_MAT_ID_PREC_SRC1_F32	ggml 지원표	remaining	17				
+MUL_MAT_ID_W4A4	ggml 지원표	remaining	17				
+MUL_MAT_ID_W4A8	ggml 지원표	remaining	17				
+MUL_MAT_PREC_SRC1_BF16	ggml 지원표	remaining	13				
+MUL_MAT_PREC_SRC1_BF16_SRC0	ggml 지원표	remaining	13				
+MUL_MAT_PREC_SRC1_F32	ggml 지원표	remaining	13				
+MUL_MAT_W4A4	ggml 지원표	remaining	13				
+MUL_MAT_W4A4_REQ	ggml 지원표	remaining	13				
+MUL_MAT_W4A8	ggml 지원표	remaining	13				
+NEG	ggml 지원표	remaining	10				
+NORM	ggml 지원표	remaining	12				
+OPT_STEP_ADAMW	ggml 지원표	remaining	24				
+OPT_STEP_SGD	ggml 지원표	remaining	24				
+OUT_PROD	ggml 지원표	remaining	13				
+PAD	ggml 지원표	remaining	11				
+PAD_REFLECT_1D	ggml 지원표	remaining	11				
+POOL_1D	ggml 지원표	remaining	14				
+POOL_2D	ggml 지원표	remaining	14				
+REGLU	ggml 지원표	remaining	10				
+RELU	ggml 지원표	remaining	10				
+REPEAT	ggml 지원표	remaining	11				
+REPEAT_BACK	ggml 지원표	remaining	23				
+RMS_NORM	ggml 지원표	remaining	12				
+RMS_NORM_BACK	ggml 지원표	remaining	23				
+ROLL	ggml 지원표	remaining	11				
+ROPE	ggml 지원표	remaining	15				
+ROPE_BACK	ggml 지원표	remaining	23				
+ROUND	ggml 지원표	remaining	10				
+RWKV_WKV6	ggml 지원표	remaining	16				
+RWKV_WKV7	ggml 지원표	remaining	16				
+SCALE	ggml 지원표	remaining	10				
+SET	ggml 지원표	remaining	11				
+SET_ROWS	ggml 지원표	remaining	11				
+SGN	ggml 지원표	remaining	10				
+SIGMOID	ggml 지원표	remaining	10				
+SIGMOID_BACK	ggml 지원표	remaining	23				
+SILU	ggml 지원표	remaining	10				
+SILU_BACK	ggml 지원표	remaining	23				
+SIN	ggml 지원표	remaining	3				
+SLEEP	ggml 지원표	excluded					사용자가 CPU에서 부르는 임의 함수·시간 지연: 정해진 수학 연산이 아니다
+SOFTPLUS	ggml 지원표	remaining	10				
+SOFT_MAX	ggml 지원표	remaining	12				
+SOFT_MAX_BACK	ggml 지원표	remaining	23				
+SOLVE_TRI	ggml 지원표	remaining	21				
+SQR	ggml 지원표	remaining	10				
+SQRT	ggml 지원표	remaining	3				
+SSM_CONV	ggml 지원표	remaining	16				
+SSM_SCAN	ggml 지원표	remaining	16				
+STEP	ggml 지원표	remaining	10				
+SUB	ggml 지원표	remaining	10				
+SUM	ggml 지원표	remaining	12				
+SUM_ROWS	ggml 지원표	remaining	12				
+SWIGLU	ggml 지원표	remaining	10				
+SWIGLU_CLAMP	ggml 지원표	remaining	10				
+SWIGLU_OAI	ggml 지원표	remaining	10				
+TANH	ggml 지원표	remaining	3				
+TIMESTEP_EMBEDDING	ggml 지원표	remaining	27				
+TOP_K	ggml 지원표	remaining	11				
+TOP_K_MASK	ggml 지원표	remaining	15				
+TRI	ggml 지원표	remaining	11				
+TRUNC	ggml 지원표	remaining	10				
+UPSCALE	ggml 지원표	remaining	14				
+XIELU	ggml 지원표	remaining	10				
+ggml_internal_saxpy	ggml 지원표	remaining	25				
+dnnl_reorder	oneDNN primitive	remaining	11				
+dnnl_shuffle	oneDNN primitive	remaining	11				
+dnnl_concat	oneDNN primitive	remaining	11				
+dnnl_sum	oneDNN primitive	remaining	10				
+dnnl_convolution	oneDNN primitive	remaining	14				
+dnnl_deconvolution	oneDNN primitive	remaining	14				
+dnnl_eltwise	oneDNN primitive	remaining	10				
+dnnl_lrn	oneDNN primitive	remaining	12				
+dnnl_batch_normalization	oneDNN primitive	remaining	12				
+dnnl_inner_product	oneDNN primitive	remaining	13				
+dnnl_rnn	oneDNN primitive	remaining	16				
+dnnl_gemm	oneDNN primitive	remaining	13				
+dnnl_binary	oneDNN primitive	remaining	10				
+dnnl_matmul	oneDNN primitive	remaining	13				
+dnnl_resampling	oneDNN primitive	remaining	14				
+dnnl_pooling	oneDNN primitive	remaining	14				
+dnnl_reduction	oneDNN primitive	remaining	12				
+dnnl_prelu	oneDNN primitive	remaining	10				
+dnnl_softmax	oneDNN primitive	remaining	12				
+dnnl_layer_normalization	oneDNN primitive	remaining	12				
+dnnl_group_normalization	oneDNN primitive	remaining	12				
+sdpa(내부)	oneDNN primitive	remaining	15				
+zero_pad(내부)	oneDNN primitive	remaining	11				
+dnnl_convolution_direct	oneDNN 알고리즘	remaining	14				
+dnnl_convolution_winograd	oneDNN 알고리즘	remaining	14				
+dnnl_convolution_auto	oneDNN 알고리즘	remaining	14				
+dnnl_deconvolution_direct	oneDNN 알고리즘	remaining	14				
+dnnl_deconvolution_winograd	oneDNN 알고리즘	remaining	14				
+dnnl_eltwise_relu	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_tanh	oneDNN 알고리즘	remaining	3				
+dnnl_eltwise_elu	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_square	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_abs	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_sqrt	oneDNN 알고리즘	remaining	3				
+dnnl_eltwise_linear	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_soft_relu	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_hardsigmoid	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_logistic	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_exp	oneDNN 알고리즘	remaining	3				
+dnnl_eltwise_gelu_tanh	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_swish	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_log	oneDNN 알고리즘	remaining	3				
+dnnl_eltwise_clip	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_clip_v2	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_pow	oneDNN 알고리즘	remaining	3				
+dnnl_eltwise_gelu_erf	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_round	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_mish	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_hardswish	oneDNN 알고리즘	remaining	10				
+dnnl_eltwise_relu_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_tanh_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_elu_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_sqrt_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_logistic_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_exp_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_eltwise_clip_v2_use_dst_for_bwd	oneDNN 알고리즘	remaining	23				
+dnnl_pooling_max	oneDNN 알고리즘	remaining	14				
+dnnl_pooling_avg_include_padding	oneDNN 알고리즘	remaining	14				
+dnnl_pooling_avg_exclude_padding	oneDNN 알고리즘	remaining	14				
+dnnl_lrn_across_channels	oneDNN 알고리즘	remaining	12				
+dnnl_lrn_within_channel	oneDNN 알고리즘	remaining	12				
+dnnl_vanilla_rnn	oneDNN 알고리즘	remaining	16				
+dnnl_vanilla_lstm	oneDNN 알고리즘	remaining	16				
+dnnl_vanilla_gru	oneDNN 알고리즘	remaining	16				
+dnnl_lbr_gru	oneDNN 알고리즘	remaining	16				
+dnnl_vanilla_augru	oneDNN 알고리즘	remaining	16				
+dnnl_lbr_augru	oneDNN 알고리즘	remaining	16				
+dnnl_binary_add	oneDNN 알고리즘	remaining	10				
+dnnl_binary_mul	oneDNN 알고리즘	remaining	10				
+dnnl_binary_max	oneDNN 알고리즘	remaining	10				
+dnnl_binary_min	oneDNN 알고리즘	remaining	10				
+dnnl_binary_div	oneDNN 알고리즘	remaining	10				
+dnnl_binary_sub	oneDNN 알고리즘	remaining	10				
+dnnl_binary_ge	oneDNN 알고리즘	remaining	10				
+dnnl_binary_gt	oneDNN 알고리즘	remaining	10				
+dnnl_binary_le	oneDNN 알고리즘	remaining	10				
+dnnl_binary_lt	oneDNN 알고리즘	remaining	10				
+dnnl_binary_eq	oneDNN 알고리즘	remaining	10				
+dnnl_binary_ne	oneDNN 알고리즘	remaining	10				
+dnnl_binary_select	oneDNN 알고리즘	remaining	11				
+dnnl_binary_mul_inplace	oneDNN 알고리즘	remaining	10				
+dnnl_resampling_nearest	oneDNN 알고리즘	remaining	14				
+dnnl_resampling_linear	oneDNN 알고리즘	remaining	14				
+dnnl_reduction_max	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_min	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_sum	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_mul	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_mean	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_norm_lp_max	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_norm_lp_sum	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_norm_lp_power_p_max	oneDNN 알고리즘	remaining	12				
+dnnl_reduction_norm_lp_power_p_sum	oneDNN 알고리즘	remaining	12				
+dnnl_softmax_accurate	oneDNN 알고리즘	remaining	12				
+dnnl_softmax_log	oneDNN 알고리즘	remaining	12				
+dnnl_use_global_stats	oneDNN 정규화 플래그	remaining	12				
+dnnl_use_scale	oneDNN 정규화 플래그	remaining	12				
+dnnl_use_shift	oneDNN 정규화 플래그	remaining	12				
+dnnl_fuse_norm_relu	oneDNN 정규화 플래그	remaining	12				
+dnnl_fuse_norm_add_relu	oneDNN 정규화 플래그	remaining	12				
+dnnl_rms_norm	oneDNN 정규화 플래그	remaining	12				
+dnnl_f16	oneDNN 형식	remaining	2				
+dnnl_bf16	oneDNN 형식	remaining	2				
+dnnl_f32	oneDNN 형식	remaining	2				
+dnnl_s32	oneDNN 형식	remaining	2				
+dnnl_s8	oneDNN 형식	remaining	2				
+dnnl_u8	oneDNN 형식	remaining	2				
+dnnl_f64	oneDNN 형식	remaining	2				
+dnnl_boolean	oneDNN 형식	remaining	2				
+dnnl_f8_e5m2	oneDNN 형식	remaining	2				
+dnnl_f8_e4m3	oneDNN 형식	remaining	2				
+dnnl_s4	oneDNN 형식	remaining	5				
+dnnl_u4	oneDNN 형식	remaining	5				
+dnnl_e8m0	oneDNN 형식	remaining	5				
+dnnl_f4_e2m1	oneDNN 형식	remaining	5				
+dnnl_f4_e3m0	oneDNN 형식	remaining	5				
+dnnl_s64	oneDNN 형식	remaining	2				
+dnnl_u2	oneDNN 형식	remaining	5				
+dnnl_u3	oneDNN 형식	remaining	5				
+dnnl_fpmath_mode_strict	oneDNN 수치 모드	remaining	2				
+dnnl_fpmath_mode_bf16	oneDNN 수치 모드	remaining	2				
+dnnl_fpmath_mode_f16	oneDNN 수치 모드	remaining	2				
+dnnl_fpmath_mode_any	oneDNN 수치 모드	remaining	2				
+dnnl_fpmath_mode_tf32	oneDNN 수치 모드	remaining	2				
+dnnl_accumulation_mode_strict	oneDNN 수치 모드	remaining	4				
+dnnl_accumulation_mode_relaxed	oneDNN 수치 모드	remaining	4				
+dnnl_accumulation_mode_any	oneDNN 수치 모드	remaining	4				
+dnnl_accumulation_mode_s32	oneDNN 수치 모드	remaining	4				
+dnnl_accumulation_mode_f32	oneDNN 수치 모드	remaining	4				
+dnnl_accumulation_mode_f16	oneDNN 수치 모드	remaining	4				
+dnnl_rounding_mode_environment	oneDNN 수치 모드	remaining	2				
+dnnl_rounding_mode_stochastic	oneDNN 수치 모드	remaining	2				
+deterministic 속성	oneDNN 수치 모드	remaining	4				
+scales·zero_points 속성	oneDNN 수치 모드	remaining	5				
+post-ops 속성	oneDNN 수치 모드	remaining	25				
+dropout 속성	oneDNN 수치 모드	remaining	23				
+abs	oneDNN 그래프	remaining	10				
+abs_backward	oneDNN 그래프	remaining	23				
+add	oneDNN 그래프	remaining	10				
+avg_pool	oneDNN 그래프	remaining	14				
+avg_pool_backward	oneDNN 그래프	remaining	23				
+batch_norm_forward_training	oneDNN 그래프	remaining	23				
+batch_norm_inference	oneDNN 그래프	remaining	12				
+batch_norm_backward	oneDNN 그래프	remaining	23				
+bias_add	oneDNN 그래프	remaining	10				
+bias_add_backward	oneDNN 그래프	remaining	23				
+clamp	oneDNN 그래프	remaining	10				
+clamp_backward	oneDNN 그래프	remaining	23				
+concat	oneDNN 그래프	remaining	11				
+convolution	oneDNN 그래프	remaining	14				
+convolution_backward_data	oneDNN 그래프	remaining	23				
+convolution_backward_weights	oneDNN 그래프	remaining	23				
+conv_transpose	oneDNN 그래프	remaining	14				
+conv_transpose_backward_data	oneDNN 그래프	remaining	23				
+conv_transpose_backward_weights	oneDNN 그래프	remaining	23				
+dequantize	oneDNN 그래프	remaining	5				
+divide	oneDNN 그래프	remaining	10				
+dynamic_dequantize	oneDNN 그래프	remaining	5				
+dynamic_quantize	oneDNN 그래프	remaining	5				
+elu	oneDNN 그래프	remaining	10				
+elu_backward	oneDNN 그래프	remaining	23				
+end	oneDNN 그래프	remaining	25				
+exp	oneDNN 그래프	remaining	3				
+gelu	oneDNN 그래프	remaining	10				
+gelu_backward	oneDNN 그래프	remaining	23				
+group_norm	oneDNN 그래프	remaining	12				
+hard_sigmoid	oneDNN 그래프	remaining	10				
+hard_sigmoid_backward	oneDNN 그래프	remaining	23				
+hard_swish	oneDNN 그래프	remaining	10				
+hard_swish_backward	oneDNN 그래프	remaining	23				
+interpolate	oneDNN 그래프	remaining	14				
+interpolate_backward	oneDNN 그래프	remaining	23				
+layer_norm	oneDNN 그래프	remaining	12				
+layer_norm_backward	oneDNN 그래프	remaining	23				
+leaky_relu	oneDNN 그래프	remaining	10				
+log	oneDNN 그래프	remaining	3				
+log_softmax	oneDNN 그래프	remaining	12				
+log_softmax_backward	oneDNN 그래프	remaining	23				
+matmul	oneDNN 그래프	remaining	13				
+maximum	oneDNN 그래프	remaining	10				
+max_pool	oneDNN 그래프	remaining	14				
+max_pool_backward	oneDNN 그래프	remaining	23				
+minimum	oneDNN 그래프	remaining	10				
+mish	oneDNN 그래프	remaining	10				
+mish_backward	oneDNN 그래프	remaining	23				
+multiply	oneDNN 그래프	remaining	10				
+pow	oneDNN 그래프	remaining	3				
+prelu	oneDNN 그래프	remaining	10				
+prelu_backward	oneDNN 그래프	remaining	23				
+quantize	oneDNN 그래프	remaining	5				
+reciprocal	oneDNN 그래프	remaining	3				
+reduce_l1	oneDNN 그래프	remaining	12				
+reduce_l2	oneDNN 그래프	remaining	12				
+reduce_max	oneDNN 그래프	remaining	12				
+reduce_mean	oneDNN 그래프	remaining	12				
+reduce_min	oneDNN 그래프	remaining	12				
+reduce_prod	oneDNN 그래프	remaining	12				
+reduce_sum	oneDNN 그래프	remaining	12				
+relu	oneDNN 그래프	remaining	10				
+relu_backward	oneDNN 그래프	remaining	23				
+reorder	oneDNN 그래프	remaining	11				
+round	oneDNN 그래프	remaining	10				
+rms_norm	oneDNN 그래프	remaining	12				
+select	oneDNN 그래프	remaining	11				
+sigmoid	oneDNN 그래프	remaining	10				
+sigmoid_backward	oneDNN 그래프	remaining	23				
+softmax	oneDNN 그래프	remaining	12				
+softmax_backward	oneDNN 그래프	remaining	23				
+softplus	oneDNN 그래프	remaining	10				
+softplus_backward	oneDNN 그래프	remaining	23				
+sqrt	oneDNN 그래프	remaining	3				
+sqrt_backward	oneDNN 그래프	remaining	23				
+square	oneDNN 그래프	remaining	10				
+squared_difference	oneDNN 그래프	remaining	10				
+static_reshape	oneDNN 그래프	remaining	11				
+static_transpose	oneDNN 그래프	remaining	11				
+subtract	oneDNN 그래프	remaining	10				
+tanh	oneDNN 그래프	remaining	3				
+tanh_backward	oneDNN 그래프	remaining	23				
+type_cast	oneDNN 그래프	remaining	2				
+wildcard	oneDNN 그래프	remaining	25				
+gen_index	oneDNN 그래프	remaining	11				
+greater_equal	oneDNN 그래프	remaining	10				
+gemm	oneMKL BLAS	remaining	21				
+symm	oneMKL BLAS	remaining	21				
+hemm	oneMKL BLAS	remaining	21				
+syrk	oneMKL BLAS	remaining	21				
+herk	oneMKL BLAS	remaining	21				
+syr2k	oneMKL BLAS	remaining	21				
+her2k	oneMKL BLAS	remaining	21				
+trmm	oneMKL BLAS	remaining	21				
+trmm_oop	oneMKL BLAS	remaining	21				
+trsm	oneMKL BLAS	remaining	21				
+trsm_oop	oneMKL BLAS	remaining	21				
+dgmm	oneMKL BLAS	remaining	21				
+gemv	oneMKL BLAS	remaining	21				
+gbmv	oneMKL BLAS	remaining	21				
+ger	oneMKL BLAS	remaining	21				
+gerc	oneMKL BLAS	remaining	21				
+geru	oneMKL BLAS	remaining	21				
+hbmv	oneMKL BLAS	remaining	21				
+hemv	oneMKL BLAS	remaining	21				
+her	oneMKL BLAS	remaining	21				
+her2	oneMKL BLAS	remaining	21				
+hpmv	oneMKL BLAS	remaining	21				
+hpr	oneMKL BLAS	remaining	21				
+hpr2	oneMKL BLAS	remaining	21				
+sbmv	oneMKL BLAS	remaining	21				
+symv	oneMKL BLAS	remaining	21				
+syr	oneMKL BLAS	remaining	21				
+syr2	oneMKL BLAS	remaining	21				
+spmv	oneMKL BLAS	remaining	21				
+spr	oneMKL BLAS	remaining	21				
+spr2	oneMKL BLAS	remaining	21				
+tbmv	oneMKL BLAS	remaining	21				
+tbsv	oneMKL BLAS	remaining	21				
+tpmv	oneMKL BLAS	remaining	21				
+tpsv	oneMKL BLAS	remaining	21				
+trmv	oneMKL BLAS	remaining	21				
+trsv	oneMKL BLAS	remaining	21				
+dotc	oneMKL BLAS	remaining	21				
+dotu	oneMKL BLAS	remaining	21				
+iamax	oneMKL BLAS	remaining	21				
+iamin	oneMKL BLAS	remaining	21				
+asum	oneMKL BLAS	remaining	21				
+axpy	oneMKL BLAS	remaining	21				
+axpby	oneMKL BLAS	remaining	21				
+copy	oneMKL BLAS	remaining	21				
+dot	oneMKL BLAS	remaining	21				
+sdsdot	oneMKL BLAS	remaining	21				
+nrm2	oneMKL BLAS	remaining	21				
+rot	oneMKL BLAS	remaining	21				
+rot_explicit_scalars	oneMKL BLAS	remaining	21				
+rotg	oneMKL BLAS	remaining	21				
+rotm	oneMKL BLAS	remaining	21				
+rotmg	oneMKL BLAS	remaining	21				
+scal	oneMKL BLAS	remaining	21				
+swap	oneMKL BLAS	remaining	21				
+gemm_batch	oneMKL BLAS	remaining	21				
+gemm_batch_strided	oneMKL BLAS	remaining	21				
+gemm_batch_group	oneMKL BLAS	remaining	21				
+gemm_batch_span	oneMKL BLAS	remaining	21				
+syrk_batch	oneMKL BLAS	remaining	21				
+syrk_batch_strided	oneMKL BLAS	remaining	21				
+syrk_batch_group	oneMKL BLAS	remaining	21				
+trsm_batch	oneMKL BLAS	remaining	21				
+trsm_batch_strided	oneMKL BLAS	remaining	21				
+trsm_batch_group	oneMKL BLAS	remaining	21				
+dgmm_batch	oneMKL BLAS	remaining	21				
+dgmm_batch_strided	oneMKL BLAS	remaining	21				
+dgmm_batch_group	oneMKL BLAS	remaining	21				
+gemv_batch	oneMKL BLAS	remaining	21				
+gemv_batch_strided	oneMKL BLAS	remaining	21				
+gemv_batch_group	oneMKL BLAS	remaining	21				
+axpy_batch	oneMKL BLAS	remaining	21				
+axpy_batch_strided	oneMKL BLAS	remaining	21				
+axpy_batch_group	oneMKL BLAS	remaining	21				
+copy_batch	oneMKL BLAS	remaining	21				
+copy_batch_strided	oneMKL BLAS	remaining	21				
+copy_batch_group	oneMKL BLAS	remaining	21				
+gemmt	oneMKL BLAS	remaining	21				
+gemm_bias	oneMKL BLAS	remaining	21				
+imatcopy	oneMKL BLAS	remaining	21				
+omatcopy	oneMKL BLAS	remaining	21				
+omatadd	oneMKL BLAS	remaining	21				
+imatcopy_batch	oneMKL BLAS	remaining	21				
+imatcopy_batch_strided	oneMKL BLAS	remaining	21				
+imatcopy_batch_group	oneMKL BLAS	remaining	21				
+omatcopy_batch	oneMKL BLAS	remaining	21				
+omatcopy_batch_strided	oneMKL BLAS	remaining	21				
+omatcopy_batch_group	oneMKL BLAS	remaining	21				
+omatadd_batch	oneMKL BLAS	remaining	21				
+omatadd_batch_strided	oneMKL BLAS	remaining	21				
+potrf	oneMKL LAPACK	remaining	21				
+potrs	oneMKL LAPACK	remaining	21				
+potri	oneMKL LAPACK	remaining	21				
+trtri	oneMKL LAPACK	remaining	21				
+gesv	oneMKL LAPACK	remaining	21				
+gebrd	oneMKL LAPACK	remaining	21				
+geqrf	oneMKL LAPACK	remaining	21				
+geqrf_batch	oneMKL LAPACK	remaining	21				
+gesvd	oneMKL LAPACK	remaining	21				
+gesvda_batch	oneMKL LAPACK	remaining	21				
+getrf	oneMKL LAPACK	remaining	21				
+getrf_batch	oneMKL LAPACK	remaining	21				
+getrfnp	oneMKL LAPACK	remaining	21				
+getrfnp_batch	oneMKL LAPACK	remaining	21				
+getri	oneMKL LAPACK	remaining	21				
+getri_batch	oneMKL LAPACK	remaining	21				
+getrs	oneMKL LAPACK	remaining	21				
+getrs_batch	oneMKL LAPACK	remaining	21				
+getrsnp_batch	oneMKL LAPACK	remaining	21				
+heev	oneMKL LAPACK	remaining	21				
+heevd	oneMKL LAPACK	remaining	21				
+heevx	oneMKL LAPACK	remaining	21				
+hegvd	oneMKL LAPACK	remaining	21				
+hegvx	oneMKL LAPACK	remaining	21				
+hetrd	oneMKL LAPACK	remaining	21				
+hetrf	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+orgbr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+orgqr	oneMKL LAPACK	remaining	21				
+ormqr	oneMKL LAPACK	remaining	21				
+steqr	oneMKL LAPACK	remaining	21				
+syev	oneMKL LAPACK	remaining	21				
+syevd	oneMKL LAPACK	remaining	21				
+syevx	oneMKL LAPACK	remaining	21				
+sygvd	oneMKL LAPACK	remaining	21				
+sygvx	oneMKL LAPACK	remaining	21				
+sytrd	oneMKL LAPACK	remaining	21				
+trtrs	oneMKL LAPACK	remaining	21				
+ungbr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+ungqr	oneMKL LAPACK	remaining	21				
+unmqr	oneMKL LAPACK	remaining	21				
+gerqf	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+ormrq	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+unmrq	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+sytrf	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+orgtr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+ungtr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+ormtr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+unmtr	oneMKL LAPACK	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+gels	oneMKL LAPACK	remaining	21				
+potrf_batch	oneMKL LAPACK	remaining	21				
+potrs_batch	oneMKL LAPACK	remaining	21				
+geinv_batch	oneMKL LAPACK	remaining	21				
+orgqr_batch	oneMKL LAPACK	remaining	21				
+ungqr_batch	oneMKL LAPACK	remaining	21				
+ormqr_batch	oneMKL LAPACK	remaining	21				
+unmqr_batch	oneMKL LAPACK	remaining	21				
+trtrs_batch	oneMKL LAPACK	remaining	21				
+gels_batch	oneMKL LAPACK	remaining	21				
+omatcopy	oneMKL 희소 BLAS	remaining	21				
+omatconvert_buffer_size	oneMKL 희소 BLAS	remaining	21				
+omatconvert_analyze	oneMKL 희소 BLAS	remaining	21				
+omatconvert_get_nnz	oneMKL 희소 BLAS	remaining	21				
+omatconvert	oneMKL 희소 BLAS	remaining	21				
+sort_matrix	oneMKL 희소 BLAS	remaining	21				
+update_diagonal_values	oneMKL 희소 BLAS	remaining	21				
+optimize_gemv	oneMKL 희소 BLAS	remaining	21				
+optimize_trmv	oneMKL 희소 BLAS	remaining	21				
+optimize_trsv	oneMKL 희소 BLAS	remaining	21				
+optimize_gemm	oneMKL 희소 BLAS	remaining	21				
+optimize_trsm	oneMKL 희소 BLAS	remaining	21				
+gemv	oneMKL 희소 BLAS	remaining	21				
+gemvdot	oneMKL 희소 BLAS	remaining	21				
+symv	oneMKL 희소 BLAS	remaining	21				
+trmv	oneMKL 희소 BLAS	remaining	21				
+trsv	oneMKL 희소 BLAS	remaining	21				
+gemm	oneMKL 희소 BLAS	remaining	21				
+trsm	oneMKL 희소 BLAS	remaining	21				
+set_matmat_data	oneMKL 희소 BLAS	remaining	21				
+get_matmat_data	oneMKL 희소 BLAS	remaining	21				
+matmat	oneMKL 희소 BLAS	remaining	21				
+matmatd	oneMKL 희소 BLAS	remaining	21				
+omatadd_buffer_size	oneMKL 희소 BLAS	remaining	21				
+omatadd_analyze	oneMKL 희소 BLAS	remaining	21				
+omatadd_get_nnz	oneMKL 희소 BLAS	remaining	21				
+omatadd	oneMKL 희소 BLAS	remaining	21				
+init_matrix_handle	oneMKL 희소 BLAS	remaining	21				
+release_matrix_handle	oneMKL 희소 BLAS	remaining	21				
+set_matrix_property	oneMKL 희소 BLAS	remaining	21				
+set_csr_data	oneMKL 희소 BLAS	remaining	21				
+set_csc_data	oneMKL 희소 BLAS	remaining	21				
+set_coo_data	oneMKL 희소 BLAS	remaining	21				
+set_bsr_data	oneMKL 희소 BLAS	remaining	21				
+init_matmat_descr	oneMKL 희소 BLAS	remaining	21				
+release_matmat_descr	oneMKL 희소 BLAS	remaining	21				
+init_omatconvert_descr	oneMKL 희소 BLAS	remaining	21				
+release_omatconvert_descr	oneMKL 희소 BLAS	remaining	21				
+init_omatadd_descr	oneMKL 희소 BLAS	remaining	21				
+release_omatadd_descr	oneMKL 희소 BLAS	remaining	21				
+abs	oneMKL VM	remaining	3				
+acos	oneMKL VM	remaining	3				
+acosh	oneMKL VM	remaining	3				
+acospi	oneMKL VM	remaining	3				
+add	oneMKL VM	remaining	3				
+arg	oneMKL VM	excluded					oneMKL 문서의 GPU 지원표에서 복소수 VM은 Intel GPU가 아니오
+asin	oneMKL VM	remaining	3				
+asinh	oneMKL VM	remaining	3				
+asinpi	oneMKL VM	remaining	3				
+atan	oneMKL VM	remaining	3				
+atan2	oneMKL VM	remaining	3				
+atan2pi	oneMKL VM	remaining	3				
+atanh	oneMKL VM	remaining	3				
+atanpi	oneMKL VM	remaining	3				
+cbrt	oneMKL VM	remaining	3				
+cdfnorm	oneMKL VM	remaining	3				
+cdfnorminv	oneMKL VM	remaining	3				
+ceil	oneMKL VM	remaining	3				
+cis	oneMKL VM	excluded					oneMKL 문서의 GPU 지원표에서 복소수 VM은 Intel GPU가 아니오
+conj	oneMKL VM	excluded					oneMKL 문서의 GPU 지원표에서 복소수 VM은 Intel GPU가 아니오
+copysign	oneMKL VM	remaining	3				
+cos	oneMKL VM	remaining	3				
+cosd	oneMKL VM	remaining	3				
+cosh	oneMKL VM	remaining	3				
+cospi	oneMKL VM	remaining	3				
+div	oneMKL VM	remaining	3				
+erf	oneMKL VM	remaining	3				
+erfc	oneMKL VM	remaining	3				
+erfcinv	oneMKL VM	remaining	3				
+erfcx	oneMKL VM	remaining	3				
+erfinv	oneMKL VM	remaining	3				
+exp	oneMKL VM	remaining	3				
+exp10	oneMKL VM	remaining	3				
+exp2	oneMKL VM	remaining	3				
+expint1	oneMKL VM	remaining	3				
+expm1	oneMKL VM	remaining	3				
+fdim	oneMKL VM	remaining	3				
+floor	oneMKL VM	remaining	3				
+fmax	oneMKL VM	remaining	3				
+fmin	oneMKL VM	remaining	3				
+fmod	oneMKL VM	remaining	3				
+frac	oneMKL VM	remaining	3				
+hypot	oneMKL VM	remaining	3				
+i0	oneMKL VM	remaining	3				
+i1	oneMKL VM	remaining	3				
+inv	oneMKL VM	remaining	3				
+invcbrt	oneMKL VM	remaining	3				
+invsqrt	oneMKL VM	remaining	3				
+j0	oneMKL VM	remaining	3				
+j1	oneMKL VM	remaining	3				
+jn	oneMKL VM	remaining	3				
+lgamma	oneMKL VM	remaining	3				
+linearfrac	oneMKL VM	remaining	3				
+ln	oneMKL VM	remaining	3				
+log10	oneMKL VM	remaining	3				
+log1p	oneMKL VM	remaining	3				
+log2	oneMKL VM	remaining	3				
+logb	oneMKL VM	remaining	3				
+maxmag	oneMKL VM	remaining	3				
+minmag	oneMKL VM	remaining	3				
+modf	oneMKL VM	remaining	3				
+mul	oneMKL VM	remaining	3				
+mulbyconj	oneMKL VM	excluded					oneMKL 문서의 GPU 지원표에서 복소수 VM은 Intel GPU가 아니오
+nearbyint	oneMKL VM	remaining	3				
+nextafter	oneMKL VM	remaining	3				
+pow	oneMKL VM	remaining	3				
+pow2o3	oneMKL VM	remaining	3				
+pow3o2	oneMKL VM	remaining	3				
+powr	oneMKL VM	remaining	3				
+powx	oneMKL VM	remaining	3				
+remainder	oneMKL VM	remaining	3				
+rint	oneMKL VM	remaining	3				
+round	oneMKL VM	remaining	3				
+sin	oneMKL VM	remaining	3				
+sincos	oneMKL VM	remaining	3				
+sincospi	oneMKL VM	remaining	3				
+sind	oneMKL VM	remaining	3				
+sinh	oneMKL VM	remaining	3				
+sinpi	oneMKL VM	remaining	3				
+sqr	oneMKL VM	remaining	3				
+sqrt	oneMKL VM	remaining	3				
+sub	oneMKL VM	remaining	3				
+tan	oneMKL VM	remaining	3				
+tand	oneMKL VM	remaining	3				
+tanh	oneMKL VM	remaining	3				
+tanpi	oneMKL VM	remaining	3				
+tgamma	oneMKL VM	remaining	3				
+trunc	oneMKL VM	remaining	3				
+y0	oneMKL VM	remaining	3				
+y1	oneMKL VM	remaining	3				
+yn	oneMKL VM	remaining	3				
+get_mode	oneMKL VM	remaining	3				
+set_mode	oneMKL VM	remaining	3				
+get_status	oneMKL VM	remaining	3				
+set_status	oneMKL VM	remaining	3				
+clear_status	oneMKL VM	remaining	3				
+uniform	oneMKL RNG	remaining	20				
+gaussian	oneMKL RNG	remaining	20				
+gaussian_mv	oneMKL RNG	remaining	20				
+lognormal	oneMKL RNG	remaining	20				
+beta	oneMKL RNG	remaining	20				
+cauchy	oneMKL RNG	remaining	20				
+chi_square	oneMKL RNG	remaining	20				
+exponential	oneMKL RNG	remaining	20				
+gamma	oneMKL RNG	remaining	20				
+gumbel	oneMKL RNG	remaining	20				
+laplace	oneMKL RNG	remaining	20				
+rayleigh	oneMKL RNG	remaining	20				
+weibull	oneMKL RNG	remaining	20				
+bernoulli	oneMKL RNG	remaining	20				
+binomial	oneMKL RNG	remaining	20				
+geometric	oneMKL RNG	remaining	20				
+hypergeometric	oneMKL RNG	remaining	20				
+multinomial	oneMKL RNG	remaining	20				
+negative_binomial	oneMKL RNG	remaining	20				
+poisson	oneMKL RNG	remaining	20				
+poisson_v	oneMKL RNG	remaining	20				
+uniform_bits	oneMKL RNG	remaining	20				
+bits	oneMKL RNG	remaining	20				
+philox4x32x10	oneMKL RNG	remaining	20				
+mrg32k3a	oneMKL RNG	remaining	20				
+mcg31m1	oneMKL RNG	remaining	20				
+mcg59	oneMKL RNG	remaining	20				
+r250	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+wichmann_hill	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+mt19937	oneMKL RNG	remaining	20				
+sfmt19937	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+mt2203	oneMKL RNG	remaining	20				
+ars5	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+nondeterministic	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+sobol	oneMKL RNG	remaining	20				
+niederreiter	oneMKL RNG	excluded					oneMKL 문서의 GPU 지원표에서 Intel GPU가 아니오: CPU에서만 돈다
+raw_sum	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+central_sum	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+raw_moment	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+central_moment	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+mean	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+variation	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+skewness	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+kurtosis	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+min	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+max	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+min_max	oneMKL 통계	excluded					oneMKL 문서의 GPU 지원표에서 요약 통계 전체가 Intel GPU 아니오. GPU에서 도는 기초 통계는 I22의 oneDAL basic_statistics
+1차원·2차원·3차원 복소-복소	oneMKL DFT	remaining	19				
+1차원·2차원·3차원 실수-복소	oneMKL DFT	remaining	19				
+distributed_dft(여러 장치)	oneMKL DFT	excluded					여러 장치용. 이 시스템의 Intel Arc는 한 장
+linear_spline	oneMKL 데이터 맞춤	remaining	21				
+cubic_spline::hermite	oneMKL 데이터 맞춤	remaining	21				
+interpolate	oneMKL 데이터 맞춤	remaining	21				
+basic_statistics	oneDAL	remaining	22				
+chebyshev_distance	oneDAL	remaining	22				
+connected_components	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+cosine_distance	oneDAL	remaining	22				
+covariance	oneDAL	remaining	22				
+dbscan	oneDAL	remaining	22				
+decision_forest	oneDAL	remaining	22				
+decision_tree	oneDAL	remaining	22				
+finiteness_checker	oneDAL	remaining	22				
+jaccard	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+kmeans	oneDAL	remaining	22				
+kmeans_init	oneDAL	remaining	22				
+knn	oneDAL	remaining	22				
+linear_kernel	oneDAL	remaining	22				
+linear_regression	oneDAL	remaining	22				
+logistic_regression	oneDAL	remaining	22				
+logloss_objective	oneDAL	remaining	22				
+louvain	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+minkowski_distance	oneDAL	remaining	22				
+newton_cg	oneDAL	remaining	22				
+objective_function	oneDAL	remaining	22				
+pca	oneDAL	remaining	22				
+polynomial_kernel	oneDAL	remaining	22				
+rbf_kernel	oneDAL	remaining	22				
+shortest_paths	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+sigmoid_kernel	oneDAL	remaining	22				
+subgraph_isomorphism	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+svm	oneDAL	remaining	22				
+triangle_counting	oneDAL	excluded					설치된 oneDAL의 GPU 정책 내보내기가 0건: 그래프 알고리즘은 CPU에서만 돈다
+extra_trees	oneDAL	remaining	22				
+ELEMENT_WISE_IDENTITY	DirectML	remaining	11				
+ELEMENT_WISE_ABS	DirectML	remaining	10				
+ELEMENT_WISE_ACOS	DirectML	remaining	3				
+ELEMENT_WISE_ADD	DirectML	remaining	10				
+ELEMENT_WISE_ASIN	DirectML	remaining	3				
+ELEMENT_WISE_ATAN	DirectML	remaining	3				
+ELEMENT_WISE_CEIL	DirectML	remaining	10				
+ELEMENT_WISE_CLIP	DirectML	remaining	10				
+ELEMENT_WISE_COS	DirectML	remaining	3				
+ELEMENT_WISE_DIVIDE	DirectML	remaining	10				
+ELEMENT_WISE_EXP	DirectML	remaining	3				
+ELEMENT_WISE_FLOOR	DirectML	remaining	10				
+ELEMENT_WISE_LOG	DirectML	remaining	3				
+ELEMENT_WISE_LOGICAL_AND	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_EQUALS	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_GREATER_THAN	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_LESS_THAN	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_NOT	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_OR	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_XOR	DirectML	remaining	10				
+ELEMENT_WISE_MAX	DirectML	remaining	10				
+ELEMENT_WISE_MEAN	DirectML	remaining	10				
+ELEMENT_WISE_MIN	DirectML	remaining	10				
+ELEMENT_WISE_MULTIPLY	DirectML	remaining	10				
+ELEMENT_WISE_POW	DirectML	remaining	3				
+ELEMENT_WISE_CONSTANT_POW	DirectML	remaining	3				
+ELEMENT_WISE_RECIP	DirectML	remaining	3				
+ELEMENT_WISE_SIN	DirectML	remaining	3				
+ELEMENT_WISE_SQRT	DirectML	remaining	3				
+ELEMENT_WISE_SUBTRACT	DirectML	remaining	10				
+ELEMENT_WISE_TAN	DirectML	remaining	3				
+ELEMENT_WISE_THRESHOLD	DirectML	remaining	10				
+ELEMENT_WISE_QUANTIZE_LINEAR	DirectML	remaining	5				
+ELEMENT_WISE_DEQUANTIZE_LINEAR	DirectML	remaining	5				
+ACTIVATION_ELU	DirectML	remaining	10				
+ACTIVATION_HARDMAX	DirectML	remaining	12				
+ACTIVATION_HARD_SIGMOID	DirectML	remaining	10				
+ACTIVATION_IDENTITY	DirectML	remaining	11				
+ACTIVATION_LEAKY_RELU	DirectML	remaining	10				
+ACTIVATION_LINEAR	DirectML	remaining	10				
+ACTIVATION_LOG_SOFTMAX	DirectML	remaining	12				
+ACTIVATION_PARAMETERIZED_RELU	DirectML	remaining	10				
+ACTIVATION_PARAMETRIC_SOFTPLUS	DirectML	remaining	10				
+ACTIVATION_RELU	DirectML	remaining	10				
+ACTIVATION_SCALED_ELU	DirectML	remaining	10				
+ACTIVATION_SCALED_TANH	DirectML	remaining	10				
+ACTIVATION_SIGMOID	DirectML	remaining	10				
+ACTIVATION_SOFTMAX	DirectML	remaining	12				
+ACTIVATION_SOFTPLUS	DirectML	remaining	10				
+ACTIVATION_SOFTSIGN	DirectML	remaining	10				
+ACTIVATION_TANH	DirectML	remaining	3				
+ACTIVATION_THRESHOLDED_RELU	DirectML	remaining	10				
+CONVOLUTION	DirectML	remaining	14				
+GEMM	DirectML	remaining	13				
+REDUCE	DirectML	remaining	12				
+AVERAGE_POOLING	DirectML	remaining	14				
+LP_POOLING	DirectML	remaining	14				
+MAX_POOLING	DirectML	remaining	14				
+ROI_POOLING	DirectML	remaining	18				
+SLICE	DirectML	remaining	11				
+CAST	DirectML	remaining	2				
+SPLIT	DirectML	remaining	11				
+JOIN	DirectML	remaining	11				
+PADDING	DirectML	remaining	11				
+VALUE_SCALE_2D	DirectML	remaining	10				
+UPSAMPLE_2D	DirectML	remaining	14				
+GATHER	DirectML	remaining	11				
+SPACE_TO_DEPTH	DirectML	remaining	11				
+DEPTH_TO_SPACE	DirectML	remaining	11				
+TILE	DirectML	remaining	11				
+TOP_K	DirectML	remaining	11				
+BATCH_NORMALIZATION	DirectML	remaining	12				
+MEAN_VARIANCE_NORMALIZATION	DirectML	remaining	12				
+LOCAL_RESPONSE_NORMALIZATION	DirectML	remaining	12				
+LP_NORMALIZATION	DirectML	remaining	12				
+RNN	DirectML	remaining	16				
+LSTM	DirectML	remaining	16				
+GRU	DirectML	remaining	16				
+ELEMENT_WISE_SIGN	DirectML	remaining	10				
+ELEMENT_WISE_IS_NAN	DirectML	remaining	10				
+ELEMENT_WISE_ERF	DirectML	remaining	3				
+ELEMENT_WISE_SINH	DirectML	remaining	3				
+ELEMENT_WISE_COSH	DirectML	remaining	3				
+ELEMENT_WISE_TANH	DirectML	remaining	3				
+ELEMENT_WISE_ASINH	DirectML	remaining	3				
+ELEMENT_WISE_ACOSH	DirectML	remaining	3				
+ELEMENT_WISE_ATANH	DirectML	remaining	3				
+ELEMENT_WISE_IF	DirectML	remaining	11				
+ELEMENT_WISE_ADD1	DirectML	remaining	10				
+ACTIVATION_SHRINK	DirectML	remaining	10				
+MAX_POOLING1	DirectML	remaining	14				
+MAX_UNPOOLING	DirectML	remaining	14				
+DIAGONAL_MATRIX	DirectML	remaining	11				
+SCATTER_ELEMENTS	DirectML	remaining	11				
+SCATTER	DirectML	remaining	11				
+ONE_HOT	DirectML	remaining	11				
+RESAMPLE	DirectML	remaining	14				
+ELEMENT_WISE_BIT_SHIFT_LEFT	DirectML	remaining	10				
+ELEMENT_WISE_BIT_SHIFT_RIGHT	DirectML	remaining	10				
+ELEMENT_WISE_ROUND	DirectML	remaining	10				
+ELEMENT_WISE_IS_INFINITY	DirectML	remaining	10				
+ELEMENT_WISE_MODULUS_TRUNCATE	DirectML	remaining	10				
+ELEMENT_WISE_MODULUS_FLOOR	DirectML	remaining	10				
+FILL_VALUE_CONSTANT	DirectML	remaining	11				
+FILL_VALUE_SEQUENCE	DirectML	remaining	11				
+CUMULATIVE_SUMMATION	DirectML	remaining	12				
+REVERSE_SUBSEQUENCES	DirectML	remaining	11				
+GATHER_ELEMENTS	DirectML	remaining	11				
+GATHER_ND	DirectML	remaining	11				
+SCATTER_ND	DirectML	remaining	11				
+MAX_POOLING2	DirectML	remaining	14				
+SLICE1	DirectML	remaining	11				
+TOP_K1	DirectML	remaining	11				
+DEPTH_TO_SPACE1	DirectML	remaining	11				
+SPACE_TO_DEPTH1	DirectML	remaining	11				
+MEAN_VARIANCE_NORMALIZATION1	DirectML	remaining	12				
+RESAMPLE1	DirectML	remaining	14				
+MATRIX_MULTIPLY_INTEGER	DirectML	remaining	13				
+QUANTIZED_LINEAR_MATRIX_MULTIPLY	DirectML	remaining	13				
+CONVOLUTION_INTEGER	DirectML	remaining	14				
+QUANTIZED_LINEAR_CONVOLUTION	DirectML	remaining	14				
+ELEMENT_WISE_BIT_AND	DirectML	remaining	10				
+ELEMENT_WISE_BIT_OR	DirectML	remaining	10				
+ELEMENT_WISE_BIT_XOR	DirectML	remaining	10				
+ELEMENT_WISE_BIT_NOT	DirectML	remaining	10				
+ELEMENT_WISE_BIT_COUNT	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_GREATER_THAN_OR_EQUAL	DirectML	remaining	10				
+ELEMENT_WISE_LOGICAL_LESS_THAN_OR_EQUAL	DirectML	remaining	10				
+ACTIVATION_CELU	DirectML	remaining	10				
+ACTIVATION_RELU_GRAD	DirectML	remaining	23				
+AVERAGE_POOLING_GRAD	DirectML	remaining	23				
+MAX_POOLING_GRAD	DirectML	remaining	23				
+RANDOM_GENERATOR	DirectML	remaining	20				
+NONZERO_COORDINATES	DirectML	remaining	11				
+RESAMPLE_GRAD	DirectML	remaining	23				
+SLICE_GRAD	DirectML	remaining	23				
+ADAM_OPTIMIZER	DirectML	remaining	24				
+ARGMIN	DirectML	remaining	11				
+ARGMAX	DirectML	remaining	11				
+ROI_ALIGN	DirectML	remaining	18				
+GATHER_ND1	DirectML	remaining	11				
+ELEMENT_WISE_ATAN_YX	DirectML	remaining	3				
+ELEMENT_WISE_CLIP_GRAD	DirectML	remaining	23				
+ELEMENT_WISE_DIFFERENCE_SQUARE	DirectML	remaining	10				
+LOCAL_RESPONSE_NORMALIZATION_GRAD	DirectML	remaining	23				
+CUMULATIVE_PRODUCT	DirectML	remaining	12				
+BATCH_NORMALIZATION_GRAD	DirectML	remaining	23				
+ELEMENT_WISE_QUANTIZED_LINEAR_ADD	DirectML	remaining	10				
+DYNAMIC_QUANTIZE_LINEAR	DirectML	remaining	5				
+ROI_ALIGN1	DirectML	remaining	18				
+ROI_ALIGN_GRAD	DirectML	remaining	23				
+BATCH_NORMALIZATION_TRAINING	DirectML	remaining	23				
+BATCH_NORMALIZATION_TRAINING_GRAD	DirectML	remaining	23				
+ELEMENT_WISE_CLIP1	DirectML	remaining	10				
+ELEMENT_WISE_CLIP_GRAD1	DirectML	remaining	23				
+PADDING1	DirectML	remaining	11				
+ELEMENT_WISE_NEGATE	DirectML	remaining	10				
+ACTIVATION_GELU	DirectML	remaining	10				
+ACTIVATION_SOFTMAX1	DirectML	remaining	12				
+ACTIVATION_LOG_SOFTMAX1	DirectML	remaining	12				
+ACTIVATION_HARDMAX1	DirectML	remaining	12				
+RESAMPLE2	DirectML	remaining	14				
+RESAMPLE_GRAD1	DirectML	remaining	23				
+DIAGONAL_MATRIX1	DirectML	remaining	11				
+MULTIHEAD_ATTENTION	DirectML	remaining	15				
+LP_POOLING1	DirectML	remaining	14				
+AVERAGE_POOLING1	DirectML	remaining	14				
+ACTIVATION_SWISH	DirectML	remaining	10				
+ACTIVATION_HARD_SWISH	DirectML	remaining	10				
+QUANTIZED_LINEAR_AVERAGE_POOLING	DirectML	remaining	14				
+MATRIX_MULTIPLY_INTEGER_TO_FLOAT	DirectML	remaining	13				
+MEAN_VARIANCE_NORMALIZATION2	DirectML	remaining	12				
+MULTIHEAD_ATTENTION1	DirectML	remaining	15				
+QUANTIZE	DirectML	remaining	5				
+DEQUANTIZE	DirectML	remaining	5				
+RESAMPLE3	DirectML	remaining	14				
+FOLD	DirectML	remaining	14				
+UNFOLD	DirectML	remaining	14				
+Abs	ONNX Runtime DirectML EP	remaining	10				
+Acos	ONNX Runtime DirectML EP	remaining	3				
+Acosh	ONNX Runtime DirectML EP	remaining	3				
+Add	ONNX Runtime DirectML EP	remaining	10				
+Affine	ONNX Runtime DirectML EP	remaining	14				
+And	ONNX Runtime DirectML EP	remaining	10				
+ArgMax	ONNX Runtime DirectML EP	remaining	11				
+ArgMin	ONNX Runtime DirectML EP	remaining	11				
+Asin	ONNX Runtime DirectML EP	remaining	3				
+Asinh	ONNX Runtime DirectML EP	remaining	3				
+Atan	ONNX Runtime DirectML EP	remaining	3				
+Atanh	ONNX Runtime DirectML EP	remaining	3				
+AveragePool	ONNX Runtime DirectML EP	remaining	14				
+BatchNormalization	ONNX Runtime DirectML EP	remaining	12				
+BitShift	ONNX Runtime DirectML EP	remaining	10				
+BitwiseAnd	ONNX Runtime DirectML EP	remaining	10				
+BitwiseNot	ONNX Runtime DirectML EP	remaining	10				
+BitwiseOr	ONNX Runtime DirectML EP	remaining	10				
+BitwiseXor	ONNX Runtime DirectML EP	remaining	10				
+Cast	ONNX Runtime DirectML EP	remaining	2				
+CastLike	ONNX Runtime DirectML EP	remaining	2				
+Ceil	ONNX Runtime DirectML EP	remaining	10				
+Celu	ONNX Runtime DirectML EP	remaining	10				
+Clip	ONNX Runtime DirectML EP	remaining	10				
+Col2Im	ONNX Runtime DirectML EP	remaining	14				
+Concat	ONNX Runtime DirectML EP	remaining	11				
+ConcatFromSequence	ONNX Runtime DirectML EP	remaining	25				
+ConstantOfShape	ONNX Runtime DirectML EP	remaining	11				
+Conv	ONNX Runtime DirectML EP	remaining	14				
+ConvInteger	ONNX Runtime DirectML EP	remaining	14				
+ConvTranspose	ONNX Runtime DirectML EP	remaining	14				
+Cos	ONNX Runtime DirectML EP	remaining	3				
+Cosh	ONNX Runtime DirectML EP	remaining	3				
+Crop	ONNX Runtime DirectML EP	remaining	18				
+CumSum	ONNX Runtime DirectML EP	remaining	12				
+DFT	ONNX Runtime DirectML EP	remaining	19				
+DepthToSpace	ONNX Runtime DirectML EP	remaining	11				
+DequantizeLinear	ONNX Runtime DirectML EP	remaining	5				
+Div	ONNX Runtime DirectML EP	remaining	10				
+Dropout	ONNX Runtime DirectML EP	remaining	23				
+DynamicQuantizeLinear	ONNX Runtime DirectML EP	remaining	5				
+Einsum	ONNX Runtime DirectML EP	remaining	13				
+Elu	ONNX Runtime DirectML EP	remaining	10				
+Equal	ONNX Runtime DirectML EP	remaining	10				
+Erf	ONNX Runtime DirectML EP	remaining	3				
+Exp	ONNX Runtime DirectML EP	remaining	3				
+Expand	ONNX Runtime DirectML EP	remaining	11				
+EyeLike	ONNX Runtime DirectML EP	remaining	11				
+Flatten	ONNX Runtime DirectML EP	remaining	11				
+Floor	ONNX Runtime DirectML EP	remaining	10				
+GRU	ONNX Runtime DirectML EP	remaining	16				
+Gather	ONNX Runtime DirectML EP	remaining	11				
+GatherElements	ONNX Runtime DirectML EP	remaining	11				
+GatherND	ONNX Runtime DirectML EP	remaining	11				
+Gemm	ONNX Runtime DirectML EP	remaining	13				
+GlobalAveragePool	ONNX Runtime DirectML EP	remaining	14				
+GlobalLpPool	ONNX Runtime DirectML EP	remaining	14				
+GlobalMaxPool	ONNX Runtime DirectML EP	remaining	14				
+Greater	ONNX Runtime DirectML EP	remaining	10				
+GreaterOrEqual	ONNX Runtime DirectML EP	remaining	10				
+GridSample	ONNX Runtime DirectML EP	remaining	14				
+GroupNorm	ONNX Runtime DirectML EP	remaining	12				
+HardSigmoid	ONNX Runtime DirectML EP	remaining	10				
+Hardmax	ONNX Runtime DirectML EP	remaining	12				
+Identity	ONNX Runtime DirectML EP	remaining	11				
+If	ONNX Runtime DirectML EP	remaining	25				
+ImageScaler	ONNX Runtime DirectML EP	remaining	18				
+InstanceNormalization	ONNX Runtime DirectML EP	remaining	12				
+IsInf	ONNX Runtime DirectML EP	remaining	10				
+IsNaN	ONNX Runtime DirectML EP	remaining	10				
+LRN	ONNX Runtime DirectML EP	remaining	12				
+LSTM	ONNX Runtime DirectML EP	remaining	16				
+LayerNormalization	ONNX Runtime DirectML EP	remaining	12				
+LeakyRelu	ONNX Runtime DirectML EP	remaining	10				
+Less	ONNX Runtime DirectML EP	remaining	10				
+LessOrEqual	ONNX Runtime DirectML EP	remaining	10				
+Log	ONNX Runtime DirectML EP	remaining	3				
+LogSoftmax	ONNX Runtime DirectML EP	remaining	12				
+LpNormalization	ONNX Runtime DirectML EP	remaining	12				
+LpPool	ONNX Runtime DirectML EP	remaining	14				
+MatMul	ONNX Runtime DirectML EP	remaining	13				
+MatMulInteger	ONNX Runtime DirectML EP	remaining	13				
+Max	ONNX Runtime DirectML EP	remaining	10				
+MaxPool	ONNX Runtime DirectML EP	remaining	14				
+MaxRoiPool	ONNX Runtime DirectML EP	remaining	18				
+MaxUnpool	ONNX Runtime DirectML EP	remaining	14				
+Mean	ONNX Runtime DirectML EP	remaining	10				
+MeanVarianceNormalization	ONNX Runtime DirectML EP	remaining	12				
+MemcpyFromHost	ONNX Runtime DirectML EP	remaining	25				
+MemcpyToHost	ONNX Runtime DirectML EP	remaining	25				
+Min	ONNX Runtime DirectML EP	remaining	10				
+Mod	ONNX Runtime DirectML EP	remaining	10				
+Mul	ONNX Runtime DirectML EP	remaining	10				
+Neg	ONNX Runtime DirectML EP	remaining	10				
+NonZero	ONNX Runtime DirectML EP	remaining	11				
+Not	ONNX Runtime DirectML EP	remaining	10				
+OneHot	ONNX Runtime DirectML EP	remaining	11				
+OptionalGetElement	ONNX Runtime DirectML EP	remaining	25				
+OptionalHasElement	ONNX Runtime DirectML EP	remaining	25				
+Or	ONNX Runtime DirectML EP	remaining	10				
+PRelu	ONNX Runtime DirectML EP	remaining	10				
+Pad	ONNX Runtime DirectML EP	remaining	11				
+ParametricSoftplus	ONNX Runtime DirectML EP	remaining	10				
+Pow	ONNX Runtime DirectML EP	remaining	3				
+QLinearConv	ONNX Runtime DirectML EP	remaining	14				
+QLinearMatMul	ONNX Runtime DirectML EP	remaining	13				
+QuantizeLinear	ONNX Runtime DirectML EP	remaining	5				
+RNN	ONNX Runtime DirectML EP	remaining	16				
+Range	ONNX Runtime DirectML EP	remaining	11				
+Reciprocal	ONNX Runtime DirectML EP	remaining	3				
+ReduceL1	ONNX Runtime DirectML EP	remaining	12				
+ReduceL2	ONNX Runtime DirectML EP	remaining	12				
+ReduceLogSum	ONNX Runtime DirectML EP	remaining	12				
+ReduceLogSumExp	ONNX Runtime DirectML EP	remaining	12				
+ReduceMax	ONNX Runtime DirectML EP	remaining	12				
+ReduceMean	ONNX Runtime DirectML EP	remaining	12				
+ReduceMin	ONNX Runtime DirectML EP	remaining	12				
+ReduceProd	ONNX Runtime DirectML EP	remaining	12				
+ReduceSum	ONNX Runtime DirectML EP	remaining	12				
+ReduceSumSquare	ONNX Runtime DirectML EP	remaining	12				
+Relu	ONNX Runtime DirectML EP	remaining	10				
+Reshape	ONNX Runtime DirectML EP	remaining	11				
+Resize	ONNX Runtime DirectML EP	remaining	14				
+ReverseSequence	ONNX Runtime DirectML EP	remaining	11				
+RoiAlign	ONNX Runtime DirectML EP	remaining	18				
+Round	ONNX Runtime DirectML EP	remaining	10				
+STFT	ONNX Runtime DirectML EP	remaining	19				
+ScaledTanh	ONNX Runtime DirectML EP	remaining	10				
+Scatter	ONNX Runtime DirectML EP	remaining	11				
+ScatterElements	ONNX Runtime DirectML EP	remaining	11				
+ScatterND	ONNX Runtime DirectML EP	remaining	11				
+Selu	ONNX Runtime DirectML EP	remaining	10				
+SequenceAt	ONNX Runtime DirectML EP	remaining	25				
+SequenceConstruct	ONNX Runtime DirectML EP	remaining	25				
+SequenceEmpty	ONNX Runtime DirectML EP	remaining	25				
+SequenceErase	ONNX Runtime DirectML EP	remaining	25				
+SequenceInsert	ONNX Runtime DirectML EP	remaining	25				
+SequenceLength	ONNX Runtime DirectML EP	remaining	25				
+Shape	ONNX Runtime DirectML EP	remaining	11				
+Shrink	ONNX Runtime DirectML EP	remaining	10				
+Sigmoid	ONNX Runtime DirectML EP	remaining	10				
+Sign	ONNX Runtime DirectML EP	remaining	10				
+SimplifiedLayerNormalization	ONNX Runtime DirectML EP	remaining	12				
+Sin	ONNX Runtime DirectML EP	remaining	3				
+Sinh	ONNX Runtime DirectML EP	remaining	3				
+Size	ONNX Runtime DirectML EP	remaining	11				
+Slice	ONNX Runtime DirectML EP	remaining	11				
+Softmax	ONNX Runtime DirectML EP	remaining	12				
+Softplus	ONNX Runtime DirectML EP	remaining	10				
+Softsign	ONNX Runtime DirectML EP	remaining	10				
+SpaceToDepth	ONNX Runtime DirectML EP	remaining	11				
+Split	ONNX Runtime DirectML EP	remaining	11				
+Sqrt	ONNX Runtime DirectML EP	remaining	3				
+Squeeze	ONNX Runtime DirectML EP	remaining	11				
+Sub	ONNX Runtime DirectML EP	remaining	10				
+Sum	ONNX Runtime DirectML EP	remaining	10				
+Tan	ONNX Runtime DirectML EP	remaining	3				
+Tanh	ONNX Runtime DirectML EP	remaining	3				
+ThresholdedRelu	ONNX Runtime DirectML EP	remaining	10				
+Tile	ONNX Runtime DirectML EP	remaining	11				
+TopK	ONNX Runtime DirectML EP	remaining	11				
+Transpose	ONNX Runtime DirectML EP	remaining	11				
+Trilu	ONNX Runtime DirectML EP	remaining	11				
+Unsqueeze	ONNX Runtime DirectML EP	remaining	11				
+Upsample	ONNX Runtime DirectML EP	remaining	14				
+Where	ONNX Runtime DirectML EP	remaining	11				
+Xor	ONNX Runtime DirectML EP	remaining	10				
+Attention	ONNX Runtime DirectML EP	remaining	15				
+BiasAdd	ONNX Runtime DirectML EP	remaining	10				
+BiasGelu	ONNX Runtime DirectML EP	remaining	10				
+BiasSplitGelu	ONNX Runtime DirectML EP	remaining	10				
+ConvTransposeWithDynamicPads	ONNX Runtime DirectML EP	remaining	14				
+DynamicQuantizeMatMul	ONNX Runtime DirectML EP	remaining	13				
+EmbedLayerNormalization	ONNX Runtime DirectML EP	remaining	12				
+FastGelu	ONNX Runtime DirectML EP	remaining	10				
+FusedMatMul	ONNX Runtime DirectML EP	remaining	13				
+FusedMatMulActivation	ONNX Runtime DirectML EP	remaining	13				
+Gelu	ONNX Runtime DirectML EP	remaining	10				
+GroupQueryAttention	ONNX Runtime DirectML EP	remaining	15				
+MatMulIntegerToFloat	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBits	ONNX Runtime DirectML EP	remaining	13				
+MultiHeadAttention	ONNX Runtime DirectML EP	remaining	15				
+NhwcConv	ONNX Runtime DirectML EP	remaining	14				
+QAttention	ONNX Runtime DirectML EP	remaining	15				
+QLinearAdd	ONNX Runtime DirectML EP	remaining	10				
+QLinearAveragePool	ONNX Runtime DirectML EP	remaining	14				
+QLinearConcat	ONNX Runtime DirectML EP	remaining	11				
+QLinearGlobalAveragePool	ONNX Runtime DirectML EP	remaining	14				
+QLinearSigmoid	ONNX Runtime DirectML EP	remaining	10				
+QuickGelu	ONNX Runtime DirectML EP	remaining	10				
+RotaryEmbedding	ONNX Runtime DirectML EP	remaining	15				
+SkipLayerNormalization	ONNX Runtime DirectML EP	remaining	12				
+SkipSimplifiedLayerNormalization	ONNX Runtime DirectML EP	remaining	12				
+DmlFusedAdd	ONNX Runtime DirectML EP	remaining	10				
+DmlFusedBatchNormalization	ONNX Runtime DirectML EP	remaining	12				
+DmlFusedConv	ONNX Runtime DirectML EP	remaining	14				
+DmlFusedConvTranspose	ONNX Runtime DirectML EP	remaining	14				
+DmlFusedGemm	ONNX Runtime DirectML EP	remaining	13				
+DmlFusedInstanceNormalization	ONNX Runtime DirectML EP	remaining	12				
+DmlFusedMatMul	ONNX Runtime DirectML EP	remaining	13				
+DmlFusedMeanVarianceNormalization	ONNX Runtime DirectML EP	remaining	12				
+DmlFusedSum	ONNX Runtime DirectML EP	remaining	10				
+HardSwish	ONNX Runtime DirectML EP	remaining	10				
+RMSNormalization	ONNX Runtime DirectML EP	remaining	12				
+BranchwiseRMSNorm	ONNX Runtime DirectML EP	remaining	17				
+CausalConvWithState	ONNX Runtime DirectML EP	remaining	16				
+ConvStateReplay	ONNX Runtime DirectML EP	remaining	16				
+DynamicSparseAttention	ONNX Runtime DirectML EP	remaining	15				
+EngramGate	ONNX Runtime DirectML EP	remaining	17				
+FusedConv	ONNX Runtime DirectML EP	remaining	14				
+GatedAdd	ONNX Runtime DirectML EP	remaining	17				
+GatedDeltaNet	ONNX Runtime DirectML EP	remaining	16				
+GatedDeltaNetStateReplay	ONNX Runtime DirectML EP	remaining	16				
+GatedRMSNorm	ONNX Runtime DirectML EP	remaining	17				
+GatherBlockQuantized	ONNX Runtime DirectML EP	remaining	5				
+HyperConnectionPostMix	ONNX Runtime DirectML EP	remaining	17				
+HyperConnectionPreMix	ONNX Runtime DirectML EP	remaining	17				
+LinearAttention	ONNX Runtime DirectML EP	remaining	16				
+LinearAttentionGate	ONNX Runtime DirectML EP	remaining	16				
+MRotaryEmbedding	ONNX Runtime DirectML EP	remaining	15				
+MatMulBlockQuantizedFp8Weight	ONNX Runtime DirectML EP	remaining	13				
+MatMulBnb4	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBitsMlp	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBitsQLoRA	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBitsQLoRAMlp	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBitsQLoRAQkv	ONNX Runtime DirectML EP	remaining	13				
+MatMulNBitsQkv	ONNX Runtime DirectML EP	remaining	13				
+MoE	ONNX Runtime DirectML EP	remaining	17				
+NGramHashMapping	ONNX Runtime DirectML EP	remaining	17				
+PackedSparseAttentionIndexer	ONNX Runtime DirectML EP	remaining	15				
+PackedSparseAttentionIndexerMerge	ONNX Runtime DirectML EP	remaining	15				
+PagedAttention	ONNX Runtime DirectML EP	remaining	15				
+QMoE	ONNX Runtime DirectML EP	remaining	17				
+ScaledSiLU	ONNX Runtime DirectML EP	remaining	10				
+SkipGroupNorm	ONNX Runtime DirectML EP	remaining	12				
+SparseAttentionIndexer	ONNX Runtime DirectML EP	remaining	15				
+SparsePagedAttention	ONNX Runtime DirectML EP	remaining	15				
+VarlenCausalConvWithState	ONNX Runtime DirectML EP	remaining	16				
+VarlenNGramHashMapping	ONNX Runtime DirectML EP	remaining	17				
+__ilshift__	PyTorch XPU	remaining	10				
+__irshift__	PyTorch XPU	remaining	10				
+__lshift__	PyTorch XPU	remaining	10				
+__rshift__	PyTorch XPU	remaining	10				
+_adaptive_avg_pool2d	PyTorch XPU	remaining	14				
+_adaptive_avg_pool2d_backward	PyTorch XPU	remaining	23				
+_adaptive_avg_pool3d	PyTorch XPU	remaining	14				
+_adaptive_avg_pool3d_backward	PyTorch XPU	remaining	23				
+_addmm_activation	PyTorch XPU	remaining	13				
+_aminmax	PyTorch XPU	remaining	12				
+_amp_foreach_non_finite_check_and_unscale	PyTorch XPU	remaining	24				
+_amp_update_scale	PyTorch XPU	remaining	24				
+_assert_async	PyTorch XPU	remaining	25				
+_batch_norm_with_update	PyTorch XPU	remaining	12				
+_cdist_backward	PyTorch XPU	remaining	23				
+_cdist_forward	PyTorch XPU	remaining	12				
+_chunk_cat	PyTorch XPU	remaining	11				
+_compute_linear_combination	PyTorch XPU	remaining	24				
+_convert_indices_from_coo_to_csr	PyTorch XPU	remaining	11				
+_convert_indices_from_csr_to_coo	PyTorch XPU	remaining	11				
+_convert_weight_to_int4pack	PyTorch XPU	remaining	5				
+_ctc_loss	PyTorch XPU	remaining	23				
+_ctc_loss_backward	PyTorch XPU	remaining	23				
+_cummax_helper	PyTorch XPU	remaining	12				
+_cummin_helper	PyTorch XPU	remaining	12				
+_dirichlet_grad	PyTorch XPU	remaining	23				
+_efficientzerotensor	PyTorch XPU	remaining	25				
+_embedding_bag	PyTorch XPU	remaining	12				
+_embedding_bag_backward	PyTorch XPU	remaining	23				
+_embedding_bag_dense_backward	PyTorch XPU	remaining	23				
+_embedding_bag_forward_only	PyTorch XPU	remaining	12				
+_embedding_bag_per_sample_weights_backward	PyTorch XPU	remaining	23				
+_fake_quantize_learnable_per_channel_affine	PyTorch XPU	remaining	23				
+_fake_quantize_learnable_per_channel_affine_backward	PyTorch XPU	remaining	23				
+_fake_quantize_learnable_per_tensor_affine	PyTorch XPU	remaining	23				
+_fake_quantize_learnable_per_tensor_affine_backward	PyTorch XPU	remaining	23				
+_fake_quantize_per_tensor_affine_cachemask_tensor_qparams	PyTorch XPU	remaining	5				
+_fft_c2c	PyTorch XPU	remaining	19				
+_fft_c2r	PyTorch XPU	remaining	19				
+_fft_r2c	PyTorch XPU	remaining	19				
+_fill_mem_eff_dropout_mask	PyTorch XPU	remaining	23				
+_flash_attention_backward	PyTorch XPU	remaining	23				
+_flash_attention_forward	PyTorch XPU	remaining	15				
+_foreach_abs	PyTorch XPU	remaining	10				
+_foreach_acos	PyTorch XPU	remaining	3				
+_foreach_add	PyTorch XPU	remaining	10				
+_foreach_addcdiv	PyTorch XPU	remaining	10				
+_foreach_addcmul	PyTorch XPU	remaining	10				
+_foreach_asin	PyTorch XPU	remaining	3				
+_foreach_atan	PyTorch XPU	remaining	3				
+_foreach_ceil	PyTorch XPU	remaining	10				
+_foreach_clamp_max	PyTorch XPU	remaining	10				
+_foreach_clamp_min	PyTorch XPU	remaining	10				
+_foreach_copy	PyTorch XPU	remaining	11				
+_foreach_cos	PyTorch XPU	remaining	3				
+_foreach_cosh	PyTorch XPU	remaining	3				
+_foreach_div	PyTorch XPU	remaining	10				
+_foreach_erf	PyTorch XPU	remaining	3				
+_foreach_erfc	PyTorch XPU	remaining	3				
+_foreach_exp	PyTorch XPU	remaining	3				
+_foreach_expm1	PyTorch XPU	remaining	3				
+_foreach_floor	PyTorch XPU	remaining	10				
+_foreach_frac	PyTorch XPU	remaining	10				
+_foreach_lerp	PyTorch XPU	remaining	10				
+_foreach_lgamma	PyTorch XPU	remaining	3				
+_foreach_log	PyTorch XPU	remaining	3				
+_foreach_log10	PyTorch XPU	remaining	3				
+_foreach_log1p	PyTorch XPU	remaining	3				
+_foreach_log2	PyTorch XPU	remaining	3				
+_foreach_max	PyTorch XPU	remaining	12				
+_foreach_maximum	PyTorch XPU	remaining	10				
+_foreach_minimum	PyTorch XPU	remaining	10				
+_foreach_mul	PyTorch XPU	remaining	10				
+_foreach_neg	PyTorch XPU	remaining	10				
+_foreach_norm	PyTorch XPU	remaining	12				
+_foreach_pow	PyTorch XPU	remaining	3				
+_foreach_powsum	PyTorch XPU	remaining	12				
+_foreach_reciprocal	PyTorch XPU	remaining	3				
+_foreach_round	PyTorch XPU	remaining	10				
+_foreach_rsqrt	PyTorch XPU	remaining	3				
+_foreach_sigmoid	PyTorch XPU	remaining	10				
+_foreach_sign	PyTorch XPU	remaining	10				
+_foreach_sin	PyTorch XPU	remaining	3				
+_foreach_sinh	PyTorch XPU	remaining	3				
+_foreach_sqrt	PyTorch XPU	remaining	3				
+_foreach_sub	PyTorch XPU	remaining	10				
+_foreach_tan	PyTorch XPU	remaining	3				
+_foreach_tanh	PyTorch XPU	remaining	3				
+_foreach_trunc	PyTorch XPU	remaining	10				
+_foreach_zero	PyTorch XPU	remaining	11				
+_fused_adagrad	PyTorch XPU	remaining	24				
+_fused_adam	PyTorch XPU	remaining	24				
+_fused_adamw	PyTorch XPU	remaining	24				
+_fused_dropout	PyTorch XPU	remaining	23				
+_fused_moving_avg_obs_fq_helper	PyTorch XPU	remaining	23				
+_fused_rms_norm	PyTorch XPU	remaining	12				
+_fused_rms_norm_backward	PyTorch XPU	remaining	23				
+_fused_sdp_choice	PyTorch XPU	remaining	15				
+_fused_sgd	PyTorch XPU	remaining	24				
+_grouped_mm	PyTorch XPU	remaining	17				
+_histogramdd_bin_edges	PyTorch XPU	remaining	11				
+_histogramdd_from_bin_cts	PyTorch XPU	remaining	11				
+_histogramdd_from_bin_tensors	PyTorch XPU	remaining	11				
+_index_put_impl	PyTorch XPU	remaining	11				
+_int_mm	PyTorch XPU	remaining	13				
+_jagged_to_padded_dense_forward	PyTorch XPU	remaining	11				
+_linalg_det	PyTorch XPU	remaining	21				
+_linalg_slogdet	PyTorch XPU	remaining	21				
+_linalg_solve_ex	PyTorch XPU	remaining	21				
+_local_scalar_dense	PyTorch XPU	remaining	25				
+_log_softmax	PyTorch XPU	remaining	12				
+_log_softmax_backward_data	PyTorch XPU	remaining	23				
+_logcumsumexp	PyTorch XPU	remaining	12				
+_make_per_channel_quantized_tensor	PyTorch XPU	remaining	5				
+_make_per_tensor_quantized_tensor	PyTorch XPU	remaining	5				
+_masked_scale	PyTorch XPU	remaining	23				
+_masked_softmax	PyTorch XPU	remaining	12				
+_masked_softmax_backward	PyTorch XPU	remaining	23				
+_native_batch_norm_legit	PyTorch XPU	remaining	12				
+_native_multi_head_attention	PyTorch XPU	remaining	15				
+_nested_compute_contiguous_strides_offsets	PyTorch XPU	remaining	11				
+_nested_from_padded	PyTorch XPU	remaining	11				
+_nested_tensor_from_mask	PyTorch XPU	remaining	11				
+_nested_tensor_from_mask_left_aligned	PyTorch XPU	remaining	11				
+_nested_view_from_buffer	PyTorch XPU	remaining	11				
+_padded_dense_to_jagged_forward	PyTorch XPU	remaining	11				
+_pdist_backward	PyTorch XPU	remaining	23				
+_pdist_forward	PyTorch XPU	remaining	12				
+_prelu_kernel	PyTorch XPU	remaining	10				
+_prelu_kernel_backward	PyTorch XPU	remaining	23				
+_reshape_alias	PyTorch XPU	remaining	11				
+_safe_softmax	PyTorch XPU	remaining	12				
+_sample_dirichlet	PyTorch XPU	remaining	20				
+_scaled_addmm	PyTorch XPU	remaining	13				
+_scaled_dot_product_efficient_attention	PyTorch XPU	remaining	15				
+_scaled_dot_product_efficient_attention_backward	PyTorch XPU	remaining	23				
+_scaled_dot_product_flash_attention	PyTorch XPU	remaining	15				
+_scaled_dot_product_flash_attention_backward	PyTorch XPU	remaining	23				
+_scaled_dot_product_fused_attention_overrideable	PyTorch XPU	remaining	15				
+_scaled_dot_product_fused_attention_overrideable_backward	PyTorch XPU	remaining	23				
+_scaled_grouped_mm_v2	PyTorch XPU	remaining	17				
+_scaled_mm	PyTorch XPU	remaining	13				
+_scaled_mm_v2	PyTorch XPU	remaining	13				
+_segment_reduce_backward	PyTorch XPU	remaining	23				
+_softmax	PyTorch XPU	remaining	12				
+_softmax_backward_data	PyTorch XPU	remaining	23				
+_standard_gamma	PyTorch XPU	remaining	20				
+_standard_gamma_grad	PyTorch XPU	remaining	23				
+_thnn_fused_gru_cell	PyTorch XPU	remaining	16				
+_thnn_fused_gru_cell_backward	PyTorch XPU	remaining	23				
+_thnn_fused_lstm_cell	PyTorch XPU	remaining	16				
+_thnn_fused_lstm_cell_backward_impl	PyTorch XPU	remaining	23				
+_to_sparse	PyTorch XPU	remaining	11				
+_to_sparse_bsc	PyTorch XPU	remaining	11				
+_to_sparse_bsr	PyTorch XPU	remaining	11				
+_to_sparse_csc	PyTorch XPU	remaining	11				
+_to_sparse_csr	PyTorch XPU	remaining	11				
+_transform_bias_rescale_qkv	PyTorch XPU	remaining	15				
+_transformer_encoder_layer_fwd	PyTorch XPU	remaining	15				
+_unique	PyTorch XPU	remaining	11				
+_unique2	PyTorch XPU	remaining	11				
+_upsample_bicubic2d_aa	PyTorch XPU	remaining	14				
+_upsample_bicubic2d_aa_backward	PyTorch XPU	remaining	23				
+_upsample_bilinear2d_aa	PyTorch XPU	remaining	14				
+_upsample_bilinear2d_aa_backward	PyTorch XPU	remaining	23				
+_upsample_nearest_exact1d	PyTorch XPU	remaining	14				
+_upsample_nearest_exact1d_backward	PyTorch XPU	remaining	23				
+_upsample_nearest_exact2d	PyTorch XPU	remaining	14				
+_upsample_nearest_exact2d_backward	PyTorch XPU	remaining	23				
+_upsample_nearest_exact3d	PyTorch XPU	remaining	14				
+_upsample_nearest_exact3d_backward	PyTorch XPU	remaining	23				
+_weight_int4pack_mm	PyTorch XPU	remaining	13				
+_weight_int4pack_mm_with_scales_and_zeros	PyTorch XPU	remaining	13				
+_weight_int8pack_mm	PyTorch XPU	remaining	13				
+_weight_norm_interface	PyTorch XPU	remaining	12				
+_weight_norm_interface_backward	PyTorch XPU	remaining	23				
+abs	PyTorch XPU	remaining	10				
+acos	PyTorch XPU	remaining	3				
+acosh	PyTorch XPU	remaining	3				
+adaptive_avg_pool2d	PyTorch XPU	remaining	14				
+adaptive_avg_pool3d	PyTorch XPU	remaining	14				
+adaptive_avg_pool3d_backward	PyTorch XPU	remaining	23				
+adaptive_max_pool2d	PyTorch XPU	remaining	14				
+adaptive_max_pool2d_backward	PyTorch XPU	remaining	23				
+adaptive_max_pool3d	PyTorch XPU	remaining	14				
+adaptive_max_pool3d_backward	PyTorch XPU	remaining	23				
+add	PyTorch XPU	remaining	10				
+addbmm	PyTorch XPU	remaining	13				
+addcdiv	PyTorch XPU	remaining	10				
+addcmul	PyTorch XPU	remaining	10				
+addmm	PyTorch XPU	remaining	13				
+addmv	PyTorch XPU	remaining	13				
+addr	PyTorch XPU	remaining	13				
+all	PyTorch XPU	remaining	12				
+amax	PyTorch XPU	remaining	12				
+amin	PyTorch XPU	remaining	12				
+aminmax	PyTorch XPU	remaining	12				
+angle	PyTorch XPU	remaining	19				
+any	PyTorch XPU	remaining	12				
+arange	PyTorch XPU	remaining	11				
+argmax	PyTorch XPU	remaining	11				
+argmin	PyTorch XPU	remaining	11				
+as_strided	PyTorch XPU	remaining	11				
+asin	PyTorch XPU	remaining	3				
+asinh	PyTorch XPU	remaining	3				
+atan	PyTorch XPU	remaining	3				
+atan2	PyTorch XPU	remaining	3				
+atanh	PyTorch XPU	remaining	3				
+avg_pool2d	PyTorch XPU	remaining	14				
+avg_pool2d_backward	PyTorch XPU	remaining	23				
+avg_pool3d	PyTorch XPU	remaining	14				
+avg_pool3d_backward	PyTorch XPU	remaining	23				
+baddbmm	PyTorch XPU	remaining	13				
+batch_norm_backward	PyTorch XPU	remaining	23				
+batch_norm_backward_elemt	PyTorch XPU	remaining	23				
+batch_norm_backward_reduce	PyTorch XPU	remaining	23				
+batch_norm_elemt	PyTorch XPU	remaining	23				
+batch_norm_gather_stats	PyTorch XPU	remaining	23				
+batch_norm_gather_stats_with_counts	PyTorch XPU	remaining	23				
+batch_norm_stats	PyTorch XPU	remaining	23				
+batch_norm_update_stats	PyTorch XPU	remaining	23				
+bernoulli	PyTorch XPU	remaining	20				
+binary_cross_entropy	PyTorch XPU	remaining	23				
+binary_cross_entropy_backward	PyTorch XPU	remaining	23				
+bincount	PyTorch XPU	remaining	11				
+binomial	PyTorch XPU	remaining	20				
+bitwise_and	PyTorch XPU	remaining	10				
+bitwise_left_shift	PyTorch XPU	remaining	10				
+bitwise_not	PyTorch XPU	remaining	10				
+bitwise_or	PyTorch XPU	remaining	10				
+bitwise_right_shift	PyTorch XPU	remaining	10				
+bitwise_xor	PyTorch XPU	remaining	10				
+bmm	PyTorch XPU	remaining	13				
+bucketize	PyTorch XPU	remaining	11				
+cat	PyTorch XPU	remaining	11				
+cauchy	PyTorch XPU	remaining	20				
+ceil	PyTorch XPU	remaining	10				
+channel_shuffle	PyTorch XPU	remaining	11				
+clamp	PyTorch XPU	remaining	10				
+clamp_max	PyTorch XPU	remaining	10				
+clamp_min	PyTorch XPU	remaining	10				
+col2im	PyTorch XPU	remaining	14				
+complex	PyTorch XPU	remaining	19				
+conj_physical	PyTorch XPU	remaining	19				
+copysign	PyTorch XPU	remaining	11				
+cos	PyTorch XPU	remaining	3				
+cosh	PyTorch XPU	remaining	3				
+count_nonzero	PyTorch XPU	remaining	12				
+cumprod	PyTorch XPU	remaining	12				
+cumsum	PyTorch XPU	remaining	12				
+dequantize	PyTorch XPU	remaining	5				
+digamma	PyTorch XPU	remaining	3				
+div	PyTorch XPU	remaining	10				
+dot	PyTorch XPU	remaining	13				
+elu	PyTorch XPU	remaining	10				
+elu_backward	PyTorch XPU	remaining	23				
+embedding_dense_backward	PyTorch XPU	remaining	23				
+embedding_renorm	PyTorch XPU	remaining	24				
+empty	PyTorch XPU	remaining	11				
+empty_strided	PyTorch XPU	remaining	11				
+eq	PyTorch XPU	remaining	10				
+equal	PyTorch XPU	remaining	10				
+erf	PyTorch XPU	remaining	3				
+erfc	PyTorch XPU	remaining	3				
+erfinv	PyTorch XPU	remaining	3				
+exp	PyTorch XPU	remaining	3				
+exp2	PyTorch XPU	remaining	3				
+expm1	PyTorch XPU	remaining	3				
+exponential	PyTorch XPU	remaining	20				
+eye	PyTorch XPU	remaining	11				
+fake_quantize_per_channel_affine_cachemask	PyTorch XPU	remaining	5				
+fake_quantize_per_tensor_affine_cachemask	PyTorch XPU	remaining	5				
+fill	PyTorch XPU	remaining	11				
+flip	PyTorch XPU	remaining	11				
+floor	PyTorch XPU	remaining	10				
+floor_divide	PyTorch XPU	remaining	10				
+fmax	PyTorch XPU	remaining	10				
+fmin	PyTorch XPU	remaining	10				
+fmod	PyTorch XPU	remaining	10				
+frac	PyTorch XPU	remaining	10				
+fractional_max_pool2d	PyTorch XPU	remaining	14				
+fractional_max_pool2d_backward	PyTorch XPU	remaining	23				
+fractional_max_pool3d	PyTorch XPU	remaining	14				
+fractional_max_pool3d_backward	PyTorch XPU	remaining	23				
+frexp	PyTorch XPU	remaining	3				
+gather	PyTorch XPU	remaining	11				
+gcd	PyTorch XPU	remaining	10				
+ge	PyTorch XPU	remaining	10				
+gelu	PyTorch XPU	remaining	10				
+gelu_backward	PyTorch XPU	remaining	23				
+geometric	PyTorch XPU	remaining	20				
+geqrf	PyTorch XPU	remaining	21				
+glu	PyTorch XPU	remaining	10				
+glu_backward	PyTorch XPU	remaining	23				
+glu_backward_jvp	PyTorch XPU	remaining	23				
+glu_jvp	PyTorch XPU	remaining	23				
+grid_sampler_2d	PyTorch XPU	remaining	14				
+grid_sampler_2d_backward	PyTorch XPU	remaining	23				
+grid_sampler_3d	PyTorch XPU	remaining	14				
+grid_sampler_3d_backward	PyTorch XPU	remaining	23				
+gt	PyTorch XPU	remaining	10				
+hardshrink	PyTorch XPU	remaining	10				
+hardshrink_backward	PyTorch XPU	remaining	23				
+hardsigmoid	PyTorch XPU	remaining	10				
+hardsigmoid_backward	PyTorch XPU	remaining	23				
+hardswish	PyTorch XPU	remaining	10				
+hardswish_backward	PyTorch XPU	remaining	23				
+hardtanh	PyTorch XPU	remaining	10				
+hardtanh_backward	PyTorch XPU	remaining	23				
+hash_tensor	PyTorch XPU	remaining	11				
+heaviside	PyTorch XPU	remaining	10				
+histc	PyTorch XPU	remaining	11				
+histogram	PyTorch XPU	remaining	11				
+huber_loss	PyTorch XPU	remaining	23				
+huber_loss_backward	PyTorch XPU	remaining	23				
+hypot	PyTorch XPU	remaining	3				
+i0	PyTorch XPU	remaining	3				
+igamma	PyTorch XPU	remaining	3				
+igammac	PyTorch XPU	remaining	3				
+im2col	PyTorch XPU	remaining	14				
+index	PyTorch XPU	remaining	11				
+index_add	PyTorch XPU	remaining	11				
+index_copy	PyTorch XPU	remaining	11				
+index_fill	PyTorch XPU	remaining	11				
+index_reduce	PyTorch XPU	remaining	12				
+index_select	PyTorch XPU	remaining	11				
+is_set_to	PyTorch XPU	remaining	25				
+isin	PyTorch XPU	remaining	11				
+isnan	PyTorch XPU	remaining	10				
+isneginf	PyTorch XPU	remaining	10				
+isposinf	PyTorch XPU	remaining	10				
+kthvalue	PyTorch XPU	remaining	11				
+lcm	PyTorch XPU	remaining	10				
+le	PyTorch XPU	remaining	10				
+leaky_relu	PyTorch XPU	remaining	10				
+leaky_relu_backward	PyTorch XPU	remaining	23				
+lerp	PyTorch XPU	remaining	10				
+lgamma	PyTorch XPU	remaining	3				
+linalg__powsum	PyTorch XPU	remaining	12				
+linalg_cross	PyTorch XPU	remaining	21				
+linalg_householder_product	PyTorch XPU	remaining	21				
+linalg_inv_ex	PyTorch XPU	remaining	21				
+linalg_lu_factor_ex	PyTorch XPU	remaining	21				
+linalg_lu_solve	PyTorch XPU	remaining	21				
+linalg_polar	PyTorch XPU	remaining	21				
+linalg_qr	PyTorch XPU	remaining	21				
+linalg_solve_triangular	PyTorch XPU	remaining	21				
+linalg_vector_norm	PyTorch XPU	remaining	12				
+linspace	PyTorch XPU	remaining	11				
+log	PyTorch XPU	remaining	3				
+log10	PyTorch XPU	remaining	3				
+log1p	PyTorch XPU	remaining	3				
+log2	PyTorch XPU	remaining	3				
+log_normal	PyTorch XPU	remaining	20				
+log_sigmoid_backward	PyTorch XPU	remaining	23				
+log_sigmoid_forward	PyTorch XPU	remaining	10				
+logaddexp	PyTorch XPU	remaining	3				
+logaddexp2	PyTorch XPU	remaining	3				
+logical_and	PyTorch XPU	remaining	10				
+logical_not	PyTorch XPU	remaining	10				
+logical_or	PyTorch XPU	remaining	10				
+logical_xor	PyTorch XPU	remaining	10				
+logit	PyTorch XPU	remaining	10				
+logit_backward	PyTorch XPU	remaining	23				
+logspace	PyTorch XPU	remaining	11				
+lt	PyTorch XPU	remaining	10				
+masked_fill	PyTorch XPU	remaining	11				
+masked_scatter	PyTorch XPU	remaining	11				
+masked_select	PyTorch XPU	remaining	11				
+max	PyTorch XPU	remaining	12				
+max_pool2d_with_indices	PyTorch XPU	remaining	14				
+max_pool2d_with_indices_backward	PyTorch XPU	remaining	23				
+max_pool3d_with_indices	PyTorch XPU	remaining	14				
+max_pool3d_with_indices_backward	PyTorch XPU	remaining	23				
+max_unpool2d	PyTorch XPU	remaining	14				
+max_unpool3d	PyTorch XPU	remaining	14				
+maximum	PyTorch XPU	remaining	10				
+mean	PyTorch XPU	remaining	12				
+median	PyTorch XPU	remaining	12				
+min	PyTorch XPU	remaining	12				
+minimum	PyTorch XPU	remaining	10				
+mish	PyTorch XPU	remaining	10				
+mish_backward	PyTorch XPU	remaining	23				
+mm	PyTorch XPU	remaining	13				
+mode	PyTorch XPU	remaining	12				
+mse_loss	PyTorch XPU	remaining	23				
+mse_loss_backward	PyTorch XPU	remaining	23				
+mul	PyTorch XPU	remaining	10				
+multi_margin_loss	PyTorch XPU	remaining	23				
+multi_margin_loss_backward	PyTorch XPU	remaining	23				
+multilabel_margin_loss_backward	PyTorch XPU	remaining	23				
+multilabel_margin_loss_forward	PyTorch XPU	remaining	23				
+multinomial	PyTorch XPU	remaining	20				
+mvlgamma	PyTorch XPU	remaining	3				
+nan_to_num	PyTorch XPU	remaining	10				
+nanmedian	PyTorch XPU	remaining	12				
+nansum	PyTorch XPU	remaining	12				
+narrow_copy	PyTorch XPU	remaining	11				
+native_batch_norm	PyTorch XPU	remaining	12				
+native_batch_norm_backward	PyTorch XPU	remaining	23				
+native_dropout	PyTorch XPU	remaining	23				
+native_dropout_backward	PyTorch XPU	remaining	23				
+native_group_norm	PyTorch XPU	remaining	12				
+native_group_norm_backward	PyTorch XPU	remaining	23				
+native_layer_norm	PyTorch XPU	remaining	12				
+native_layer_norm_backward	PyTorch XPU	remaining	23				
+ne	PyTorch XPU	remaining	10				
+neg	PyTorch XPU	remaining	10				
+nextafter	PyTorch XPU	remaining	3				
+nll_loss2d_backward	PyTorch XPU	remaining	23				
+nll_loss2d_forward	PyTorch XPU	remaining	23				
+nll_loss_backward	PyTorch XPU	remaining	23				
+nll_loss_forward	PyTorch XPU	remaining	23				
+nonzero	PyTorch XPU	remaining	11				
+nonzero_static	PyTorch XPU	remaining	11				
+norm	PyTorch XPU	remaining	12				
+normal	PyTorch XPU	remaining	20				
+poisson	PyTorch XPU	remaining	20				
+polar	PyTorch XPU	remaining	19				
+polygamma	PyTorch XPU	remaining	3				
+pow	PyTorch XPU	remaining	3				
+prod	PyTorch XPU	remaining	12				
+put	PyTorch XPU	remaining	11				
+quantize_per_channel	PyTorch XPU	remaining	5				
+quantize_per_tensor	PyTorch XPU	remaining	5				
+quantize_per_tensor_dynamic	PyTorch XPU	remaining	5				
+random	PyTorch XPU	remaining	20				
+randperm	PyTorch XPU	remaining	20				
+range	PyTorch XPU	remaining	11				
+reciprocal	PyTorch XPU	remaining	3				
+record_stream	PyTorch XPU	remaining	25				
+reflection_pad1d	PyTorch XPU	remaining	11				
+reflection_pad1d_backward	PyTorch XPU	remaining	23				
+reflection_pad2d	PyTorch XPU	remaining	11				
+reflection_pad2d_backward	PyTorch XPU	remaining	23				
+reflection_pad3d	PyTorch XPU	remaining	11				
+reflection_pad3d_backward	PyTorch XPU	remaining	23				
+relu	PyTorch XPU	remaining	10				
+remainder	PyTorch XPU	remaining	10				
+renorm	PyTorch XPU	remaining	12				
+repeat_interleave	PyTorch XPU	remaining	11				
+replication_pad1d	PyTorch XPU	remaining	11				
+replication_pad1d_backward	PyTorch XPU	remaining	23				
+replication_pad2d	PyTorch XPU	remaining	11				
+replication_pad2d_backward	PyTorch XPU	remaining	23				
+replication_pad3d	PyTorch XPU	remaining	11				
+replication_pad3d_backward	PyTorch XPU	remaining	23				
+resize	PyTorch XPU	remaining	11				
+roll	PyTorch XPU	remaining	11				
+round	PyTorch XPU	remaining	10				
+rrelu_with_noise	PyTorch XPU	remaining	10				
+rsqrt	PyTorch XPU	remaining	3				
+rsub	PyTorch XPU	remaining	10				
+scatter	PyTorch XPU	remaining	11				
+scatter_add	PyTorch XPU	remaining	11				
+scatter_reduce	PyTorch XPU	remaining	12				
+searchsorted	PyTorch XPU	remaining	11				
+segment_reduce	PyTorch XPU	remaining	12				
+set	PyTorch XPU	remaining	11				
+sgn	PyTorch XPU	remaining	10				
+sigmoid	PyTorch XPU	remaining	10				
+sigmoid_backward	PyTorch XPU	remaining	23				
+sign	PyTorch XPU	remaining	10				
+signbit	PyTorch XPU	remaining	10				
+silu	PyTorch XPU	remaining	10				
+silu_backward	PyTorch XPU	remaining	23				
+sin	PyTorch XPU	remaining	3				
+sinc	PyTorch XPU	remaining	19				
+sinh	PyTorch XPU	remaining	3				
+smooth_l1_loss	PyTorch XPU	remaining	23				
+smooth_l1_loss_backward	PyTorch XPU	remaining	23				
+softplus	PyTorch XPU	remaining	10				
+softplus_backward	PyTorch XPU	remaining	23				
+softshrink	PyTorch XPU	remaining	10				
+softshrink_backward	PyTorch XPU	remaining	23				
+sort	PyTorch XPU	remaining	11				
+special_airy_ai	PyTorch XPU	remaining	3				
+special_bessel_j0	PyTorch XPU	remaining	3				
+special_bessel_j1	PyTorch XPU	remaining	3				
+special_bessel_y0	PyTorch XPU	remaining	3				
+special_bessel_y1	PyTorch XPU	remaining	3				
+special_chebyshev_polynomial_t	PyTorch XPU	remaining	3				
+special_chebyshev_polynomial_u	PyTorch XPU	remaining	3				
+special_chebyshev_polynomial_v	PyTorch XPU	remaining	3				
+special_chebyshev_polynomial_w	PyTorch XPU	remaining	3				
+special_entr	PyTorch XPU	remaining	3				
+special_erfcx	PyTorch XPU	remaining	3				
+special_hermite_polynomial_h	PyTorch XPU	remaining	3				
+special_hermite_polynomial_he	PyTorch XPU	remaining	3				
+special_i0e	PyTorch XPU	remaining	3				
+special_i1	PyTorch XPU	remaining	3				
+special_i1e	PyTorch XPU	remaining	3				
+special_laguerre_polynomial_l	PyTorch XPU	remaining	3				
+special_legendre_polynomial_p	PyTorch XPU	remaining	3				
+special_log_ndtr	PyTorch XPU	remaining	3				
+special_modified_bessel_i0	PyTorch XPU	remaining	3				
+special_modified_bessel_i1	PyTorch XPU	remaining	3				
+special_modified_bessel_k0	PyTorch XPU	remaining	3				
+special_modified_bessel_k1	PyTorch XPU	remaining	3				
+special_ndtri	PyTorch XPU	remaining	3				
+special_scaled_modified_bessel_k0	PyTorch XPU	remaining	3				
+special_scaled_modified_bessel_k1	PyTorch XPU	remaining	3				
+special_shifted_chebyshev_polynomial_t	PyTorch XPU	remaining	3				
+special_shifted_chebyshev_polynomial_u	PyTorch XPU	remaining	3				
+special_shifted_chebyshev_polynomial_v	PyTorch XPU	remaining	3				
+special_shifted_chebyshev_polynomial_w	PyTorch XPU	remaining	3				
+special_spherical_bessel_j0	PyTorch XPU	remaining	3				
+special_xlog1py	PyTorch XPU	remaining	3				
+special_zeta	PyTorch XPU	remaining	3				
+split_with_sizes_copy	PyTorch XPU	remaining	11				
+sqrt	PyTorch XPU	remaining	3				
+std	PyTorch XPU	remaining	12				
+std_mean	PyTorch XPU	remaining	12				
+sub	PyTorch XPU	remaining	10				
+sum	PyTorch XPU	remaining	12				
+take	PyTorch XPU	remaining	11				
+tan	PyTorch XPU	remaining	3				
+tanh	PyTorch XPU	remaining	3				
+tanh_backward	PyTorch XPU	remaining	23				
+threshold	PyTorch XPU	remaining	10				
+threshold_backward	PyTorch XPU	remaining	23				
+topk	PyTorch XPU	remaining	11				
+trace	PyTorch XPU	remaining	12				
+triangular_solve	PyTorch XPU	remaining	21				
+tril	PyTorch XPU	remaining	11				
+tril_indices	PyTorch XPU	remaining	11				
+triu	PyTorch XPU	remaining	11				
+triu_indices	PyTorch XPU	remaining	11				
+trunc	PyTorch XPU	remaining	10				
+unfold	PyTorch XPU	remaining	14				
+unfold_backward	PyTorch XPU	remaining	23				
+uniform	PyTorch XPU	remaining	20				
+unique_consecutive	PyTorch XPU	remaining	11				
+unique_dim	PyTorch XPU	remaining	11				
+unique_dim_consecutive	PyTorch XPU	remaining	11				
+upsample_bicubic2d	PyTorch XPU	remaining	14				
+upsample_bicubic2d_backward	PyTorch XPU	remaining	23				
+upsample_bilinear2d	PyTorch XPU	remaining	14				
+upsample_bilinear2d_backward	PyTorch XPU	remaining	23				
+upsample_linear1d	PyTorch XPU	remaining	14				
+upsample_linear1d_backward	PyTorch XPU	remaining	23				
+upsample_nearest1d	PyTorch XPU	remaining	14				
+upsample_nearest1d_backward	PyTorch XPU	remaining	23				
+upsample_nearest2d	PyTorch XPU	remaining	14				
+upsample_nearest2d_backward	PyTorch XPU	remaining	23				
+upsample_nearest3d	PyTorch XPU	remaining	14				
+upsample_nearest3d_backward	PyTorch XPU	remaining	23				
+upsample_trilinear3d	PyTorch XPU	remaining	14				
+upsample_trilinear3d_backward	PyTorch XPU	remaining	23				
+var	PyTorch XPU	remaining	12				
+var_mean	PyTorch XPU	remaining	12				
+vdot	PyTorch XPU	remaining	13				
+view	PyTorch XPU	remaining	11				
+view_as_complex	PyTorch XPU	remaining	19				
+view_as_real	PyTorch XPU	remaining	19				
+where	PyTorch XPU	remaining	11				
+xlogy	PyTorch XPU	remaining	3				
+zero	PyTorch XPU	remaining	11				
+zeInit	Level Zero	remaining	8				
+zeDriverGet	Level Zero	remaining	8				
+zeInitDrivers	Level Zero	remaining	8				
+zeDriverGetApiVersion	Level Zero	remaining	8				
+zeDriverGetProperties	Level Zero	remaining	8				
+zeDriverGetIpcProperties	Level Zero	remaining	8				
+zeDriverGetExtensionProperties	Level Zero	remaining	8				
+zeDriverGetExtensionFunctionAddress	Level Zero	remaining	8				
+zeDriverGetLastErrorDescription	Level Zero	remaining	8				
+zeDriverGetDefaultContext	Level Zero	remaining	8				
+zeDeviceGet	Level Zero	remaining	8				
+zeDeviceGetRootDevice	Level Zero	remaining	8				
+zeDeviceGetSubDevices	Level Zero	remaining	8				
+zeDeviceGetProperties	Level Zero	remaining	8				
+zeDeviceGetComputeProperties	Level Zero	remaining	8				
+zeDeviceGetModuleProperties	Level Zero	remaining	8				
+zeDeviceGetCommandQueueGroupProperties	Level Zero	remaining	8				
+zeDeviceGetMemoryProperties	Level Zero	remaining	8				
+zeDeviceGetMemoryAccessProperties	Level Zero	remaining	8				
+zeDeviceGetCacheProperties	Level Zero	remaining	8				
+zeDeviceGetImageProperties	Level Zero	remaining	8				
+zeDeviceGetExternalMemoryProperties	Level Zero	remaining	8				
+zeDeviceGetP2PProperties	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeDeviceCanAccessPeer	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeDeviceGetStatus	Level Zero	remaining	8				
+zeDeviceGetGlobalTimestamps	Level Zero	remaining	8				
+zeDeviceSynchronize	Level Zero	remaining	8				
+zeDeviceGetAggregatedCopyOffloadIncrementValue	Level Zero	remaining	8				
+zeDeviceGetCounterBasedEventMaxValue	Level Zero	remaining	8				
+zeDeviceGetRuntimeRequirements	Level Zero	remaining	8				
+zeDeviceGetRuntimeRequirementsKey	Level Zero	remaining	8				
+zeDeviceValidateRuntimeRequirements	Level Zero	remaining	8				
+zeContextCreate	Level Zero	remaining	8				
+zeContextCreateEx	Level Zero	remaining	8				
+zeContextDestroy	Level Zero	remaining	8				
+zeContextGetStatus	Level Zero	remaining	8				
+zeCommandQueueCreate	Level Zero	remaining	8				
+zeCommandQueueDestroy	Level Zero	remaining	8				
+zeCommandQueueExecuteCommandLists	Level Zero	remaining	8				
+zeCommandQueueSynchronize	Level Zero	remaining	8				
+zeCommandQueueGetOrdinal	Level Zero	remaining	8				
+zeCommandQueueGetIndex	Level Zero	remaining	8				
+zeCommandQueueGetFlags	Level Zero	remaining	8				
+zeCommandQueueGetMode	Level Zero	remaining	8				
+zeCommandQueueGetPriority	Level Zero	remaining	8				
+zeCommandListCreate	Level Zero	remaining	8				
+zeCommandListCreateImmediate	Level Zero	remaining	8				
+zeCommandListDestroy	Level Zero	remaining	8				
+zeCommandListClose	Level Zero	remaining	8				
+zeCommandListReset	Level Zero	remaining	8				
+zeCommandListAppendWriteGlobalTimestamp	Level Zero	remaining	8				
+zeCommandListHostSynchronize	Level Zero	remaining	8				
+zeCommandListGetDeviceHandle	Level Zero	remaining	8				
+zeCommandListGetContextHandle	Level Zero	remaining	8				
+zeCommandListGetOrdinal	Level Zero	remaining	8				
+zeCommandListImmediateGetIndex	Level Zero	remaining	8				
+zeCommandListIsImmediate	Level Zero	remaining	8				
+zeCommandListGetFlags	Level Zero	remaining	8				
+zeCommandListImmediateGetFlags	Level Zero	remaining	8				
+zeCommandListImmediateGetMode	Level Zero	remaining	8				
+zeCommandListImmediateGetPriority	Level Zero	remaining	8				
+zeCommandListAppendBarrier	Level Zero	remaining	8				
+zeCommandListAppendMemoryRangesBarrier	Level Zero	remaining	8				
+zeContextSystemBarrier	Level Zero	remaining	8				
+zeCommandListAppendMemoryCopy	Level Zero	remaining	8				
+zeCommandListAppendMemoryCopyWithParameters	Level Zero	remaining	8				
+zeCommandListAppendMemoryFill	Level Zero	remaining	8				
+zeCommandListAppendMemoryFillWithParameters	Level Zero	remaining	8				
+zeCommandListAppendMemoryCopyRegion	Level Zero	remaining	8				
+zeCommandListAppendMemoryCopyFromContext	Level Zero	remaining	8				
+zeCommandListAppendImageCopy	Level Zero	remaining	8				
+zeCommandListAppendImageCopyRegion	Level Zero	remaining	8				
+zeCommandListAppendImageCopyToMemory	Level Zero	remaining	8				
+zeCommandListAppendImageCopyFromMemory	Level Zero	remaining	8				
+zeCommandListAppendMemoryPrefetch	Level Zero	remaining	8				
+zeCommandListAppendMemAdvise	Level Zero	remaining	8				
+zeEventPoolCreate	Level Zero	remaining	8				
+zeEventPoolDestroy	Level Zero	remaining	8				
+zeEventCreate	Level Zero	remaining	8				
+zeEventCounterBasedCreate	Level Zero	remaining	8				
+zeEventDestroy	Level Zero	remaining	8				
+zeEventPoolGetIpcHandle	Level Zero	remaining	8				
+zeEventPoolPutIpcHandle	Level Zero	remaining	8				
+zeEventPoolOpenIpcHandle	Level Zero	remaining	8				
+zeEventPoolCloseIpcHandle	Level Zero	remaining	8				
+zeEventCounterBasedGetIpcHandle	Level Zero	remaining	8				
+zeEventCounterBasedOpenIpcHandle	Level Zero	remaining	8				
+zeEventCounterBasedCloseIpcHandle	Level Zero	remaining	8				
+zeEventCounterBasedGetDeviceAddress	Level Zero	remaining	8				
+zeCommandListAppendSignalEvent	Level Zero	remaining	8				
+zeCommandListAppendSignalEventWithParameters	Level Zero	remaining	8				
+zeCommandListAppendWaitOnEvents	Level Zero	remaining	8				
+zeCommandListAppendWaitOnEventsWithParameters	Level Zero	remaining	8				
+zeEventHostSignal	Level Zero	remaining	8				
+zeEventHostSynchronize	Level Zero	remaining	8				
+zeEventQueryStatus	Level Zero	remaining	8				
+zeCommandListAppendEventReset	Level Zero	remaining	8				
+zeEventHostReset	Level Zero	remaining	8				
+zeEventQueryKernelTimestamp	Level Zero	remaining	8				
+zeCommandListAppendQueryKernelTimestamps	Level Zero	remaining	8				
+zeEventGetEventPool	Level Zero	remaining	8				
+zeEventGetSignalScope	Level Zero	remaining	8				
+zeEventGetWaitScope	Level Zero	remaining	8				
+zeEventPoolGetContextHandle	Level Zero	remaining	8				
+zeEventPoolGetFlags	Level Zero	remaining	8				
+zeEventGetCounterBasedFlags	Level Zero	remaining	8				
+zeFenceCreate	Level Zero	remaining	8				
+zeFenceDestroy	Level Zero	remaining	8				
+zeFenceHostSynchronize	Level Zero	remaining	8				
+zeFenceQueryStatus	Level Zero	remaining	8				
+zeFenceReset	Level Zero	remaining	8				
+zeImageGetProperties	Level Zero	remaining	8				
+zeImageCreate	Level Zero	remaining	8				
+zeImageDestroy	Level Zero	remaining	8				
+zeMemAllocShared	Level Zero	remaining	8				
+zeMemAllocDevice	Level Zero	remaining	8				
+zeMemAllocHost	Level Zero	remaining	8				
+zeMemFree	Level Zero	remaining	8				
+zeMemGetAllocProperties	Level Zero	remaining	8				
+zeMemGetAddressRange	Level Zero	remaining	8				
+zeMemGetIpcHandle	Level Zero	remaining	8				
+zeMemGetIpcHandleFromFileDescriptorExp	Level Zero	remaining	8				
+zeMemGetFileDescriptorFromIpcHandleExp	Level Zero	remaining	8				
+zeMemPutIpcHandle	Level Zero	remaining	8				
+zeMemOpenIpcHandle	Level Zero	remaining	8				
+zeMemCloseIpcHandle	Level Zero	remaining	8				
+zeMemSetAtomicAccessAttributeExp	Level Zero	remaining	8				
+zeMemGetAtomicAccessAttributeExp	Level Zero	remaining	8				
+zeModuleCreate	Level Zero	remaining	9				
+zeModuleDestroy	Level Zero	remaining	8				
+zeModuleDynamicLink	Level Zero	remaining	9				
+zeModuleBuildLogDestroy	Level Zero	remaining	9				
+zeModuleBuildLogGetString	Level Zero	remaining	9				
+zeModuleGetNativeBinary	Level Zero	remaining	9				
+zeModuleGetGlobalPointer	Level Zero	remaining	9				
+zeModuleGetKernelNames	Level Zero	remaining	9				
+zeModuleGetProperties	Level Zero	remaining	9				
+zeModuleGetDeviceHandle	Level Zero	remaining	9				
+zeModuleCheckCompatibility	Level Zero	remaining	9				
+zeKernelCreate	Level Zero	remaining	8				
+zeKernelDestroy	Level Zero	remaining	8				
+zeModuleGetFunctionPointer	Level Zero	remaining	9				
+zeKernelSetGroupSize	Level Zero	remaining	6				
+zeKernelSuggestGroupSize	Level Zero	remaining	6				
+zeKernelSuggestMaxCooperativeGroupCount	Level Zero	remaining	6				
+zeKernelSetArgumentValue	Level Zero	remaining	8				
+zeKernelSetIndirectAccess	Level Zero	remaining	8				
+zeKernelGetIndirectAccess	Level Zero	remaining	8				
+zeKernelGetSourceAttributes	Level Zero	remaining	8				
+zeKernelSetCacheConfig	Level Zero	remaining	8				
+zeKernelGetProperties	Level Zero	remaining	8				
+zeKernelGetName	Level Zero	remaining	8				
+zeKernelGetModuleHandle	Level Zero	remaining	8				
+zeCommandListAppendLaunchKernel	Level Zero	remaining	8				
+zeCommandListAppendLaunchKernelWithParameters	Level Zero	remaining	8				
+zeCommandListAppendLaunchKernelWithArguments	Level Zero	remaining	8				
+zeCommandListAppendLaunchCooperativeKernel	Level Zero	remaining	8				
+zeCommandListAppendLaunchKernelIndirect	Level Zero	remaining	8				
+zeCommandListAppendLaunchMultipleKernelsIndirect	Level Zero	remaining	8				
+zeContextMakeMemoryResident	Level Zero	remaining	8				
+zeContextEvictMemory	Level Zero	remaining	8				
+zeContextMakeImageResident	Level Zero	remaining	8				
+zeContextEvictImage	Level Zero	remaining	8				
+zeSamplerCreate	Level Zero	remaining	8				
+zeSamplerDestroy	Level Zero	remaining	8				
+zeVirtualMemReserve	Level Zero	remaining	8				
+zeVirtualMemFree	Level Zero	remaining	8				
+zeVirtualMemQueryPageSize	Level Zero	remaining	8				
+zePhysicalMemGetProperties	Level Zero	remaining	8				
+zePhysicalMemCreate	Level Zero	remaining	8				
+zePhysicalMemDestroy	Level Zero	remaining	8				
+zeVirtualMemMap	Level Zero	remaining	8				
+zeVirtualMemUnmap	Level Zero	remaining	8				
+zeVirtualMemSetAccessAttribute	Level Zero	remaining	8				
+zeVirtualMemGetAccessAttribute	Level Zero	remaining	8				
+zeKernelSetGlobalOffsetExp	Level Zero	remaining	8				
+zeDeviceReserveCacheExt	Level Zero	remaining	8				
+zeDeviceSetCacheAdviceExt	Level Zero	remaining	8				
+zeEventQueryTimestampsExp	Level Zero	remaining	8				
+zeImageGetMemoryPropertiesExp	Level Zero	remaining	8				
+zeImageViewCreateExt	Level Zero	remaining	8				
+zeImageViewCreateExp	Level Zero	remaining	8				
+zeKernelSchedulingHintExp	Level Zero	remaining	8				
+zeDevicePciGetPropertiesExt	Level Zero	remaining	8				
+zeCommandListAppendImageCopyToMemoryExt	Level Zero	remaining	8				
+zeCommandListAppendImageCopyFromMemoryExt	Level Zero	remaining	8				
+zeImageGetAllocPropertiesExt	Level Zero	remaining	8				
+zeModuleInspectLinkageExt	Level Zero	remaining	9				
+zeMemFreeExt	Level Zero	remaining	8				
+zeFabricVertexGetExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricVertexGetSubVerticesExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricVertexGetPropertiesExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricVertexGetDeviceExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeDeviceGetFabricVertexExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricEdgeGetExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricEdgeGetVerticesExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeFabricEdgeGetPropertiesExp	Level Zero	excluded					GPU 사이 연결: 이 시스템의 Intel Arc는 한 장
+zeEventQueryKernelTimestampsExt	Level Zero	remaining	8				
+zeRTASBuilderCreateExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderGetBuildPropertiesExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeDriverRTASFormatCompatibilityCheckExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderBuildExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderDestroyExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationCreateExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationGetPropertiesExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationJoinExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationDestroyExp	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeMemGetPitchFor2dImage	Level Zero	remaining	8				
+zeImageGetDeviceOffsetExp	Level Zero	remaining	8				
+zeCommandListCreateCloneExp	Level Zero	remaining	8				
+zeCommandListImmediateAppendCommandListsExp	Level Zero	remaining	8				
+zeCommandListImmediateAppendCommandListsWithParameters	Level Zero	remaining	8				
+zeCommandListGetNextCommandIdExp	Level Zero	remaining	8				
+zeCommandListGetNextCommandIdWithKernelsExp	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandsExp	Level Zero	remaining	8				
+zeCommandListIsMutableExp	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandSignalEventExp	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandWaitEventsExp	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandKernelsExp	Level Zero	remaining	8				
+zeKernelGetBinaryExp	Level Zero	remaining	9				
+zeDeviceImportExternalSemaphoreExt	Level Zero	remaining	8				
+zeDeviceReleaseExternalSemaphoreExt	Level Zero	remaining	8				
+zeCommandListAppendSignalExternalSemaphoreExt	Level Zero	remaining	8				
+zeCommandListAppendWaitExternalSemaphoreExt	Level Zero	remaining	8				
+zeCommandQueueSignalExternalSemaphoreExt	Level Zero	remaining	8				
+zeCommandQueueWaitExternalSemaphoreExt	Level Zero	remaining	8				
+zeRTASBuilderCreateExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderGetBuildPropertiesExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeDriverRTASFormatCompatibilityCheckExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderBuildExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderCommandListAppendCopyExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASBuilderDestroyExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationCreateExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationGetPropertiesExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationJoinExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeRTASParallelOperationDestroyExt	Level Zero	excluded					광선 추적 가속 구조: 그래픽 렌더링
+zeDeviceGetVectorWidthPropertiesExt	Level Zero	remaining	6				
+zeKernelGetAllocationPropertiesExp	Level Zero	remaining	8				
+zeMemGetIpcHandleWithProperties	Level Zero	remaining	8				
+zeGraphCreateExt	Level Zero	remaining	8				
+zeCommandListBeginGraphCaptureExt	Level Zero	remaining	8				
+zeCommandListBeginCaptureIntoGraphExt	Level Zero	remaining	8				
+zeCommandListIsGraphCaptureEnabledExt	Level Zero	remaining	8				
+zeCommandListEndGraphCaptureExt	Level Zero	remaining	8				
+zeCommandListGetGraphExt	Level Zero	remaining	8				
+zeGraphGetPrimaryCommandListExt	Level Zero	remaining	8				
+zeGraphSetDestructionCallbackExt	Level Zero	remaining	8				
+zeGraphInstantiateExt	Level Zero	remaining	8				
+zeCommandListAppendGraphExt	Level Zero	remaining	8				
+zeExecutableGraphGetSourceGraphExt	Level Zero	remaining	8				
+zeGraphIsEmptyExt	Level Zero	remaining	8				
+zeGraphDumpContentsExt	Level Zero	remaining	8				
+zeExecutableGraphDestroyExt	Level Zero	remaining	8				
+zeGraphDestroyExt	Level Zero	remaining	8				
+zeGraphPauseCaptureExt	Level Zero	remaining	8				
+zeGraphResumeCaptureExt	Level Zero	remaining	8				
+zeGraphGetIdExt	Level Zero	remaining	8				
+zeCommandListAppendHostFunction	Level Zero	remaining	8				
+zeCommandQueueSetPriorityExt	Level Zero	remaining	8				
+zeDeviceGetCompilerInfo	Level Zero	remaining	9				
+zeDeviceGetCompilerInfoSupported	Level Zero	remaining	9				
+zeCommandQueueSetQosExt	Level Zero	remaining	8				
+zeCommandQueueGetQosExt	Level Zero	remaining	8				
+zeCommandListVisitExt	Level Zero	remaining	8				
+zeGraphVisitExt	Level Zero	remaining	8				
+zeCommandListGetNextCommandIdExt	Level Zero	remaining	8				
+zeCommandListGetNextCommandIdWithKernelsExt	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandsExt	Level Zero	remaining	8				
+zeCommandListIsMutableExt	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandSignalEventExt	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandWaitEventsExt	Level Zero	remaining	8				
+zeCommandListUpdateMutableCommandKernelsExt	Level Zero	remaining	8				
+acos	OpenCL 함수	remaining	3				
+acospi	OpenCL 함수	remaining	3				
+asin	OpenCL 함수	remaining	3				
+asinpi	OpenCL 함수	remaining	3				
+atan	OpenCL 함수	remaining	3				
+atan2	OpenCL 함수	remaining	3				
+atanpi	OpenCL 함수	remaining	3				
+atan2pi	OpenCL 함수	remaining	3				
+acosh	OpenCL 함수	remaining	3				
+asinh	OpenCL 함수	remaining	3				
+atanh	OpenCL 함수	remaining	3				
+cbrt	OpenCL 함수	remaining	3				
+ceil	OpenCL 함수	remaining	3				
+copysign	OpenCL 함수	remaining	3				
+cos	OpenCL 함수	remaining	3				
+cosh	OpenCL 함수	remaining	3				
+cospi	OpenCL 함수	remaining	3				
+erfc	OpenCL 함수	remaining	3				
+erf	OpenCL 함수	remaining	3				
+exp	OpenCL 함수	remaining	3				
+exp2	OpenCL 함수	remaining	3				
+exp10	OpenCL 함수	remaining	3				
+expm1	OpenCL 함수	remaining	3				
+fabs	OpenCL 함수	remaining	3				
+fdim	OpenCL 함수	remaining	3				
+floor	OpenCL 함수	remaining	3				
+fma	OpenCL 함수	remaining	3				
+fmax	OpenCL 함수	remaining	3				
+fmin	OpenCL 함수	remaining	3				
+fmod	OpenCL 함수	remaining	3				
+fract	OpenCL 함수	remaining	3				
+frexp	OpenCL 함수	remaining	3				
+hypot	OpenCL 함수	remaining	3				
+ilogb	OpenCL 함수	remaining	3				
+ldexp	OpenCL 함수	remaining	3				
+log	OpenCL 함수	remaining	3				
+log2	OpenCL 함수	remaining	3				
+log10	OpenCL 함수	remaining	3				
+log1p	OpenCL 함수	remaining	3				
+logb	OpenCL 함수	remaining	3				
+mad	OpenCL 함수	remaining	3				
+maxmag	OpenCL 함수	remaining	3				
+minmag	OpenCL 함수	remaining	3				
+modf	OpenCL 함수	remaining	3				
+nan	OpenCL 함수	remaining	3				
+nextafter	OpenCL 함수	remaining	3				
+pow	OpenCL 함수	remaining	3				
+pown	OpenCL 함수	remaining	3				
+powr	OpenCL 함수	remaining	3				
+remainder	OpenCL 함수	remaining	3				
+remquo	OpenCL 함수	remaining	3				
+rint	OpenCL 함수	remaining	3				
+rootn	OpenCL 함수	remaining	3				
+round	OpenCL 함수	remaining	3				
+rsqrt	OpenCL 함수	remaining	3				
+sin	OpenCL 함수	remaining	3				
+sincos	OpenCL 함수	remaining	3				
+sinh	OpenCL 함수	remaining	3				
+sinpi	OpenCL 함수	remaining	3				
+sqrt	OpenCL 함수	remaining	3				
+tan	OpenCL 함수	remaining	3				
+tanh	OpenCL 함수	remaining	3				
+tanpi	OpenCL 함수	remaining	3				
+tgamma	OpenCL 함수	remaining	3				
+trunc	OpenCL 함수	remaining	3				
+native_math::cos	OpenCL 함수	remaining	3				
+native_math::divide	OpenCL 함수	remaining	3				
+native_math::exp	OpenCL 함수	remaining	3				
+native_math::exp2	OpenCL 함수	remaining	3				
+native_math::exp10	OpenCL 함수	remaining	3				
+native_math::log	OpenCL 함수	remaining	3				
+native_math::log2	OpenCL 함수	remaining	3				
+native_math::log10	OpenCL 함수	remaining	3				
+native_math::powr	OpenCL 함수	remaining	3				
+native_math::recip	OpenCL 함수	remaining	3				
+native_math::rsqrt	OpenCL 함수	remaining	3				
+native_math::sin	OpenCL 함수	remaining	3				
+native_math::sqrt	OpenCL 함수	remaining	3				
+native_math::tan	OpenCL 함수	remaining	3				
+fma	Vulkan GLSL.std.450	remaining	3				
+exp	Vulkan GLSL.std.450	remaining	3				
+exp2	Vulkan GLSL.std.450	remaining	3				
+log	Vulkan GLSL.std.450	remaining	3				
+log2	Vulkan GLSL.std.450	remaining	3				
+pow	Vulkan GLSL.std.450	remaining	3				
+sqrt	Vulkan GLSL.std.450	remaining	3				
+inversesqrt	Vulkan GLSL.std.450	remaining	3				
+radians	Vulkan GLSL.std.450	remaining	3				
+degrees	Vulkan GLSL.std.450	remaining	3				
+sin	Vulkan GLSL.std.450	remaining	3				
+cos	Vulkan GLSL.std.450	remaining	3				
+tan	Vulkan GLSL.std.450	remaining	3				
+asin	Vulkan GLSL.std.450	remaining	3				
+acos	Vulkan GLSL.std.450	remaining	3				
+atan	Vulkan GLSL.std.450	remaining	3				
+atan2	Vulkan GLSL.std.450	remaining	3				
+sinh	Vulkan GLSL.std.450	remaining	3				
+cosh	Vulkan GLSL.std.450	remaining	3				
+tanh	Vulkan GLSL.std.450	remaining	3				
+asinh	Vulkan GLSL.std.450	remaining	3				
+acosh	Vulkan GLSL.std.450	remaining	3				
+atanh	Vulkan GLSL.std.450	remaining	3				
+frexp	Vulkan GLSL.std.450	remaining	3				
+ldexp	Vulkan GLSL.std.450	remaining	3				
+length	Vulkan GLSL.std.450	remaining	3				
+distance	Vulkan GLSL.std.450	remaining	3				
+cross	Vulkan GLSL.std.450	remaining	3				
+normalize	Vulkan GLSL.std.450	remaining	3				
+faceforward	Vulkan GLSL.std.450	remaining	3				
+reflect	Vulkan GLSL.std.450	remaining	3				
+refract	Vulkan GLSL.std.450	remaining	3				
+round	Vulkan GLSL.std.450	remaining	3				
+roundEven	Vulkan GLSL.std.450	remaining	3				
+trunc	Vulkan GLSL.std.450	remaining	3				
+fabs	Vulkan GLSL.std.450	remaining	3				
+fsign	Vulkan GLSL.std.450	remaining	3				
+floor	Vulkan GLSL.std.450	remaining	3				
+ceil	Vulkan GLSL.std.450	remaining	3				
+fract	Vulkan GLSL.std.450	remaining	3				
+modf	Vulkan GLSL.std.450	remaining	3				
+fmin	Vulkan GLSL.std.450	remaining	3				
+fmax	Vulkan GLSL.std.450	remaining	3				
+fclamp	Vulkan GLSL.std.450	remaining	3				
+fmix	Vulkan GLSL.std.450	remaining	3				
+step	Vulkan GLSL.std.450	remaining	3				
+smoothStep	Vulkan GLSL.std.450	remaining	3				
+nmin	Vulkan GLSL.std.450	remaining	3				
+nmax	Vulkan GLSL.std.450	remaining	3				
+nclamp	Vulkan GLSL.std.450	remaining	3				
+packHalf2x16	Vulkan GLSL.std.450	remaining	3				
+OpFNegate	Vulkan SPIR-V 핵심	remaining	3				
+OpFAdd	Vulkan SPIR-V 핵심	remaining	3				
+OpFSub	Vulkan SPIR-V 핵심	remaining	3				
+OpFMul	Vulkan SPIR-V 핵심	remaining	3				
+OpVectorTimesScalar	Vulkan SPIR-V 핵심	remaining	4				
+OpMatrixTimesScalar	Vulkan SPIR-V 핵심	remaining	4				
+OpMatrixTimesVector	Vulkan SPIR-V 핵심	remaining	4				
+OpVectorTimesMatrix	Vulkan SPIR-V 핵심	remaining	4				
+OpMatrixTimesMatrix	Vulkan SPIR-V 핵심	remaining	4				
+OpOuterProduct	Vulkan SPIR-V 핵심	remaining	4				
+OpFmaKHR	Vulkan SPIR-V 핵심	remaining	3				
+OpDot	Vulkan SPIR-V 핵심	remaining	4				
+OpIsNan	Vulkan SPIR-V 핵심	remaining	3				
+OpIsInf	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdNotEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordNotEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdLessThan	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordLessThan	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdGreaterThan	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordGreaterThan	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdLessThanEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordLessThanEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFOrdGreaterThanEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpFUnordGreaterThanEqual	Vulkan SPIR-V 핵심	remaining	3				
+OpSubgroupAllEqualKHR	Vulkan SPIR-V 핵심	remaining	6				
+OpGroupNonUniformAllEqual	Vulkan SPIR-V 핵심	remaining	6				
+OpGroupNonUniformFMin	Vulkan SPIR-V 핵심	remaining	6				
+OpGroupNonUniformFMax	Vulkan SPIR-V 핵심	remaining	6				
+OpFDiv	Vulkan SPIR-V 핵심	remaining	3				
+OpFRem	Vulkan SPIR-V 핵심	remaining	3				
+OpFMod	Vulkan SPIR-V 핵심	remaining	3				
+OpQuantizeToF16	Vulkan SPIR-V 핵심	remaining	2				
+OpAtomicCompareExchange	Vulkan SPIR-V 핵심	remaining	6				
+OpAtomicCompareExchangeWeak	Vulkan SPIR-V 핵심	remaining	6				
+OpAtomicFAddEXT	Vulkan SPIR-V 핵심	remaining	6				
+OpAtomicFMinEXT	Vulkan SPIR-V 핵심	remaining	6				
+OpAtomicFMaxEXT	Vulkan SPIR-V 핵심	remaining	6				
+OpDPdx	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpDPdy	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpFwidth	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpDPdxCoarse	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpDPdyCoarse	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpFwidthCoarse	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpDPdxFine	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpDPdyFine	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+OpFwidthFine	Vulkan SPIR-V 핵심	excluded					픽셀 단계 미분: 그래픽 렌더링
+DPAS: 정수(u8 s8 u4 s4 u2 s2) 누산 32비트	XMX 조합	remaining	7				
+DPAS: bf16xbf16 누산 f32	XMX 조합	remaining	7				
+DPAS: fp16xfp16 누산 f32	XMX 조합	remaining	7				
+DPASW	XMX 조합	remaining	7				
+joint_matrix(int8 4조합 fp16 bf16)	XMX 조합	remaining	7				
+VK_KHR_cooperative_matrix(fp16 bf16 u8 s8, 8x8)	XMX 조합	remaining	7				
+cl_intel_subgroup_matrix_multiply_accumulate	XMX 조합	remaining	7				
+cl_intel_subgroup_split_matrix_multiply_accumulate	XMX 조합	remaining	7				
+EU math 명령(INV LOG EXP SQT RSQT SIN COS)	드라이버 계층	remaining	3				
+하위 그룹 8·16·32	드라이버 계층	remaining	6				
+cl_khr_integer_dot_product	드라이버 계층	remaining	6				
+VK_KHR_shader_integer_dot_product	드라이버 계층	remaining	6				
+ext_intel_esimd	드라이버 계층	remaining	6				
+cl_ext_float_atomics	드라이버 계층	remaining	6				
+VK_EXT_shader_atomic_float·2	드라이버 계층	remaining	6				
+cl_khr_int64_atomics	드라이버 계층	remaining	6				
+VK_KHR_vulkan_memory_model	드라이버 계층	remaining	8				
+VK_KHR_shader_float_controls·2	드라이버 계층	remaining	2				
+cl_intel_bfloat16_conversions	드라이버 계층	remaining	2				
+VK_KHR_shader_bfloat16	드라이버 계층	remaining	2				
+cl_intel_unified_shared_memory	드라이버 계층	remaining	8				
+SLM 64 KiB와 장벽	드라이버 계층	remaining	8				
+IGC 최적화와 fast-math	드라이버 계층	remaining	9				
+SPIR-V 모듈·특수화 상수	드라이버 계층	remaining	9				
+SYCL 대기열·이벤트·USM	드라이버 계층	remaining	8				
+OpenCL 명령 대기열·이벤트	드라이버 계층	remaining	8				
+Vulkan 제출·장벽	드라이버 계층	remaining	8				
+D3D12 계산 대기열	드라이버 계층	remaining	8				
+DirectML 메타커맨드	드라이버 계층	remaining	28				
+XeSS	드라이버 계층	remaining	28				
+gemma4 밀집(sliding window, 층마다 다른 KV 헤드)	로컬 모델 구조	remaining	26				
+gemma4 MoE(128개 중 8개)	로컬 모델 구조	remaining	26				
+gemma4 MTP 드래프트(nextn 4)	로컬 모델 구조	remaining	26				
+qwen3	로컬 모델 구조	remaining	26				
+qwen35 SSM·게이트 선형 어텐션 혼합	로컬 모델 구조	remaining	26				
+A.X 4.0 Light(qwen2 계열)	로컬 모델 구조	remaining	26				
+exaone 3.5	로컬 모델 구조	remaining	26				
+exaone4	로컬 모델 구조	remaining	26				
+GGUF 양자화 Q4_0 Q4_K_M Q8_0	로컬 모델 구조	remaining	5				
+addbmm	PyTorch XPU autocast	remaining	13				
+addmm	PyTorch XPU autocast	remaining	13				
+addmv	PyTorch XPU autocast	remaining	13				
+addr	PyTorch XPU autocast	remaining	13				
+baddbmm	PyTorch XPU autocast	remaining	13				
+bmm	PyTorch XPU autocast	remaining	13				
+chain_matmul	PyTorch XPU autocast	remaining	13				
+multi_dot	PyTorch XPU autocast	remaining	13				
+conv1d	PyTorch XPU autocast	remaining	14				
+conv2d	PyTorch XPU autocast	remaining	14				
+conv3d	PyTorch XPU autocast	remaining	14				
+conv_transpose1d	PyTorch XPU autocast	remaining	14				
+conv_transpose2d	PyTorch XPU autocast	remaining	14				
+conv_transpose3d	PyTorch XPU autocast	remaining	14				
+GRUCell	PyTorch XPU autocast	remaining	16				
+linear	PyTorch XPU autocast	remaining	13				
+LSTMCell	PyTorch XPU autocast	remaining	16				
+matmul	PyTorch XPU autocast	remaining	13				
+mm	PyTorch XPU autocast	remaining	13				
+mv	PyTorch XPU autocast	remaining	13				
+RNNCell	PyTorch XPU autocast	remaining	16				
+__pow__	PyTorch XPU autocast	remaining	3				
+__rdiv__	PyTorch XPU autocast	remaining	10				
+__rpow__	PyTorch XPU autocast	remaining	3				
+__rtruediv__	PyTorch XPU autocast	remaining	10				
+binary_cross_entropy_with_logits	PyTorch XPU autocast	remaining	23				
+cosine_embedding_loss	PyTorch XPU autocast	remaining	23				
+cosine_similarity	PyTorch XPU autocast	remaining	12				
+cumsum	PyTorch XPU autocast	remaining	12				
+dist	PyTorch XPU autocast	remaining	12				
+exp	PyTorch XPU autocast	remaining	3				
+group_norm	PyTorch XPU autocast	remaining	12				
+hinge_embedding_loss	PyTorch XPU autocast	remaining	23				
+kl_div	PyTorch XPU autocast	remaining	23				
+l1_loss	PyTorch XPU autocast	remaining	23				
+layer_norm	PyTorch XPU autocast	remaining	12				
+log	PyTorch XPU autocast	remaining	3				
+log_softmax	PyTorch XPU autocast	remaining	12				
+margin_ranking_loss	PyTorch XPU autocast	remaining	23				
+nll_loss	PyTorch XPU autocast	remaining	23				
+normalize	PyTorch XPU autocast	remaining	12				
+poisson_nll_loss	PyTorch XPU autocast	remaining	23				
+pow	PyTorch XPU autocast	remaining	3				
+reciprocal	PyTorch XPU autocast	remaining	3				
+rsqrt	PyTorch XPU autocast	remaining	3				
+soft_margin_loss	PyTorch XPU autocast	remaining	23				
+softmax	PyTorch XPU autocast	remaining	12				
+softmin	PyTorch XPU autocast	remaining	12				
+sum	PyTorch XPU autocast	remaining	12				
+triplet_margin_loss	PyTorch XPU autocast	remaining	23				
+bilinear	PyTorch XPU autocast	remaining	13				
+cross	PyTorch XPU autocast	remaining	21				
+grid_sample	PyTorch XPU autocast	remaining	14				
+index_put	PyTorch XPU autocast	remaining	11				
+scatter_add	PyTorch XPU autocast	remaining	11				
+tensordot	PyTorch XPU autocast	remaining	13				

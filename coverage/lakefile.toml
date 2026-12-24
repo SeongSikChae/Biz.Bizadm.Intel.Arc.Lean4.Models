@@ -1,0 +1,6 @@
+name = "coverageCheck"
+defaultTargets = ["check-coverage"]
+
+[[lean_exe]]
+name = "check-coverage"
+root = "CheckCoverage"

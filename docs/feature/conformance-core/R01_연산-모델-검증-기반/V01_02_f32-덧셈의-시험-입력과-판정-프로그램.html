@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_02 f32 덧셈의 시험 입력, 판정 프로그램, 덧셈 대조</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  figure { margin: 12px 0; }
+  figure img { max-width: 100%; border: 1px solid #d9dee4; }
+  figcaption { font-size: 13px; color: #52606d; }
+</style>
+</head>
+<body>
+
+<h1>V01_02 f32 덧셈의 시험 입력, 판정 프로그램, 덧셈 대조</h1>
+
+<div class="summary">
+  <p><strong>시험 입력, 연결 검사, 반올림 오차 정리, 덧셈 대조의 수용 기준 8개가 모두 통과했다. 2차에서는 <code>R01-A15</code>·<code>R01-A24</code>·<code>R01-A27</code>·<code>R01-A28</code>을 다시 확인했고 나머지 4개는 1차 판정 그대로다.</strong></p>
+  <p class="counts"><span class="pass">통과 8</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_02</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-24</td></tr>
+  <tr><th>확인한 커밋</th><td>20ffc95 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>2</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A6</td><td>씨앗, 건수, 원소 수 상한이 같으면 만든 입력이 바이트까지 같다.</td><td class="pass">통과</td><td><code>7 300 1000</code>(4,800,574바이트)과 <code>3 50 1</code>(1,386바이트)을 두 번씩 만들어 해시가 각각 같았다.</td></tr>
+  <tr><td>R01-A7</td><td>만든 입력의 건수가 준 건수와 같고, 텐서마다 원소 수가 상한을 넘지 않는다.</td><td class="pass">통과</td><td>입력 확인 스크립트가 세 번 모두 줄 수 일치, 상한 초과 0, 종료 0이었다.</td></tr>
+  <tr><td>R01-A8</td><td>원소 수가 256보다 많은 입력에서 씨앗을 바꾸면 입력이 달라진다.</td><td class="pass">통과</td><td>씨앗 1~100으로 1건(상한 1000)씩 만든 입력의 서로 다른 해시가 100개였다.</td></tr>
+  <tr><td>R01-A9</td><td>원소 수가 256 이상인 건마다 경계값으로 만들 수 있는 두 값의 짝이 모두 들어 있다.</td><td class="pass">통과</td><td>상한 1000에서 300건, 상한 256에서 203건을 확인해 가장 적은 건도 짝 121개였고 종료 0이었다.</td></tr>
+  <tr><td>R01-A15</td><td>판정 프로그램이 정리와 다른 관계를 쓰거나 실행할 때 바뀌는 정의에 기대면 연결 검사가 실패하고, <code>R01-R18</code>의 정리와 판정 프로그램에서는 통과한다.</td><td class="pass">통과</td><td>2차: 원래 코드는 <code>link ok</code> 두 줄, 종료 0이었다. 관계를 바꾼 복사본과 <code>implemented_by</code>를 단 복사본은 빌드는 통과하고 검사가 종료 1이었다.</td></tr>
+  <tr><td>R01-A24</td><td><code>R01-R17</code>과 같은 이름의 정리가 이 스펙이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>2차: 정리 문장이 태스크의 것과 같고 빌드가 통과했다. 공리는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>였다.</td></tr>
+  <tr><td>R01-A27</td><td>경계값과 난수가 든 입력의 모든 원소에서, CPU의 부동소수 명령 없이 계산한 모형과 판정에 쓰는 덧셈이 같다.</td><td class="pass">통과</td><td>2차: 200건 199,704원소를 견줘 다른 원소 0, 종료 0이었다. 컴파일한 모형 코드는 부동소수 모형의 덧셈을 부르고 <code>lean_float32_</code>를 쓰지 않았다.</td></tr>
+  <tr><td>R01-A28</td><td>판정에 쓰는 덧셈과 모형 가운데 한쪽의 결과가 다르면 덧셈 대조가 실패한다.</td><td class="pass">통과</td><td>2차: 판정 쪽만, 모형 쪽만 뺄셈으로 바꾼 복사본이 모두 종료 1, 다른 원소 141,926개였다. 읽을 수 없는 줄을 붙인 입력은 종료 2였다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A6</b> 같은 인자, 같은 입력</summary>
+  <p><code>oracle-R01-R18 gen</code>의 출력을 <code>cmd /c</code>의 <code>&gt;</code>로 파일에 받아 <code>Get-FileHash</code>를 견줬다. 두 번 모두 <code>True</code>였다.</p>
+</details>
+<details>
+  <summary><b>R01-A7</b> 건수와 상한</summary>
+  <p><code>7 300 1000</code>: 300줄, 원소 299,612개, 상한 초과 0. <code>3 50 1</code>: 50줄, 원소 40개, 초과 0. <code>3 50 0</code>: 50줄, 원소 0개, 초과 0.</p>
+</details>
+<details>
+  <summary><b>R01-A8</b> 씨앗을 바꾼 입력</summary>
+  <p>"씨앗을 바꾼 입력" 명령의 출력이 <code>100</code>이었다.</p>
+</details>
+<details>
+  <summary><b>R01-A9</b> 경계값 짝</summary>
+  <p><code>-RequirePairs</code>로 <code>7 300 1000</code>(<code>checked256=300 fewestPairs=121</code>)과 <code>7 300 256</code>(<code>checked256=203 fewestPairs=121</code>)을 확인했다.</p>
+</details>
+<details>
+  <summary><b>R01-A15</b> 연결 검사의 성공과 실패</summary>
+  <p><code>[1]</code> 원래 코드: 빌드 통과, 검사 종료 0, <code>link ok</code> 두 줄.</p>
+  <p><code>[2]</code> <code>main</code>에 늘 참인 관계를 넘긴 복사본: 빌드 통과, 종료 1, <code>main is not Conformance.oracleMain applied to the relation F32Add.rel</code>.</p>
+  <p><code>[3]</code> <code>judgeSum</code>에 <code>implemented_by</code>를 단 복사본: 빌드 통과, 종료 1, <code>F32Add.judgeSum is replaced at run time (implemented_by, extern or opaque)</code>.</p>
+</details>
+<details>
+  <summary><b>R01-A24</b> 정리 «R01-R17»</summary>
+  <p><code>F32Add/HalfUlp.lean</code>의 문장을 태스크의 코드와 견줬다. <code>lake build F32Add.HalfUlp</code>는 종료 0, 문제 줄 0이었고 <code>sorryAx</code>는 없었다.</p>
+</details>
+<details>
+  <summary><b>R01-A27</b> 덧셈 대조</summary>
+  <p>씨앗 1001, 200건, 상한 1000의 입력이 <code>-RequirePairs</code>를 통과했고(<code>elements=199704</code>), <code>compare-f32-add</code>는 <code>compared=199704 different=0</code>, 종료 0이었다.</p>
+  <p>"모형 코드 확인"은 <code>found=True float=False model=True</code>였다. <code>Compare/F32Add.lean</code>이 견주는 두 값은 <code>F32Add.judgeSum</code>과 <code>F32Add.addBits</code>다.</p>
+  <p>CRLF로 바꾼 입력은 LF 입력과 출력이 같았다(두 번 모두 <code>exit=0</code>, <code>crlf=True same=True</code>).</p>
+</details>
+<details>
+  <summary><b>R01-A28</b> 한쪽만 바꾼 대조</summary>
+  <p><code>[1]</code> 판정 쪽만 뺄셈: 빌드 통과, 종료 1, 처음 다른 원소는 줄 1, 색인 <code>[0]</code>, 입력 <code>80800000 00000001</code>, <code>judged 80800001 model 807fffff</code>.</p>
+  <p><code>[2]</code> 모형 쪽만 뺄셈: 빌드 통과, 종료 1, 같은 원소에서 <code>judged 807fffff model 80800001</code>.</p>
+  <p><code>[3]</code> <code>[1]</code>의 복사본에 끝에 읽을 수 없는 줄을 붙인 입력: <code>input line 201 cannot be parsed</code>, 종료 2.</p>
+</details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows 11, PowerShell 7.7.1, Lean·Lake 4.37.1(도구 문서 <code>lean-4.37.1</code>)과 공용 Mathlib v4.37.1(도구 문서 <code>mathlib-4.37.1</code>)로 태스크의 공통 준비를 그대로 돌렸다.</li>
+    <li>저장소의 코드와 설정은 고치지 않았다. 검증 순서가 만드는 빌드 결과(<code>.lake/</code>, <code>adapters/opencl/build/</code>)는 git이 추적하지 않는 곳에 남는다.</li>
+    <li>연결 검사와 덧셈 대조를 바꾼 복사본은 저장소 밖 임시 폴더에 만들어 확인한 뒤 지웠다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>1차(2026-12-24): 통과 8, 미달 0, 미확인 0. 2차에서 달라진 것: 구현 후 검토에서 <code>F32Add/ErrorBound.lean</code>을 <code>F32Add/Encoding.lean</code>으로, 증명의 정의 이름을 바꾸고 <code>compare-f32-add</code>의 <code>showBits</code>를 공용 <code>showWord</code>로 바꿔 네 기준을 다시 확인했고, 판정과 본 값(원소 수, 다른 원소 수, 공리)은 같다.</li>
+</ul>
+
+</body>
+</html>
