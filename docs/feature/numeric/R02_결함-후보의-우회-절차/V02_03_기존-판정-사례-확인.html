@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V02_03 기존 판정 사례의 확인</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  figure { margin: 12px 0; }
+  figure img { max-width: 100%; border: 1px solid #d9dee4; }
+  figcaption { font-size: 13px; color: #52606d; }
+</style>
+</head>
+<body>
+
+<h1>V02_03 기존 판정 사례의 확인</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 두 개가 모두 통과했다. <code>C02-E3</code>의 사례와 입력은 28개 변환에서 절차의 결과를 적은 출력은 통과시키고, 틀리게 한 출력 120개는 모두 불일치로 낸다. 시험기의 함수 이름을 고친 뒤 다시 돌렸고 값은 1차와 같다.</strong></p>
+  <p class="counts"><span class="pass">통과 2</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T02_03</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>104f15a + 작업 트리</td></tr>
+  <tr><th>차수</th><td>2</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R02-A9</td><td><code>C02-E3</code>의 변환마다 절차의 결과를 적은 출력은 그 표의 사례와 입력에서 모두 통과한다.</td><td class="pass">통과</td><td>28줄이 모두 <code>gen=</code> 1 이상, <code>right=0/0/0</code>이다. <code>defects=</code>는 <code>f32-bf16</code>, <code>f32-s64</code>만 0이다.</td></tr>
+  <tr><td>R02-A10</td><td>변환마다 이슈의 결함과 요구사항이 정한 경우를 하나씩 틀리게 한 출력이 모두 불일치가 된다.</td><td class="pass">통과</td><td>28개 변환의 120칸이 모두 <code>1/&lt;1 이상&gt;/0</code>(판정 불일치, 바꾼 원소 있음, 시험기 종료 0)이다. 바꾼 원소 수의 최솟값은 2다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>다시 확인</b> 이유와 돌린 명령</summary>
+  <p>구현 후 검토 1회차의 지적을 고치며 <code>Tests/ExistingOutputs.lean</code>의 함수 이름 셋(<code>toBf16Case</code>, <code>floatToBoolCase</code>, <code>integerToIntegerCase</code>로)과 그 호출을 바꿨다. 동작을 바꾸지 않은 고침이지만 <code>R02-A9</code>, <code>R02-A10</code>이 이 파일에 기대므로 <code>T02_03</code>의 검증 방법을 처음부터 다시 돌렸다.</p>
+  <p><code>T02_01</code>과 <code>T02_03</code>의 "공통 준비"를 문서의 블록 그대로(도구 경로 자리만 채움) 돌린 뒤, 사례마다 <code>Test-Case $name @('right')</code>와 <code>Test-Case $name $cases[$name][1]</code>을 돌렸다.</p>
+  <ul>
+    <li><code>numeric/R01</code>의 <code>lean</code>에서 <code>lake build oracle-R01-R10 oracle-R01-R11 oracle-R01-R13 generate-known-defects</code>: <code>exit=0 problems=0</code></li>
+    <li>이 스펙의 <code>lean</code>에서 <code>lake build test-existing-outputs</code>: <code>exit=0 problems=0</code></li>
+    <li>칸마다 <code>test-existing-outputs &lt;kind&gt; &lt;입력&gt; &lt;출력&gt;</code> 뒤 <code>oracle-&lt;요구사항&gt; check &lt;입력&gt; &lt;출력&gt;</code></li>
+  </ul>
+</details>
+<details>
+  <summary><b>R02-A9</b> 맞는 출력</summary>
+  <p>고친 <code>Tests/ExistingOutputs.lean</code>을 다시 읽었다. <code>right</code>는 사례 이름으로 고른 절차(<code>f32ToBf16</code>, <code>e5m2ToBf16</code>, 논리값·바이트·<code>s8ToU16</code>·<code>f32ToS64</code>)의 결과를 바꾸지 않고 쓰며, 64비트는 아래쪽, 위쪽 낱말의 차례다.</p>
+  <p>입력은 <code>oracle-R01-R10 gen 41 256 500000</code>, <code>oracle-R01-R11 gen 31 64 500000</code>, <code>oracle-R01-R13 gen 43 256 500000</code>과 <code>generate-known-defects</code>(<code>R01-R11</code>, <code>R01-R13</code>, 씨앗 1, 500000)다. 생성의 종료 코드는 모두 0이고 <code>cases=28</code>이었다.</p>
+</details>
+<details>
+  <summary><b>R02-A10</b> 틀린 출력</summary>
+  <p><code>&lt;kind&gt;</code>마다 바꾸는 원소와 값을 고친 <code>Tests/ExistingOutputs.lean</code>에서 다시 읽어 태스크의 표와 맞춰 보았고 어긋난 것이 없었다. 칸은 <code>&lt;kind&gt;=&lt;판정 종료&gt;/&lt;바꾼 원소 수&gt;/&lt;시험기 종료&gt;</code>다.</p>
+  <table>
+    <tr><th>사례</th><th>칸</th></tr>
+    <tr><td><code>f32-bf16</code></td><td><code>defect=1/917512/0 truncate=1/391904/0 tie=1/65282/0 overflow=1/21/0 zero-sign=1/4/0 negative=1/457022/0 subnormal=1/3548/0 infinity=1/4/0 nan=1/3557/0</code></td></tr>
+    <tr><td><code>f32-s64</code></td><td><code>defect=1/289638/0 tie=1/185320/0 truncate=1/392646/0 negative=1/287447/0 subnormal=1/3328/0 out-of-range=1/322921/0</code></td></tr>
+    <tr><td><code>e5m2-bf16</code></td><td><code>defect=1/8/0 zero-sign=1/10/0 negative=1/124/0 subnormal=1/6/0 infinity=1/2/0 nan=1/6/0</code></td></tr>
+    <tr><td><code>s8-u16</code></td><td><code>defect=1/127/0 upper-end=1/127/0 out-of-range=1/128/0 negative=1/128/0</code></td></tr>
+    <tr><td><code>f32-bool</code></td><td><code>defect=1/227627/0 zero-sign=1/2/0 subnormal=1/1801/0 negative=1/229298/0 infinity=1/2/0 nan=1/1796/0 true-byte=1/459621/0</code></td></tr>
+    <tr><td><code>f16-bool</code></td><td><code>defect=1/30718/0 zero-sign=1/2/0 subnormal=1/2046/0 negative=1/32767/0 infinity=1/2/0 nan=1/2046/0 true-byte=1/66558/0</code></td></tr>
+    <tr><td><code>s8-bool</code></td><td><code>defect=1/254/0 negative=1/128/0 true-byte=1/256/0</code></td></tr>
+    <tr><td><code>s8-u8</code></td><td><code>defect=1/128/0 upper-end=1/127/0 out-of-range=1/128/0 negative=1/127/0</code></td></tr>
+    <tr><td><code>s16-bool</code></td><td><code>defect=1/65534/0 negative=1/32768/0 true-byte=1/65535/0 low-bits=1/255/0</code></td></tr>
+    <tr><td><code>s16-s8</code></td><td><code>defect=1/65026/0 upper-end=1/65025/0 out-of-range=1/65025/0 negative=1/32512/0</code></td></tr>
+    <tr><td><code>s16-u8</code></td><td><code>defect=1/65025/0 upper-end=1/65025/0 out-of-range=1/65025/0 negative=1/32512/0</code></td></tr>
+    <tr><td><code>s32-bool</code></td><td><code>defect=1/60975/0 negative=1/1525/0 true-byte=1/62980/0 low-bits=1/711/0</code></td></tr>
+    <tr><td><code>s32-s8</code></td><td><code>defect=1/48638/0 upper-end=1/48641/0 out-of-range=1/48119/0 negative=1/1232/0</code></td></tr>
+    <tr><td><code>s32-u8</code></td><td><code>defect=1/46416/0 upper-end=1/46599/0 out-of-range=1/46177/0 negative=1/1232/0</code></td></tr>
+    <tr><td><code>s64-bool</code></td><td><code>defect=1/63511/0 negative=1/1249/0 true-byte=1/64499/0 low-bits=1/1266/0 low-word=1/504/0</code></td></tr>
+    <tr><td><code>s64-s8</code></td><td><code>defect=1/57219/0 upper-end=1/57228/0 out-of-range=1/56190/0 negative=1/716/0</code></td></tr>
+    <tr><td><code>s64-u8</code></td><td><code>defect=1/55687/0 upper-end=1/56146/0 out-of-range=1/55216/0 negative=1/716/0</code></td></tr>
+    <tr><td><code>u8-bool</code></td><td><code>defect=1/254/0 negative=1/128/0 true-byte=1/255/0</code></td></tr>
+    <tr><td><code>u8-s8</code></td><td><code>defect=1/128/0 upper-end=1/128/0 out-of-range=1/128/0</code></td></tr>
+    <tr><td><code>u16-bool</code></td><td><code>defect=1/65534/0 negative=1/32768/0 true-byte=1/65535/0 low-bits=1/255/0</code></td></tr>
+    <tr><td><code>u16-s8</code></td><td><code>defect=1/65153/0 upper-end=1/65153/0 out-of-range=1/65153/0</code></td></tr>
+    <tr><td><code>u16-u8</code></td><td><code>defect=1/65025/0 upper-end=1/65025/0 out-of-range=1/65025/0</code></td></tr>
+    <tr><td><code>u32-bool</code></td><td><code>defect=1/60975/0 negative=1/1525/0 true-byte=1/62995/0 low-bits=1/711/0</code></td></tr>
+    <tr><td><code>u32-s8</code></td><td><code>defect=1/48741/0 upper-end=1/48741/0 out-of-range=1/48219/0</code></td></tr>
+    <tr><td><code>u32-u8</code></td><td><code>defect=1/46599/0 upper-end=1/46599/0 out-of-range=1/46177/0</code></td></tr>
+    <tr><td><code>u64-bool</code></td><td><code>defect=1/63511/0 negative=1/1249/0 true-byte=1/64505/0 low-bits=1/1266/0 low-word=1/504/0</code></td></tr>
+    <tr><td><code>u64-s8</code></td><td><code>defect=1/57264/0 upper-end=1/57264/0 out-of-range=1/56226/0</code></td></tr>
+    <tr><td><code>u64-u8</code></td><td><code>defect=1/56146/0 upper-end=1/56146/0 out-of-range=1/55216/0</code></td></tr>
+  </table>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>공통 준비(빌드 확인과 입력 생성)</td><td>1분 19초</td><td>빌드 <code>exit=0 problems=0</code>, 생성 종료 0, <code>cases=28</code></td></tr>
+  <tr><td>맞는 출력 28건의 작성과 판정</td><td>32초</td><td>모두 통과</td></tr>
+  <tr><td>틀린 출력 120건의 작성과 판정</td><td>1분 51초</td><td>모두 불일치</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다. 이번에는 다른 판정 실행을 함께 돌리지 않았다(1차는 둘을 동시에 돌려 시간이 더 걸렸다).</li>
+    <li>공통 준비부터 판정까지 PowerShell 프로세스 하나에서 차례로 돌렸다. <code>lake clean</code>은 하지 않았고, 시험 실행 파일은 이름을 고친 소스보다 뒤에 만들어진 것을 <code>lake build</code>가 다시 만들지 않고 최신으로 받아들였다.</li>
+    <li>임시 작업 폴더는 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code> 산출물만 남았고 코드와 <code>numeric/R01</code>의 파일은 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>1차(2026-12-25): 통과 2, 미달 0, 미확인 0. 2차에서 달라진 것: 시험기의 함수 이름 셋을 바꾼 코드로 다시 확인했고, 28줄의 <code>gen=</code>·<code>defects=</code>와 모든 칸의 값이 같다(걸린 시간만 다름).</li>
+</ul>
+
+</body>
+</html>
