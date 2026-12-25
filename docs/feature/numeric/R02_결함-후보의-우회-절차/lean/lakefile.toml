@@ -19,5 +19,13 @@ name = "Theorems"
 globs = ["Theorems.+"]
 
 [[lean_exe]]
+name = "check-e5m2"
+root = "Check.E5m2"
+
+[[lean_exe]]
+name = "test-e5m2-outputs"
+root = "Tests.E5m2Outputs"
+
+[[lean_exe]]
 name = "test-instructions"
 root = "Tests.Instructions"
