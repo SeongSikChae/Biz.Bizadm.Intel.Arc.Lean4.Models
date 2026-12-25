@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V02_04 확률 반올림의 증명</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  figure { margin: 12px 0; }
+  figure img { max-width: 100%; border: 1px solid #d9dee4; }
+  figcaption { font-size: 13px; color: #52606d; }
+</style>
+</head>
+<body>
+
+<h1>V02_04 확률 반올림의 증명</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 하나가 통과했다. 확률 반올림과 난수의 정리 넷은 승인받은 진술 그대로 허용한 공리만으로 증명되어 있다.</strong></p>
+  <p class="counts"><span class="pass">통과 1</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T02_04</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>104f15a + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R02-A2</td><td><code>R02-R7</code>~<code>R02-R10</code>마다 승인받은 진술 그대로인 같은 이름의 정리가 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>넷 모두 진술이 승인 커밋과 같고 빌드가 <code>exit=0 problems=0</code>이며, <code>#print axioms</code>는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>만 냈다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R02-A2</b> 정리 넷</summary>
+  <p><code>T02_01</code>의 공통 준비 뒤 <code>Test-Statement R02R7</code>~<code>R02R10</code>은 모두 <code>sameStatement=True</code>, <code>Test-Meaning</code>은 <code>exit=0</code>만 냈다.</p>
+  <p><code>lake build Theorems.R02R7 Theorems.R02R8 Theorems.R02R9 Theorems.R02R10</code>은 <code>exit=0 problems=0</code>이었다. 정리마다 <code>Show-Axioms</code>는 세 공리만 냈고 <code>exit=0</code>이었으며 <code>sorryAx</code>는 없었다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>정리 넷의 빌드</td><td>약 5초</td><td><code>exit=0 problems=0</code></td></tr>
+  <tr><td>정리 넷의 공리 검사</td><td>약 36초</td><td>넷 모두 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
+    <li><code>lake clean</code>은 쓰지 않았다. 빌드는 남아 있던 산출물 위에서 <code>lake build</code>로 확인했고 처음부터 다시 빌드하지는 않았다.</li>
+    <li>저장소에는 git이 추적하지 않는 <code>.lake/</code> 산출물만 남았다. 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>

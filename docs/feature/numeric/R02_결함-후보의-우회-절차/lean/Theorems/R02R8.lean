@@ -2,6 +2,7 @@ module
 
 public import Workaround.Correctness
 public import Workaround.Stochastic
+public import Workaround.StochasticRun
 
 @[expose] public section
 
@@ -14,4 +15,7 @@ theorem «R02-R8» :
     KeepsSpecials .bfloat16 f32ToBf16Stochastic ∧
     KeepsSpecials .float8E5M2 f32ToE5m2Stochastic ∧
     KeepsSpecials .float8E4M3 f32ToE4m3Stochastic := by
-  sorry
+  exact ⟨keepsSpecials_of_computes narrows_binary16 computes_f32ToF16Stochastic,
+    keepsSpecials_of_computes narrows_bfloat16 computes_f32ToBf16Stochastic,
+    keepsSpecials_of_computes narrows_float8E5M2 computes_f32ToE5m2Stochastic,
+    keepsSpecials_of_computes narrows_float8E4M3 computes_f32ToE4m3Stochastic⟩
