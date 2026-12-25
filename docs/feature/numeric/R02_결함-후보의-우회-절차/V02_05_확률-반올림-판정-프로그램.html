@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V02_05 확률 반올림 판정 프로그램</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  figure { margin: 12px 0; }
+  figure img { max-width: 100%; border: 1px solid #d9dee4; }
+  figcaption { font-size: 13px; color: #52606d; }
+</style>
+</head>
+<body>
+
+<h1>V02_05 확률 반올림 판정 프로그램</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 세 개가 모두 통과했다. <code>check-stochastic</code>은 절차의 결과를 적은 출력은 통과시키고, 열한 가지로 틀리게 한 출력에서는 다른 원소만 불일치로 낸다.</strong></p>
+  <p class="counts"><span class="pass">통과 3</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T02_05</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>104f15a + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R02-A6</td><td><code>C02-I2</code>의 모든 사례에서 절차의 결과를 적은 출력은 모두 통과하고, NaN을 다른 NaN으로 바꾼 출력도 통과한다.</td><td class="pass">통과</td><td>씨앗 0, 4294967295, 12345의 <code>right</code>와 <code>other-nan</code>이 <code>check=0 same=True</code>이고 네 형식이 <code>changed=0</code>이다. <code>other-nan</code>은 네 형식 모두에서 비트가 실제로 바뀌었다.</td></tr>
+  <tr><td>R02-A7</td><td>네 결과 형식에서 틀린 구현의 출력마다 절차와 다른 원소가 모두, 그 원소만 불일치로 나온다.</td><td class="pass">통과</td><td>11개 <code>&lt;kind&gt;</code>(<code>number-to-nan</code> 포함)가 모두 <code>check=1 same=True</code>이고 네 형식의 <code>changed=</code>가 모두 1 이상이다.</td></tr>
+  <tr><td>R02-A8</td><td>읽을 수 없는 인자나 입력, 줄 수나 모양이 다른 출력에서 종료 코드가 <code>C02-I2</code>의 오류 표와 같다(<code>check-stochastic</code> 몫).</td><td class="pass">통과</td><td><code>right=0</code>, <code>lines</code>·<code>shape</code>·<code>width</code>는 1, 나머지 10건은 2다. <code>check-e5m2</code> 몫은 <code>V02_02</code>에 있다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R02-A6</b> 맞는 출력</summary>
+  <p><code>Check/Stochastic.lean</code>을 읽었다. 원소 판정 <code>judge</code>는 "같거나 둘 다 NaN"이고 절차에 결과가 없으면 <code>mismatch</code>다. 위치는 판정 프로그램과 <code>Tests/StochasticOutputs.lean</code> 모두 입력 줄의 텐서마다 0부터 센다.</p>
+  <p>입력은 <code>oracle-R01-R16 gen 36 8 2000000</code>(종료 0, 76,546,588바이트)이고 <code>f32-{f16,bf16,e5m2,e4m3}-{reorder,matmul}</code> 여덟 줄이 모두 있었다.</p>
+  <p><code>Test-Judge right 0</code>, <code>right 4294967295</code>, <code>right</code>, <code>other-nan</code>은 <code>write=0 check=0 same=True</code>였고 <code>Get-ChangedFormats</code>는 <code>bf16 e4m3 e5m2 f16</code>이었다.</p>
+</details>
+<details>
+  <summary><b>R02-A7</b> 틀린 출력(씨앗 12345)</summary>
+  <p><code>Tests/StochasticOutputs.lean</code>은 <code>Check/Stochastic.lean</code>을 <code>import</code>하지 않는다. 아래는 <code>&lt;kind&gt;</code>마다 바꾼 원소 수이고, 판정 출력 파일은 시험기가 쓴 기대 출력과 해시가 같았다.</p>
+  <table>
+    <tr><th><code>&lt;kind&gt;</code></th><th><code>f16</code></th><th><code>bf16</code></th><th><code>e5m2</code></th><th><code>e4m3</code></th></tr>
+    <tr><td><code>down</code></td><td>222130</td><td>736045</td><td>140992</td><td>84033</td></tr>
+    <tr><td><code>nearest</code></td><td>93576</td><td>474341</td><td>73644</td><td>44869</td></tr>
+    <tr><td><code>other-seed</code></td><td>109853</td><td>604260</td><td>98799</td><td>60151</td></tr>
+    <tr><td><code>constant-word</code></td><td>95501</td><td>476238</td><td>77205</td><td>46774</td></tr>
+    <tr><td><code>row-position</code></td><td>55592</td><td>453760</td><td>76652</td><td>48384</td></tr>
+    <tr><td><code>saturate</code></td><td>1440006</td><td>42</td><td>924724</td><td>982723</td></tr>
+    <tr><td><code>infinity-finite</code></td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+    <tr><td><code>nan-number</code></td><td>6389</td><td>1774</td><td>1776</td><td>1807</td></tr>
+    <tr><td><code>subnormal</code></td><td>147193</td><td>8124</td><td>26616</td><td>35750</td></tr>
+    <tr><td><code>zero-sign</code></td><td>1299466</td><td>41</td><td>897386</td><td>954496</td></tr>
+    <tr><td><code>number-to-nan</code></td><td>3270421</td><td>2095386</td><td>2095386</td><td>1112630</td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R02-A8</b> <code>check-stochastic</code>의 종료 코드</summary>
+  <p>태스크의 <code>$errors</code> 14건을 돌렸다. <code>no-arguments</code>, <code>bad-max</code>, <code>seed-too-large</code>, <code>seed-not-number</code>, <code>missing-input</code>, <code>missing-output</code>, <code>empty-input</code>, <code>other-case</code>, <code>bad-tensor</code>, <code>bad-input-and-lines</code>가 2였다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>틀린 출력 11개 <code>&lt;kind&gt;</code>의 작성과 판정</td><td>약 17분(<code>&lt;kind&gt;</code>마다 약 1~3분)</td><td>모두 <code>check=1 same=True</code></td></tr>
+  <tr><td>입력 생성부터 끝까지</td><td>약 26분</td><td>처음 약 10분은 다른 판정 실행 둘과 동시에 돌린 값</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
+    <li><code>use-mathlib.ps1</code>과 <code>lake build</code>(<code>exit=0 problems=0</code>)를 먼저 차례로 끝내고, 입력 생성과 판정은 별도의 PowerShell 프로세스에서 돌렸다.</li>
+    <li>임시 작업 폴더는 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code> 산출물만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>

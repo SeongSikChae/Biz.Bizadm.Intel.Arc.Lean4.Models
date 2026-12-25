@@ -27,6 +27,14 @@ name = "test-e5m2-outputs"
 root = "Tests.E5m2Outputs"
 
 [[lean_exe]]
+name = "check-stochastic"
+root = "Check.Stochastic"
+
+[[lean_exe]]
+name = "test-stochastic-outputs"
+root = "Tests.StochasticOutputs"
+
+[[lean_exe]]
 name = "test-existing-outputs"
 root = "Tests.ExistingOutputs"
 
