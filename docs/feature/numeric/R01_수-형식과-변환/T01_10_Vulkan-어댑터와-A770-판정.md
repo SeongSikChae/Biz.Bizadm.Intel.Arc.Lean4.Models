@@ -1,7 +1,7 @@
 ---
-출처: R01-R14, R01-R19, R01-R20, R01-R21, R01-R22, R01-R26, D01_09, D01_10, D01_12, D01_15
-상태: 남음
-태스크 검토: 끝남(4회차, 2026-12-24)
+출처: R01-R14, R01-R19, R01-R20, R01-R21, R01-R22, R01-R26, D01_06, D01_09, D01_10, D01_12, D01_15
+상태: 끝남
+태스크 검토: 끝남(5회차, 2026-12-25)
 ---
 
 # T01_10 Vulkan 어댑터와 A770 판정
@@ -14,8 +14,8 @@ Vulkan 어댑터를 만들어 `C01-E3`의 Vulkan 사례를 A770에서 실행하�
 
 - 요구사항: `R01-R14`, `R01-R19`~`R01-R22`, `R01-R26`
 - 수용 기준: `R01-A17`, `R01-A25`~`R01-A28`, `R01-A30`, `R01-A31`, `R01-A33`, `R01-A35`
-- 결정: `D01_09`, `D01_10`, `D01_12`, `D01_15`
-- 계약: `C01-E3`의 Vulkan 표, `C01-E4`, `C01-E5`, `C01-I1`, `C01-I2`, `C00-E5`, `C00-E7`, `C00-I4`
+- 결정: `D01_06`, `D01_09`, `D01_10`, `D01_12`, `D01_15`
+- 계약: `C01-E3`의 Vulkan 표와 그 위 문단, `C01-E4`, `C01-E5`, `C01-I1`, `C01-I2`, `C00-E5`, `C00-E7`, `C00-I4`
 - 태스크: `T01_04` "판정 입력의 값", `T01_05` "경로 공통 판정 절차"
 - MCP 도구 문서: `lean-4.37.1`, `mathlib-4.37.1`, `lean-conformance`
 - MCP 규칙: `workflow/code-naming.md`, `workflow/ownership-design.md`, `workflow/repository-content.md`
@@ -25,7 +25,7 @@ Vulkan 어댑터를 만들어 `C01-E3`의 Vulkan 사례를 A770에서 실행하�
 
 - `adapters/vulkan/adapter.cpp`, `build.cmd`, `.gitignore`: 새로 만든다. SPIR-V를 만드는 코드는 따로 파일로 나눠도 된다. `.gitignore`는 `build/`와 `third_party/`를 뺀다
 - 스펙 `R01_수-형식과-변환.md` "파일" 절: 바뀐 것이 있으면 고친다(검증 뒤)
-- 이 스펙의 `D01_09`, `D01_10`, `D01_12`: "코드" 절(검증 뒤)
+- 이 스펙의 `D01_06`, `D01_09`, `D01_10`, `D01_12`: "코드" 절(검증 뒤)
 
 ## 확인한 환경
 
@@ -77,7 +77,7 @@ $adapter = "$root\adapters\vulkan\build\vulkan-adapter.exe"
 | `R01-A17` | 실행 | `«R01-R14»`, 연결 검사, A770 출력 | 위 준비. A770 | 1. `Test-Match R01-R14` <br>2. `Invoke-Judgement R01-R14 $adapter convert 44 32 2000000` | 1: `sameStatement=True`, 빌드 통과, 정리와 `main`의 공리가 `propext`, `Classical.choice`, `Quot.sound` 밖의 것(`sorryAx` 포함)을 담지 않고, `link exit=0`, 복사본 두 파일 `same=True`. 2: `gen exit=0`, `inputs exit=0`, 어댑터 세 번 `exit=0`, `check exit=0`. `check exit=2`면 미확인 |
 | `R01-A25` | 직접 호출 | 어댑터의 인자·출력·종료 코드·기록 | 위 준비 | 1. `Test-Shape R01-R14 $adapter convert unspecified unspecified` <br>2. `Test-Failures R01-R14 $adapter convert` | 1: `adapter exit=0`, `lines=True bom=False`, `check exit=0`, 기록의 줄이 모두 `True`. 2: `failures=0` |
 | `R01-A26` | 직접 호출 | 실행 기록과 장치 선택 | `R01-A25`의 1 | 1. 그 실행의 `Test-Record` 출력을 본다 <br>2. 소스에서 장치를 고르고 연산을 실행하는 곳을 읽는다 | 1: `device`가 A770 이름이고 `driver=True`. 2: A770의 물리 장치로만 논리 장치를 만들고 없으면 실패하며, `device`는 그 물리 장치에서 읽고, 셰이더는 그 장치의 큐에서만 실행한다. 소스에서 출력 원소는 장치가 쓴 버퍼를 그대로 옮긴 것이고 어댑터가 값을 계산하거나 고치지 않는다 |
-| `R01-A27` | 직접 호출 | 사례와 명령·설정의 대응 | `R01-A25`의 2 | 1. `unknown case` 줄 <br>2. 소스의 대응 표와 SPIR-V를 만드는 곳을 `C01-E3`의 Vulkan 표와 행마다 견준다 | 1이 `ok`. 2에서 표의 이름이 22개이고 행마다 명령, 실행 모드, 꾸밈이 `C01-E3`과 같다 |
+| `R01-A27` | 직접 호출 | 사례와 명령·설정의 대응 | `R01-A25`의 2 | 1. `unknown case` 줄 <br>2. 소스의 대응 표와 SPIR-V를 만드는 곳을 `C01-E3`의 Vulkan 표와 그 위 문단에 행마다 견준다 | 1이 `ok`. 2에서 표의 이름이 22개이고 행마다 명령, 실행 모드와 선언하는 비트 폭, 꾸밈이 `C01-E3`과 같다. `f32-f16-rte`, `f32-f16-rtz`, `f32-bf16-rtz`, `f32-quantize-rtz`는 SPIR-V를 만드는 곳이 그 사례의 반올림 모드 `OpExecutionMode`를 16과 32에 하나씩 낸다 |
 | `R01-A28` | 실행 | 세 번 실행한 출력 | `R01-A17`의 2, `R01-A30` | 두 실행의 `identical` 줄 | 둘 다 `identical=True`. `False`면 다른 줄과 원소를 검증 보고서에 불일치로 적는다 |
 | `R01-A30` | 실행 | `C01-E5`의 `R01-R14` 입력 | 위 준비 | `Invoke-Defects R01-R14 $adapter convert 3000` | `lines=1`, 어댑터 세 번 `exit=0`. `f32-bf16-flush`의 `mismatch` 수가 보고서에 있고, 0이 아니면 입력·결과 비트(`first=`)와 실행 기록의 장치, 드라이버, 라이브러리 버전이 함께 있다. 실행마다 수나 값이 다르면 그것도 있다 |
 | `R01-A31` | 실행 | 불일치의 원인 | `R01-A17`의 2, `R01-A30` | 두 실행의 `diagnose` 출력 | 불일치마다 원인(모형 잘못 / 구현 결함 / 규격이 정하지 않음)과 근거가 있고 모형 잘못은 고친 뒤의 `check` 결과가 함께 있다. 결함 입력의 불일치는 `C01-E5`의 관찰과 같은지도 적는다 |

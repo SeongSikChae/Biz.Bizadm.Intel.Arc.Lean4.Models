@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_10 Vulkan 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_10 Vulkan 어댑터와 A770 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 Vulkan 사례 가운데 결함 입력만 있는 <code>f32-bf16-flush</code>를 뺀 21사례는 판정 입력 32줄에서 불일치가 없다. <code>f32-bf16-flush</code>는 정규수도 0이 되어 2,232원소가 불일치다. 다만 SPIR-V를 검사할 도구가 없어 모듈이 원인일 가능성은 다 지우지 못했다. 여러 경로에 걸친 기준은 Vulkan 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 9</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_10</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A17</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 Vulkan 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 44, 32줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 첫 출력의 판정은 <code>cases=32 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (Vulkan 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 어댑터 종료 0, BOM 없음, 판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 경우 11개가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (같은 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>실행 기록의 장치와 드라이버가 운영체제가 알려 준 A770의 값과 맞는다. 소스는 A770의 물리 장치로만 논리 장치를 만들고, 그 큐에서 실행한 셰이더가 쓴 버퍼를 그대로 복사해 낸다.</td></tr>
+  <tr><td>R01-A27 (같은 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>소스의 표 22행이 명령, 실행 모드와 비트 폭, 꾸밈까지 계약의 Vulkan 표와 같다. 반올림 모드를 켜는 네 사례는 16과 32에 모두 선언한다. 없는 이름은 출력을 남기지 않고 실패한다.</td></tr>
+  <tr><td>R01-A28 (같은 몫)</td><td>세 번 실행한 출력이 바이트까지 같거나, 다른 것이 보고서에 불일치로 적혀 있다.</td><td class="pass">통과</td><td>판정 입력과 결함 입력의 세 출력이 각각 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A30 (<code>R01-R14</code> 몫)</td><td><code>C01-E5</code>의 줄마다 판정한 값이 있고, 불일치면 입력·결과 비트와 환경이 함께 있다.</td><td class="pass">통과</td><td><code>f32-bf16-flush</code> 1줄의 세 실행이 모두 어댑터 종료 0, 판정 종료 1, <code>mismatch=2232</code>다. 첫 입력과 출력, 환경을 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R14</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>판정 입력은 <code>mismatch=0</code>이다. 결함 입력의 2,232원소는 구현 결함으로 가렸고 모형 잘못은 없다. 모듈을 도구로 검사하지 못한 한계를 함께 적었다.</td></tr>
+  <tr><td>R01-A33 (같은 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과가 있다.</td><td class="pass">통과</td><td>행 <code>OpQuantizeToF16</code>, <code>VK_KHR_shader_float_controls·2</code>, <code>VK_KHR_shader_bfloat16</code>의 결과를 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A35 (같은 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>판정 입력의 21사례와 결함 입력의 <code>f32-bf16-flush</code>의 갈래와 건수를 아래 "자세히"에 적었다. <code>f32-bf16-rtz</code>에서 본 방향은 가까운 짝수다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A17</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"와 "검증 방법"의 코드를 문서에서 꺼내 돌렸다. 도구 폴더의 자리 표시와 임시 폴더만 바꿨고, 도구 호출 시간 제한 때문에 <code>Invoke-Judgement</code>의 본문은 생성, 어댑터 실행, 판정·분류, 관찰로 나눠 같은 인자로 돌렸다. <code>adapters\vulkan\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>. <code>vcvars64.bat</code>가 <code>vswhere.exe</code>를 못 찾는다는 줄을 내지만 빌드는 된다). 머리글 없이 <code>build.cmd</code>만 옮긴 사본은 받는 곳을 알리고 종료 1이고 빌드 폴더를 만들지 않는다.</p>
+  <p><code>Test-Match R01-R14</code>: <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>.</p>
+  <p>입력 확인(<code>test-inputs R01-R14</code>): <code>names=21 expected=21 missing=0 extra=0</code>, <code>allBits cases=8 missing=0</code>, <code>ties pairs=9 missing=0</code>, <code>integerEnds cases=0 missing=0</code>, <code>integerTies cases=0 missing=0</code>, <code>constraints violations=0</code>. 22사례 가운데 <code>f32-bf16-flush</code>는 모든 입력이 <code>C01-E5</code>에 들어 빠진다.</p>
+  <p>머리글은 <code>adapters/vulkan/third_party/include/</code>의 50개 파일이고 <code>VK_HEADER_VERSION</code>은 363이다(사용자 허락 2026-12-24, git이 추적하지 않음).</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>Test-Shape R01-R14</code>(씨앗 11, 4줄, 상한 300, CRLF 입력): <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>cases=4 mismatches=0</code>, <code>check exit=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code>가 모두 <code>True</code>. <code>Test-Failures</code>: 11경우가 모두 <code>ok</code>(모양이 틀린 호출 4개는 종료 2, 나머지는 종료 1), <code>failures=0</code>.</p>
+  <p>판정에 쓴 실행의 기록: 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 <code>101.9261</code>(Vulkan의 <code>driverInfo</code>. Windows 드라이버 32.0.101.9261의 끝부분), 컴파일러 MSVC 19.52.37032와 <code>Intel Corporation</code> 101.9261, <code>vulkan-1.dll</code> 1.4.363.0, <code>buildOptions</code> 빈 글, <code>roundingMode</code>·<code>subnormalMode</code> <code>unspecified</code>, 씨앗 44, 32건, 상한 2,000,000.</p>
+  <p>경계 입력(따로 만든 작은 입력 5줄): 0차원, 원소가 없는 <code>[0]</code>·<code>[0,3]</code>, 2·3차원 텐서가 종료 0이고 모양이 유지된 출력이 <code>cases=5 mismatches=0</code>이다.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b>·<b>R01-A27</b> 장치, 사례와 명령의 대응</summary>
+  <p><code>adapters/vulkan/adapter.cpp</code>의 <code>findDevice</code>는 Intel의 외장 GPU이고 이름에 <code>A770</code>이 든 물리 장치만 고르며, 없으면 실패한다. <code>createDevice</code>는 그 물리 장치로만 논리 장치와 계산 큐를 만들고 쓰는 기능 넷을 지원을 물어 켠다. <code>checkFloatControls</code>는 실행 모드의 지원을 묻는다. <code>runConversion</code>은 입력 바이트를 원본 버퍼에 옮기고, 큐의 실행을 기다린 뒤, 결과 버퍼를 그대로 복사한다. 어댑터는 값을 계산하거나 고치지 않는다. 시스템 폴더의 <code>vulkan-1.dll</code>만 적재하고 암시 레이어는 끈다.</p>
+  <p><code>Cases</code>의 이름은 22개이고 행마다 <code>C01-E3</code>의 Vulkan 표와 같다. <code>shader.cpp</code>의 <code>assembleShader</code>는 <code>-exact</code>가 아닌 셰이더에 <code>SignedZeroInfNanPreserve</code>를 16과 32에 선언하고, 반올림 모드가 있는 사례(<code>f32-f16-rte</code>, <code>f32-f16-rtz</code>, <code>f32-bf16-rtz</code>, <code>f32-quantize-rtz</code>)는 그 모드도 16과 32에 하나씩 선언한다. 비정규수 모드는 그 형식의 폭 하나에만 선언하고, <code>-exact</code>는 덧셈에 <code>FPFastMathMode</code> 0을 붙인다.</p>
+  <p>소스 읽기에 더해, 어댑터의 <code>Cases</code>를 그대로 포함한 진단 프로그램(저장소 밖)으로 22개 모듈의 실행 모드, 능력, 연산 명령, 꾸밈을 뽑아 같은 것을 보았다. 실패를 본 없는 이름은 <code>f32-nothing</code>, <code>f32-f16-rtp</code>, <code>f32-f16-exact</code>, <code>F32-f16</code>이고, 원본 폭이 다른 <code>f32-f16 16[1]:3c00</code>도 실패한다.</p>
+</details>
+<details open>
+  <summary><b>R01-A30</b> 결함 입력의 판정(<code>C01-E5</code>의 <code>R01-R14</code> 줄)</summary>
+  <p><code>Invoke-Defects R01-R14 … 3000</code>: <code>lines=1</code>, 세 번 모두 <code>cases=1 mismatches=1</code>(종료 1), <code>mismatchedLines=0 mismatch=2232 undecided=0 hidden=0</code>이고 출력은 <code>identical=True</code>다. 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 101.9261, <code>vulkan-1.dll</code> 1.4.363.0(씨앗 1, 1건, 상한 3000).</p>
+  <table>
+    <tr><th>사례</th><th>넣은 원소</th><th>불일치</th><th>첫 불일치(색인, 입력→출력)</th></tr>
+    <tr><td><code>f32-bf16-flush</code></td><td>3,000</td><td>2,232</td><td><code>[768] 00800000→0000</code>, <code>[769] 00800001→0000</code>, <code>[770] 00807fff→0000</code></td></tr>
+  </table>
+  <p>상한 3000의 입력은 +0 1개, 양의 비정규수 767개, 양의 정규수 2,232개다. 출력 3,000개는 모두 <code>0000</code>이다. 0과 비정규수의 0은 허용하는 결과이고, 불일치는 정규수 2,232개 전부다.</p>
+</details>
+<details open>
+  <summary><b>R01-A31</b> 불일치의 원인과 <code>C01-E5</code> 관찰과의 비교</summary>
+  <table>
+    <tr><th>불일치</th><th>원인</th><th>근거</th></tr>
+    <tr><td><code>f32-bf16-flush</code>의 정규수 → <code>0000</code> 2,232건</td><td>구현 결함</td><td><code>DenormFlushToZero</code>는 비정규 결과를 0으로 바꾸게 하는 설정이고 IEEE 754 형식에만 걸린다(<code>D01_06</code>의 전제. SPIR-V 명세, Vulkan 명세의 SPIR-V 환경 부록). <code>f32</code>의 정규수는 <code>bf16</code>에서도 정규 범위라 <code>C01-E2</code>의 어느 필드도 0을 허용하지 않는다.</td></tr>
+  </table>
+  <ul>
+    <li><strong>한계:</strong> 이 PC에 <code>spirv-val</code>이 없어 손으로 만든 SPIR-V가 규격에 맞는지 도구로 확인하지 못했다. 그래서 모듈이 원인일 가능성을 다 지우지 못한다.</li>
+    <li>모듈이 원인일 가능성을 줄이는 것: <code>f32-bf16-flush</code>의 모듈은 <code>f32-bf16</code>의 모듈에 <code>DenormFlushToZero</code>의 능력 선언과 16비트 실행 모드를 더한 것이고, <code>f32-bf16</code>은 판정 입력에서 불일치가 없다. 같은 모드를 켠 <code>f16-f32-flush</code>, <code>f32-f16-flush</code>, <code>f16-add-zero-flush</code>도 불일치가 없다. 다만 <code>bf16</code>만 있는 모듈에 이 모드를 선언하는 것이 유효한지는 도구로 확인하지 못했다.</li>
+    <li><code>C01-E5</code>의 <code>observed</code>("정규수도 0이 된다. 실행에 따라 입력과 상관없는 값이 나온다")와의 비교: 정규수가 0이 되는 것은 같다. 입력과 상관없는 값은 이번 실행(판정 3회)에서는 나오지 않았고 세 출력이 같았다.</li>
+    <li>모형 잘못은 없어 고친 뒤의 판정은 없다.</li>
+  </ul>
+</details>
+<details>
+  <summary>참고: 결함 범위를 넓힌 추가 실행(판정 기준 아님)</summary>
+  <p>상한 3000의 입력에는 음수, 무한대, NaN이 없어, 상한 2,000,000으로 <code>generate-known-defects R01-R14 1</code>을 만들어 어댑터를 다섯 번 더 실행했다(1줄, 458,760원소, 어댑터 종료 0, 다섯 출력이 같음). 음수와 양수의 정규수 455,159개, 비정규수 1,801개, NaN 1,796개, 무한대 2개, 0 2개의 출력이 모두 <code>0000</code>이었다. 곧 무한대와 NaN 입력도 0이 되었다. 이 실행은 판정 프로그램에 넣지 않고 출력 비트만 세었다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 Vulkan 몫</summary>
+  <table>
+    <tr><th>행</th><th>판정한 사례</th><th>결과</th></tr>
+    <tr><td><code>OpQuantizeToF16</code></td><td><code>f32-quantize</code>, <code>f32-quantize-rtz</code></td><td>판정 입력에서 불일치 0, 판정 불가 0. 판정 요구는 <code>R01-R14</code></td></tr>
+    <tr><td><code>VK_KHR_shader_float_controls·2</code></td><td>실행 모드를 켠 사례(<code>-rte</code>, <code>-rtz</code>, <code>-preserve</code>, <code>-flush</code>. <code>SignedZeroInfNanPreserve</code>는 <code>-exact</code> 밖의 모든 사례)와 <code>float_controls2</code>의 <code>f32-add-zero-exact</code>, <code>f16-add-zero-exact</code></td><td><code>f32-bf16-flush</code>를 뺀 사례는 판정 입력에서 불일치 0, 판정 불가 0. <code>f32-bf16-flush</code>는 결함 입력에서 2,232건 불일치. 판정 요구는 <code>R01-R14</code></td></tr>
+    <tr><td><code>VK_KHR_shader_bfloat16</code></td><td><code>f32-bf16</code>, <code>f32-bf16-rtz</code>, <code>bf16-f32</code>, <code>f32-bf16-flush</code></td><td>앞의 세 사례는 판정 입력에서 불일치 0, 판정 불가 0. <code>f32-bf16-flush</code>는 결함 입력에서 2,232건 불일치. 판정 요구는 <code>R01-R14</code></td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수</summary>
+  <p>판정 입력의 첫 출력을 <code>observe-conversion R01-R14 … case</code>로 센 것이다(종료 0). 판정 입력의 21사례 모두에 그런 입력이 있다. 둘째 칸은 결과를 둘 이상 받거나 아무 값이나 받는 원소 수이고, 넷째 칸은 좁히는 실수 변환에서 방향을 가를 수 있는 원소(<code>directions</code>) 가운데 방향마다 같은 값이 나온 수다(짝수는 가까운 짝수).</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>본 결과</th><th>반올림 방향</th></tr>
+    <tr><td><code>bf16-f32</code></td><td>1016</td><td><code>down</code> 508, NaN 비트 508(254가지)</td><td></td></tr>
+    <tr><td><code>f16-add-zero</code></td><td>4092</td><td><code>same</code> 3070, NaN 비트 1022(1022가지)</td><td></td></tr>
+    <tr><td><code>f16-add-zero-exact</code></td><td>4092</td><td><code>same</code> 3070, NaN 비트 1022(1022가지)</td><td></td></tr>
+    <tr><td><code>f16-add-zero-flush</code></td><td>4092</td><td><code>same</code> 1024, <code>zero</code> 2046, NaN 비트 1022(1022가지)</td><td></td></tr>
+    <tr><td><code>f16-add-zero-preserve</code></td><td>2046</td><td><code>same</code> 1024, NaN 비트 1022(1022가지)</td><td></td></tr>
+    <tr><td><code>f16-f32</code></td><td>8184</td><td><code>down</code> 4092, NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-f32-flush</code></td><td>8184</td><td><code>down</code> 4092, NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-f32-preserve</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f32-add-zero</code></td><td>3581</td><td><code>same</code> 907, <code>zero</code> 1785, NaN 비트 889(889가지)</td><td></td></tr>
+    <tr><td><code>f32-add-zero-exact</code></td><td>3576</td><td><code>same</code> 897, <code>zero</code> 1791, NaN 비트 888(888가지)</td><td></td></tr>
+    <tr><td><code>f32-add-zero-flush</code></td><td>3602</td><td><code>same</code> 896, <code>zero</code> 1815, NaN 비트 891(891가지)</td><td></td></tr>
+    <tr><td><code>f32-add-zero-preserve</code></td><td>1809</td><td><code>same</code> 901, NaN 비트 908(908가지)</td><td></td></tr>
+    <tr><td><code>f32-bf16</code></td><td>787460</td><td><code>down</code> 392159, <code>away</code> 391680, NaN 비트 3621(128가지)</td><td>원소 783293: 짝수 783293, 0 쪽 391634, 위 391598, 아래 391695</td></tr>
+    <tr><td><code>f32-bf16-rtz</code></td><td>787458</td><td><code>down</code> 391933, <code>away</code> 391939, NaN 비트 3586(128가지)</td><td>원소 783328: 짝수 783328, 0 쪽 391412, 위 391584, 아래 391744</td></tr>
+    <tr><td><code>f32-f16</code></td><td>3184647</td><td><code>down</code> 1522083, <code>away</code> 1649778, NaN 비트 12786(1024가지)</td><td>원소 1734081: 짝수 1734081, 0 쪽 1517987, 위 867050, 아래 867031</td></tr>
+    <tr><td><code>f32-f16-flush</code></td><td>3184646</td><td><code>down</code> 1464392, <code>away</code> 1579497, <code>zero</code> 127977, NaN 비트 12780(1024가지)</td><td>원소 1734097: 짝수 1597414, 0 쪽 1464388, 위 805027, 아래 805186</td></tr>
+    <tr><td><code>f32-f16-preserve</code></td><td>3180555</td><td><code>down</code> 1518110, <code>away</code> 1649617, NaN 비트 12828(1024가지)</td><td>원소 1734048: 짝수 1734048, 0 쪽 1518106, 위 867038, 아래 867010</td></tr>
+    <tr><td><code>f32-f16-rte</code></td><td>1459149</td><td><code>down</code> 1376158, <code>away</code> 70202, NaN 비트 12789(1024가지)</td><td>원소 1442268: 짝수 1442268, 0 쪽 1372066, 위 721226, 아래 721042</td></tr>
+    <tr><td><code>f32-f16-rtz</code></td><td>1458866</td><td><code>down</code> 1446065, NaN 비트 12801(1024가지)</td><td>원소 1441973: 짝수 1371833, 0 쪽 1441973, 위 721103, 아래 720870</td></tr>
+    <tr><td><code>f32-quantize</code></td><td>1592324</td><td><code>same</code> 768, <code>down</code> 732112, <code>away</code> 789855, <code>zero</code> 63972, NaN 비트 5617(1024가지)</td><td></td></tr>
+    <tr><td><code>f32-quantize-rtz</code></td><td>1592322</td><td><code>same</code> 768, <code>down</code> 1521779, <code>zero</code> 64153, NaN 비트 5622(1024가지)</td><td></td></tr>
+    <tr><td><code>f32-bf16-flush</code>(결함 입력)</td><td>2627</td><td><code>down</code> 5, <code>zero</code> 2622(출력은 모두 <code>0000</code>)</td><td>원소 2500: 짝수 3, 0 쪽 5, 위 0, 아래 5</td></tr>
+  </table>
+  <p>읽을 점은 다음과 같다. <code>f32-bf16-flush</code>의 불일치를 빼면 모두 허용하는 결과다.</p>
+  <ul>
+    <li>본 반올림 방향: <code>f32-f16</code>, <code>-preserve</code>, <code>-rte</code>와 <code>f32-bf16</code>은 가까운 짝수, <code>f32-f16-rtz</code>와 <code>f32-quantize-rtz</code>는 0 쪽이다. <code>f32-f16-flush</code>는 0으로 바꾼 것을 빼면 가까운 짝수다. 출력을 따로 견주어, NaN이 아닌 입력에서 <code>f32-f16</code>, <code>-preserve</code>, <code>-rte</code>의 출력은 가까운 짝수 반올림과 하나도 다르지 않았고, <code>-flush</code>에서 다른 140,776원소는 모두 비정규 결과가 0이 된 것이었다.</li>
+    <li><strong><code>f32-bf16-rtz</code>는 <code>RoundingModeRTZ</code>를 켜도 가까운 짝수였다.</strong> 방향을 가를 수 있는 783,328원소가 모두 가까운 짝수와 같다. 이 사례의 규칙은 이웃 두 값이라 허용하는 결과다.</li>
+    <li>비정규수: 모드를 켜지 않은 <code>f16-add-zero</code>와 <code>f32-f16</code>은 비정규수를 유지했고, <code>f32-add-zero</code>와 <code>f32-add-zero-exact</code>는 0으로 바꿨다. <code>-preserve</code>는 두 폭 모두 유지했고, <code>f32-add-zero-flush</code>, <code>f16-add-zero-flush</code>, <code>f32-f16-flush</code>는 0으로 바꿨다. <code>f16-f32-flush</code>는 비정규 입력을 그대로 읽었다.</li>
+    <li><code>f32-quantize</code>와 <code>f32-quantize-rtz</code>에서 <code>f16</code>의 정규 범위보다 작은 값은 0이 되었다.</li>
+    <li>크기가 65504를 넘는 유한 입력(판정 입력의 출력에서 따로 센 것): <code>f32-quantize-rtz</code>의 716,468원소와 <code>f32-f16-rtz</code>의 모든 원소는 같은 부호의 65504가 되었다. <code>f32-quantize</code>, <code>f32-f16</code>, <code>-preserve</code>, <code>-flush</code>, <code>-rte</code>는 65520보다 작은 입력 <code>477fefff</code>·<code>c77fefff</code>(줄마다 부호별로 1개)만 65504이고 나머지는 같은 부호의 무한대다.</li>
+  </ul>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>어댑터는 SPIR-V 1.6, 작업 묶음 64, 저장 버퍼 두 개를 쓰고 암시 레이어를 <code>VK_LOADER_LAYERS_DISABLE</code>로 끈다. 셰이더는 사례를 처음 쓸 때 만들고 원소가 없는 줄에서도 만든다. 출력은 임시 파일에 줄마다 쓴 뒤 실행 기록 다음에 제자리로 옮긴다. 두 폭의 비정규수 설정을 따로 정하지 못하는 장치(<code>denormBehaviorIndependence</code>가 <code>ALL</code>이 아님)에서는 실패한다. 어느 것도 확인받은 문서와 어긋나지 않는다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td><code>oracle gen</code>, <code>test-inputs</code></td><td>38초</td><td>32줄, 입력 189,794,298바이트, 종료 0</td></tr>
+  <tr><td>어댑터 판정 실행 세 번</td><td>3초</td><td>출력 119,014,448바이트, 종료 0</td></tr>
+  <tr><td><code>oracle check</code></td><td>4분 5초</td><td><code>cases=32 mismatches=0</code>, 종료 0</td></tr>
+  <tr><td><code>diagnose</code></td><td>8분 54초</td><td><code>mismatch=0 undecided=0</code>, 종료 0</td></tr>
+  <tr><td><code>observe-conversion</code>(일부는 <code>diagnose</code>와 겹쳐 실행)</td><td>25분 11초</td><td>18,478줄, 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>손으로 만든 SPIR-V의 유효성(<code>spirv-val</code> 없음). <code>f32-bf16-flush</code>의 원인이 모듈일 가능성을 다 지우지 못한다.</li>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A30</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>다른 드라이버, <code>vulkan-1.dll</code> 판에서의 동작.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7.7.1, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), MSVC 19.52.37032, <code>vulkan-1.dll</code> 1.4.363.0, Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>판정의 입력·출력 파일, 확인에 쓴 스크립트와 진단 프로그램은 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>, <code>adapters/vulkan/build/</code>, <code>adapters/vulkan/third_party/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
