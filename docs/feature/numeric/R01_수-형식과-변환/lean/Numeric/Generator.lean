@@ -47,6 +47,22 @@ def sweepWord (case : Case) (index : Nat) : Nat :=
 
 def randomCount : Nat := 2 ^ 16
 
+/-- The `binary32` patterns where a conversion to `target` starts to overflow: the largest finite
+number of `target`, the tie half a unit in the last place above it with the patterns right below and
+above, and the number one unit above the largest, each with both signs. Numbers that `binary32` does
+not hold are left out. -/
+def overflowBoundaryWords (target : FloatFormat) : Array Nat :=
+  let (significand, lastPlace) := target.splitMagnitude target.maxFiniteMagnitude
+  let pattern (mode : RoundingMode) (mantissa : Nat) (exponent : Int) :=
+    FloatFormat.binary32.roundBits mode .special false mantissa exponent
+  let held (mantissa : Nat) (exponent : Int) : Array Nat :=
+    let below := pattern .towardZero mantissa exponent
+    if below = pattern .towardPositive mantissa exponent then #[below] else #[]
+  let tie := (held (2 * significand + 1) (lastPlace - 1)).flatMap fun word =>
+    #[word - 1, word, word + 1]
+  let positive := held significand lastPlace ++ tie ++ held (significand + 1) lastPlace
+  positive ++ positive.map (· + 2 ^ 31)
+
 /-- The `binary32` numbers around the ends of the 8-bit and 16-bit integers, in steps of one half,
 each with its neighbouring patterns. -/
 def integerEndWords : Array Nat :=
@@ -84,32 +100,6 @@ def boundaryIntegers : Array Int :=
   let positive : Array Int := (near ++ limits ++ ties).map Int.ofNat
   positive ++ positive.map (- ·)
 
-def fullCount (case : Case) : Nat :=
-  match case.source with
-  | .boolean => 2
-  | .float _ =>
-    if case.source.storageWidth ≤ 16 then 2 ^ case.source.storageWidth
-    else sweepCount case + randomCount
-  | .integer _ width => if width ≤ 16 then 2 ^ width else randomCount
-
-def rawWord (case : Case) (seed count position : Nat) : Nat :=
-  let width := case.source.storageWidth
-  let random := (mix seed position).toNat
-  if width ≤ 16 then
-    let full := fullCount case
-    if full ≤ count then position else (position + seed / 2 ^ 20) % full
-  else match case.source with
-  | .float _ =>
-    let sweep := sweepCount case
-    if sweep ≤ count then
-      if position < sweep then sweepWord case position
-      else randomWord case random (position - sweep)
-    else if position < boundaryWords.size then boundaryWords.getD position 0
-    else sweepWord case ((position + seed / 2 ^ 20) * 40499 % sweep)
-  | .integer _ _ | .boolean =>
-    if position < boundaryIntegers.size then integerBits width (boundaryIntegers.getD position 0)
-    else random / 2 ^ (64 - width) / 2 ^ ((seed / 2 ^ 20 + position) % width)
-
 /-- Matrix elements are finite; those of a case that names narrower formats also lie in the normal
 range of `binary16`. -/
 def fitMatrix (case : Case) (word : Nat) : Nat :=
@@ -121,14 +111,58 @@ def fitMatrix (case : Case) (word : Nat) : Nat :=
   else if field = 255 then sign + 254 * 2 ^ 23 + fraction
   else word
 
-def fittedWord (case : Case) (seed count position : Nat) : Nat :=
-  let raw := rawWord case seed count position
+/-- The overflow boundaries of each format narrower than `binary32` that a case with a `binary32`
+source rounds to. A matrix case keeps those that its elements may hold. -/
+def overflowWords (case : Case) : Array Nat :=
+  let rounded := match case.target with
+    | .float name => case.rule.through.getD name :: case.rule.narrowings
+    | .integer _ _ => []
+    | .boolean => []
+  let narrower := rounded.filter (·.format.width < FloatFormat.binary32.width)
+  let words := narrower.toArray.flatMap fun name => overflowBoundaryWords name.format
+  if case.shape = .matrix then words.filter fun word => fitMatrix case word = word else words
+
+def fullCount (case : Case) : Nat :=
+  match case.source with
+  | .boolean => 2
+  | .float _ =>
+    if case.source.storageWidth ≤ 16 then 2 ^ case.source.storageWidth
+    else sweepCount case + (overflowWords case).size + randomCount
+  | .integer _ width => if width ≤ 16 then 2 ^ width else randomCount
+
+/-- `overflow` is `overflowWords case`, made once for all positions. The random words of a full
+line follow them and are drawn as if they were not there. -/
+def rawWord (case : Case) (overflow : Array Nat) (seed count position : Nat) : Nat :=
+  let width := case.source.storageWidth
+  let random := (mix seed position).toNat
+  if width ≤ 16 then
+    let full := fullCount case
+    if full ≤ count then position else (position + seed / 2 ^ 20) % full
+  else match case.source with
+  | .float _ =>
+    let sweep := sweepCount case
+    if sweep ≤ count then
+      if position < sweep then sweepWord case position
+      else if position < sweep + overflow.size then overflow.getD (position - sweep) 0
+      else
+        let drawn := position - overflow.size
+        randomWord case (mix seed drawn).toNat (drawn - sweep)
+    else if position < boundaryWords.size then boundaryWords.getD position 0
+    else if position < boundaryWords.size + overflow.size then
+      overflow.getD (position - boundaryWords.size) 0
+    else sweepWord case ((position + seed / 2 ^ 20) * 40499 % sweep)
+  | .integer _ _ | .boolean =>
+    if position < boundaryIntegers.size then integerBits width (boundaryIntegers.getD position 0)
+    else random / 2 ^ (64 - width) / 2 ^ ((seed / 2 ^ 20 + position) % width)
+
+def fittedWord (case : Case) (overflow : Array Nat) (seed count position : Nat) : Nat :=
+  let raw := rawWord case overflow seed count position
   if case.shape = .matrix then fitMatrix case raw else raw
 
 /-- A known defect that covers only some patterns gives way to a NaN, or to zero when it covers that
 NaN too. -/
-def judgedWord (case : Case) (seed count position : Nat) : UInt64 :=
-  let word := fittedWord case seed count position
+def judgedWord (case : Case) (overflow : Array Nat) (seed count position : Nat) : UInt64 :=
+  let word := fittedWord case overflow seed count position
   let nan := match case.source with
     | .float name => name.format.nanMagnitude
     | .integer _ _ => 0
@@ -149,9 +183,10 @@ def shapeOf (case : Case) (seed size : Nat) : Shape :=
 
 def elementsOf (case : Case) (seed size : Nat) : Tensor UInt64 :=
   let shape := shapeOf case seed size
+  let overflow := overflowWords case
   { shape
     words := Array.ofFn (n := elementCount shape) fun i =>
-      judgedWord case seed (elementCount shape) i
+      judgedWord case overflow seed (elementCount shape) i
     size_eq := by simp }
 
 /-- `2 ^ k` consecutive lines contain every case when there are at most `2 ^ k` of them, because the
@@ -166,8 +201,10 @@ def generate (cases : Array Case) (first : Fin cases.size) (seed size : Nat) : C
 
 /-- The patterns of a case that a known defect covers, at most `size` of them. -/
 def defectElements (case : Case) (seed size : Nat) : Tensor UInt64 :=
-  let words := ((Array.range (fullCount case)).filterMap fun position =>
-    let word := fittedWord case seed (fullCount case) position
+  let overflow := overflowWords case
+  let full := fullCount case
+  let words := ((Array.range full).filterMap fun position =>
+    let word := fittedWord case overflow seed full position
     if case.knownDefect.Covers case.source case.target word then some (UInt64.ofNat word) else none).extract 0 size
   { shape := [words.size], words, size_eq := by simp [elementCount] }
 

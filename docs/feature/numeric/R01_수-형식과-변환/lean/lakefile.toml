@@ -1,5 +1,5 @@
 name = "numericFormats"
-defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17", "test-format-read", "test-integer-read", "test-case-table", "test-allowed-results", "diagnose-R01-R10", "diagnose-R01-R11", "diagnose-R01-R12", "diagnose-R01-R13", "diagnose-R01-R14", "diagnose-R01-R15", "diagnose-R01-R16", "diagnose-R01-R17", "observe-conversion"]
+defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17", "test-format-read", "test-integer-read", "test-case-table", "test-allowed-results", "test-inputs", "generate-known-defects", "diagnose-R01-R10", "diagnose-R01-R11", "diagnose-R01-R12", "diagnose-R01-R13", "diagnose-R01-R14", "diagnose-R01-R15", "diagnose-R01-R16", "diagnose-R01-R17", "observe-conversion"]
 
 [[require]]
 name = "arcModel"
@@ -73,6 +73,14 @@ root = "Tests.CaseTable"
 [[lean_exe]]
 name = "test-allowed-results"
 root = "Tests.AllowedResults"
+
+[[lean_exe]]
+name = "test-inputs"
+root = "Tests.Inputs"
+
+[[lean_exe]]
+name = "generate-known-defects"
+root = "KnownDefects.Main"
 
 [[lean_exe]]
 name = "diagnose-R01-R10"
