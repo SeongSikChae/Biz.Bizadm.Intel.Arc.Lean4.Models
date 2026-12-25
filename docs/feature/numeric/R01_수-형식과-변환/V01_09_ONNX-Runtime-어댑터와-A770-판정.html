@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_09 ONNX Runtime 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_09 ONNX Runtime 어댑터와 A770 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 ONNX Runtime(DirectML 실행 공급자) <code>Cast</code>·<code>CastLike</code> 220사례는 판정 입력 256줄에서 불일치가 없다. 결함 입력 50줄에서는 15,632원소가 불일치이고 모두 <code>C01-E5</code>에 적힌 결함이다. 다만 "범위의 끝"에는 가까운 끝이 아니라 반대쪽 끝이 나오는 입력도 있다. 여러 경로에 걸친 기준은 ONNX Runtime 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 9</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_09</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A16</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 ONNX Runtime 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 43, 256줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 첫 출력의 판정은 <code>cases=256 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (ONNX Runtime 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 어댑터 종료 0, BOM 없음, 판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 경우 11개가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (같은 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>배치 로그 4줄이 모두 <code>DmlExecutionProvider</code>이고(<code>placed=4 other=0</code>), 실행 기록의 장치와 드라이버가 운영체제가 알려 준 A770의 값과 같다. 소스는 A770의 D3D12 장치로만 공급자를 붙이고 CPU 대체를 끈다.</td></tr>
+  <tr><td>R01-A27 (같은 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>소스의 표는 형식 11개의 서로 다른 짝 110개를 <code>Cast</code>(opset 13)와 <code>-like</code>인 <code>CastLike</code>(opset 15)로 만든 220개다. 없는 이름은 출력과 기록을 남기지 않고 실패한다.</td></tr>
+  <tr><td>R01-A28 (같은 몫)</td><td>세 번 실행한 출력이 바이트까지 같거나, 다른 것이 보고서에 불일치로 적혀 있다.</td><td class="pass">통과</td><td>판정 입력과 결함 입력의 세 출력이 각각 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A30 (<code>R01-R13</code> 몫)</td><td><code>C01-E5</code>의 줄마다 판정한 값이 있고, 불일치면 입력·결과 비트와 환경이 함께 있다.</td><td class="pass">통과</td><td>결함 입력 50줄의 세 실행이 모두 어댑터 종료 0, 판정 종료 1이다. <code>C01-E5</code>의 두 줄로 묶은 사례별 건수, 첫 입력과 출력, 환경을 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R13</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>판정 입력은 <code>mismatch=0</code>이다. 결함 입력의 15,632원소는 모두 구현 결함으로 가렸고 모형 잘못은 없다. <code>C01-E5</code>의 관찰과의 비교를 함께 적었다.</td></tr>
+  <tr><td>R01-A33 (같은 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과가 있다.</td><td class="pass">통과</td><td>행 <code>Cast</code>, <code>CastLike</code>의 결과를 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A35 (같은 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>그런 입력이 있는 56사례의 갈래와 건수를 아래 "자세히"에 적었다. <code>f32-f16</code>과 <code>f32-f16-like</code>에서 본 방향은 가까운 짝수다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A16</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"와 "검증 방법"을 문서의 코드 블록 그대로 꺼내 돌렸다. 도구 폴더의 자리 표시와 임시 폴더만 바꿨다. <code>adapters\onnxruntime\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>). 헤더 두 개를 뺀 사본에서는 받는 곳 두 곳을 알리고 종료 1이었다.</p>
+  <p><code>Test-Match R01-R13</code>: <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>.</p>
+  <p>입력 확인(<code>test-inputs R01-R13</code>): <code>names=220 expected=220 missing=0 extra=0</code>, <code>allBits cases=120 missing=0</code>, <code>ties pairs=2 missing=0</code>, <code>integerEnds cases=72 missing=0</code>, <code>integerTies cases=16 missing=0</code>, <code>constraints violations=0</code>. 256줄은 <code>Cast</code> 146줄(110사례)과 <code>CastLike</code> 110줄(110사례)이다.</p>
+  <p>헤더(사용자 허락 2026-12-24, git이 추적하지 않음)의 SHA-256: <code>onnxruntime_c_api.h</code> <code>7e47eb78563da119f740dc0ddfda96800e779e0bcbd169a9a49e9c10746c4cd5</code>, <code>dml_provider_factory.h</code> <code>90ceed5354cd2eea7bf9b36d0ed0b32109c66ad138095efe3be8b88cff888a31</code>.</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>Test-Shape R01-R13</code>(씨앗 11, 4줄, 상한 300, CRLF 입력): <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>cases=4 mismatches=0</code>, <code>check exit=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code>가 모두 <code>True</code>. <code>Test-Failures</code>: 11경우가 모두 <code>ok</code>(모양이 틀린 호출 4개는 종료 2, 나머지는 종료 1), <code>failures=0</code>.</p>
+  <p>판정에 쓴 실행의 기록: 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 32.0.101.9261, MSVC 19.52.37032, IGC 32.0.101.9261, <code>onnxruntime.dll</code> 1.17.2609.1409, <code>DirectML.dll</code> 1.15.6.0(둘 다 <code>System32</code>의 파일 버전이고 어댑터 옆에는 다른 DLL이 없다), <code>buildOptions</code> 빈 글, <code>roundingMode</code>·<code>subnormalMode</code> <code>unspecified</code>, 씨앗 43, 256건, 상한 2,000,000.</p>
+  <p>경계 입력(따로 만든 작은 입력 9줄): 0차원, 원소가 없는 <code>[0]</code>·<code>[0,3]</code>, 2·3·8차원 텐서가 <code>Cast</code>와 <code>CastLike</code>에서 종료 0이고 모양이 유지된 출력이 <code>cases=9 mismatches=0</code>이다. 9차원 텐서는 세션 생성에서 실패하고 출력을 남기지 않는다. 사례의 모양은 1차원(<code>vector</code>)뿐이라 수용 기준의 입력에는 나오지 않는다.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b>·<b>R01-A27</b> 장치, 사례와 연산의 대응</summary>
+  <p><code>adapters/onnxruntime/adapter.cpp</code>의 <code>findAdapter</code>는 소프트웨어 어댑터를 건너뛰고 설명에 <code>A770</code>이 든 DXGI 어댑터만 고르며, 없으면 실패한다. <code>openDevice</code>는 그 어댑터로만 D3D12·DirectML 장치와 계산 큐를 만들고, <code>createSessionOptions</code>는 <code>SessionOptionsAppendExecutionProvider_DML1</code>에 그것을 주고 <code>session.disable_cpu_ep_fallback</code>을 1로 둔다. <code>readElements</code>는 결과 텐서의 형식과 모양을 확인한 뒤 바이트를 그대로 복사한다. 어댑터는 값을 계산하거나 고치지 않는다.</p>
+  <p><code>ElementTypes</code>의 11행(이름, ONNX 형식, 바이트 수)과 <code>NodeKinds</code>의 2행이 <code>C01-E3</code>의 ONNX Runtime 표와 같다. <code>Cast</code>에만 속성 <code>to</code>를 넣고, <code>CastLike</code>의 둘째 입력은 결과 형식의 0 하나다.</p>
+  <p>220개 이름을 한 줄씩 모두 넣은 추가 실행은 종료 0, <code>placed=220 other=0</code>, 판정 <code>cases=220 mismatches=0</code>이다. 실패를 본 없는 이름 13개: <code>f32-f32</code>, <code>bool-bool</code>, <code>s8-s8-like</code>, <code>f32-f16-rte</code>, <code>f32-f16-likex</code>, <code>f32-f16-like-like</code>, <code>bf16-f32</code>, <code>f32-bf16</code>, <code>f64-f32</code>, <code>e5m2-f32</code>, <code>F32-f16</code>, <code>f32-f16-sat</code>, <code>f32</code>.</p>
+</details>
+<details open>
+  <summary><b>R01-A30</b> 결함 입력의 판정(<code>C01-E5</code>의 <code>R01-R13</code> 두 줄)</summary>
+  <p><code>Invoke-Defects R01-R13 … 400</code>: <code>lines=50</code>, 세 번 모두 <code>cases=50 mismatches=50</code>(종료 1), <code>mismatch=15632 undecided=0 hidden=0</code>이고 출력은 <code>identical=True</code>다. 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 32.0.101.9261, <code>onnxruntime.dll</code> 1.17.2609.1409, <code>DirectML.dll</code> 1.15.6.0(씨앗 1, 50건, 상한 400).</p>
+  <p><code>Cast</code>와 <code>CastLike</code>(<code>-like</code>)는 사례마다 건수와 첫 불일치가 같다. 아래 표의 한 줄은 두 사례다. 건수는 사례 하나의 값이다. 첫 불일치는 <code>입력→출력</code> 비트이고 모두 원소 0이다.</p>
+  <p>첫째 줄: <code>&lt;정수&gt;-s8</code>, <code>&lt;정수&gt;-u8</code>, <code>s8-u16</code>과 그 <code>-like</code>(30사례, 8,344건).</p>
+  <table>
+    <tr><th>사례(<code>-like</code> 포함)</th><th>넣은 원소</th><th>불일치</th><th>첫 불일치</th></tr>
+    <tr><td><code>s8-u8</code></td><td>128</td><td>127</td><td><code>80→ff</code></td></tr>
+    <tr><td><code>s8-u16</code></td><td>128</td><td>127</td><td><code>80→ffff</code></td></tr>
+    <tr><td><code>u8-s8</code></td><td>128</td><td>128</td><td><code>80→7f</code></td></tr>
+    <tr><td><code>s16-s8</code></td><td>400</td><td>399</td><td><code>0080→7f</code></td></tr>
+    <tr><td><code>s16-u8</code></td><td>400</td><td>399</td><td><code>0100→ff</code></td></tr>
+    <tr><td><code>u16-s8</code></td><td>400</td><td>399</td><td><code>0080→7f</code></td></tr>
+    <tr><td><code>u16-u8</code></td><td>400</td><td>399</td><td><code>0100→ff</code></td></tr>
+    <tr><td><code>s32-s8</code></td><td>400</td><td>398</td><td><code>00000080→7f</code></td></tr>
+    <tr><td><code>s32-u8</code></td><td>400</td><td>344</td><td><code>00000100→ff</code></td></tr>
+    <tr><td><code>u32-s8</code></td><td>400</td><td>366</td><td><code>00000080→7f</code></td></tr>
+    <tr><td><code>u32-u8</code></td><td>400</td><td>344</td><td><code>00000100→ff</code></td></tr>
+    <tr><td><code>s64-s8</code></td><td>400</td><td>201</td><td><code>0000000000000080→7f</code></td></tr>
+    <tr><td><code>s64-u8</code></td><td>400</td><td>170</td><td><code>0000000000000100→ff</code></td></tr>
+    <tr><td><code>u64-s8</code></td><td>400</td><td>201</td><td><code>0000000000000080→7f</code></td></tr>
+    <tr><td><code>u64-u8</code></td><td>400</td><td>170</td><td><code>0000000000000100→ff</code></td></tr>
+  </table>
+  <p>둘째 줄: <code>f32</code>·<code>f16</code>·정수에서 <code>bool</code>로 가는 사례와 그 <code>-like</code>(20사례, 7,288건).</p>
+  <table>
+    <tr><th>사례(<code>-like</code> 포함)</th><th>넣은 원소</th><th>불일치</th><th>첫 불일치</th></tr>
+    <tr><td><code>f32-bool</code></td><td>400</td><td>400</td><td><code>00000001→00</code></td></tr>
+    <tr><td><code>f16-bool</code></td><td>400</td><td>400</td><td><code>0001→00</code></td></tr>
+    <tr><td><code>s8-bool</code></td><td>254</td><td>254</td><td><code>02→02</code></td></tr>
+    <tr><td><code>u8-bool</code></td><td>254</td><td>254</td><td><code>02→02</code></td></tr>
+    <tr><td><code>s16-bool</code></td><td>400</td><td>400</td><td><code>0002→02</code></td></tr>
+    <tr><td><code>u16-bool</code></td><td>400</td><td>400</td><td><code>0002→02</code></td></tr>
+    <tr><td><code>s32-bool</code></td><td>400</td><td>400</td><td><code>00000002→02</code></td></tr>
+    <tr><td><code>u32-bool</code></td><td>400</td><td>400</td><td><code>00000002→02</code></td></tr>
+    <tr><td><code>s64-bool</code></td><td>400</td><td>368</td><td><code>0000000000000002→02</code></td></tr>
+    <tr><td><code>u64-bool</code></td><td>400</td><td>368</td><td><code>0000000000000002→02</code></td></tr>
+  </table>
+</details>
+<details open>
+  <summary><b>R01-A31</b> 불일치의 원인과 <code>C01-E5</code> 관찰과의 비교</summary>
+  <table>
+    <tr><th>불일치</th><th>원인</th><th>근거</th></tr>
+    <tr><td>정수→<code>s8</code>·<code>u8</code>, <code>s8</code>→<code>u16</code> 8,344건</td><td>구현 결함</td><td>ONNX 1.15.0의 <code>Cast</code> opset 13 설명(<code>onnx/defs/tensor/old.cc</code>)은 정수끼리 범위를 넘으면 위쪽 비트를 버린다고 한다(<code>D01_05</code>의 전제). <code>CastLike</code>는 <code>Cast</code>를 따른다.</td></tr>
+    <tr><td>실수·정수→<code>bool</code> 7,288건</td><td>구현 결함</td><td>같은 설명의 변환 목록은 정수에서 <code>bool</code>로는 0이 거짓이고 0이 아니면 참, 실수에서 <code>bool</code>로는 +0과 -0만 거짓이라고 한다. 출력에는 0이 아닌 수의 <code>00</code>과 0도 1도 아닌 바이트가 나온다. 규칙은 <code>C01-E2</code>의 "논리값으로 가면" 불변 조건이다.</td></tr>
+  </table>
+  <p><code>C01-E5</code>의 <code>observed</code>와의 비교(상한 400의 실행):</p>
+  <ul>
+    <li>정수 줄("아래쪽 비트가 아니라 범위의 끝이나 <code>ffff</code>"): 불일치 8,344건은 모두 결과 형식 범위의 한쪽 끝이나 <code>ffff</code>다. 그 밖의 값은 없다.</li>
+    <li><strong>끝 가운데 가까운 끝이 아닌 것이 있다.</strong> <code>s8</code>로 갈 때 127보다 큰 입력이 <code>80</code>(-128)이 된 것이 92건(<code>u32-s8</code> <code>80000000→80</code>, <code>s64-s8</code>·<code>u64-s8</code> <code>0000000080000000→80</code>, 각 <code>-like</code> 포함), <code>u8</code>로 갈 때 음수 입력이 <code>ff</code>(255)가 된 것이 302건(<code>s8-u8</code>, <code>s32-u8</code>과 <code>-like</code>)이다. <code>s8-u16</code>의 <code>ffff</code> 254건도 음수가 위쪽 끝이 된 것이다. <code>observed</code>의 문장은 "범위의 끝"이라고만 하고 "가까운 끝"(<code>C01-E2</code>의 <code>saturate</code>)이라고 하지 않으므로 적힌 모양 안이다. <code>R01-A30</code>·<code>R01-A31</code>의 문장은 결과의 모양을 조건으로 두지 않고, 판정 값·비트·환경·원인·근거를 적게 한다.</li>
+    <li>논리값 줄("0이 아닌 수가 0이 되거나, 참이 1이 아닌 바이트"): 7,288건은 모두 이 두 모양이다. <code>s64</code>·<code>u64</code>는 아래쪽 32비트가 0인 값이 <code>00</code>이 되었다.</li>
+    <li>입력 범위 안에서 규칙과 같은 결과가 된 원소(<code>ffffffff→ff</code>, <code>0000000100000001→01</code> 등)는 표의 불일치에 들지 않는다. <code>D01_10</code>의 전제가 말한 경우다.</li>
+  </ul>
+</details>
+<details>
+  <summary>참고: 결함 범위 전체를 넣은 추가 실행(판정 기준 아님)</summary>
+  <p>상한 400의 <code>f32-bool</code>·<code>f16-bool</code> 줄은 작은 양수만 담아(<code>f32</code>는 <code>00428001</code>까지) 음수, 2 이상, 무한대, NaN이 나오지 않는다. 그래서 상한 2,000,000으로 <code>generate-known-defects R01-R13 1</code>을 만들어 한 번 더 실행했다(50줄, 어댑터 종료 0, 판정 <code>cases=50 mismatches=50</code>, 종료 1).</p>
+  <ul>
+    <li>논리값 20사례 1,805,802원소의 출력은 모두 "값을 0 쪽으로 버려 0~255에 묶은 바이트, NaN은 0"과 같다(정수는 32비트로 넓히거나 아래쪽 32비트만 남긴 것을 부호 없는 값으로 봄. 부호 있는 원본은 부호 확장). 곧 1보다 작은 수와 음수, NaN, -무한대는 <code>00</code>, 2 이상은 그 값의 바이트(<code>40000000→02</code>), +무한대는 <code>ff</code>다.</li>
+    <li>정수 30사례 1,362,160원소의 출력은 모두 "원본의 아래쪽 32비트(<code>s8</code>·<code>s16</code>은 부호 확장)를 결과 형식의 부호대로 읽고 범위에 묶은 값"과 같다. <code>s64-s8</code>에서는 범위 아래의 음수가 <code>7f</code>가 되는 반대쪽 끝도 나온다(<code>ffffffff7fffffff→7f</code>).</li>
+    <li>이 두 문장은 본 출력을 요약한 것이고, ONNX Runtime이나 DirectML의 내부 구현을 확인한 것이 아니다. 어느 출력도 <code>C01-E5</code>의 <code>observed</code> 문장 밖의 값이 아니다.</li>
+  </ul>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 ONNX Runtime 몫</summary>
+  <table>
+    <tr><th>행</th><th>판정한 사례</th><th>결과</th></tr>
+    <tr><td><code>Cast</code></td><td>11개 형식의 서로 다른 짝 110사례, 146줄</td><td>판정 입력에서 불일치 0, 판정 불가 0. 결함 입력 25사례 7,816건 불일치. 판정 요구는 <code>R01-R13</code></td></tr>
+    <tr><td><code>CastLike</code></td><td>같은 짝 110사례, 110줄</td><td>판정 입력에서 불일치 0, 판정 불가 0. 결함 입력 25사례 7,816건 불일치. 판정 요구는 <code>R01-R13</code></td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수(56사례)</summary>
+  <p>판정 입력의 첫 출력을 <code>observe-conversion R01-R13 … case</code>로 센 것이다. 둘째 칸은 결과를 둘 이상 받거나 아무 값이나 받는 원소 수다. 넷째 칸은 좁히는 실수 변환에서 방향을 가를 수 있는 원소(<code>directions</code>) 가운데 방향마다 같은 값이 나온 수다(짝수는 가까운 짝수).</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>본 결과</th><th>반올림 방향</th></tr>
+    <tr><td><code>f16-f32-like</code></td><td>2046</td><td>NaN 비트 2046(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-f32</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-s16-like</code></td><td>53247</td><td><code>down</code> 49152, <code>zero</code> 2046, <code>range-end</code> 2049</td><td></td></tr>
+    <tr><td><code>f16-s16</code></td><td>106494</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4098</td><td></td></tr>
+    <tr><td><code>f16-s32-like</code></td><td>51200</td><td><code>down</code> 49152, <code>zero</code> 2046, <code>range-end</code> 2</td><td></td></tr>
+    <tr><td><code>f16-s32</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4</td><td></td></tr>
+    <tr><td><code>f16-s64-like</code></td><td>51200</td><td><code>down</code> 49152, <code>zero</code> 2046, <code>other</code> 2(2가지)</td><td></td></tr>
+    <tr><td><code>f16-s64</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>other</code> 4(2가지)</td><td></td></tr>
+    <tr><td><code>f16-s8-like</code></td><td>65279</td><td><code>down</code> 44807, <code>zero</code> 2046, <code>range-end</code> 18426</td><td></td></tr>
+    <tr><td><code>f16-s8</code></td><td>130558</td><td><code>down</code> 89614, <code>zero</code> 4092, <code>range-end</code> 36852</td><td></td></tr>
+    <tr><td><code>f16-u16-like</code></td><td>58367</td><td><code>down</code> 39935, <code>zero</code> 18431, <code>range-end</code> 1</td><td></td></tr>
+    <tr><td><code>f16-u16</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>range-end</code> 2</td><td></td></tr>
+    <tr><td><code>f16-u32-like</code></td><td>58367</td><td><code>down</code> 39935, <code>zero</code> 18431, <code>range-end</code> 1</td><td></td></tr>
+    <tr><td><code>f16-u32</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>range-end</code> 2</td><td></td></tr>
+    <tr><td><code>f16-u64-like</code></td><td>58367</td><td><code>down</code> 39935, <code>zero</code> 18431, <code>other</code> 1(1가지)</td><td></td></tr>
+    <tr><td><code>f16-u64</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>other</code> 2(1가지)</td><td></td></tr>
+    <tr><td><code>f16-u8-like</code></td><td>65279</td><td><code>down</code> 38655, <code>zero</code> 18431, <code>range-end</code> 8193</td><td></td></tr>
+    <tr><td><code>f16-u8</code></td><td>130558</td><td><code>down</code> 77310, <code>zero</code> 36862, <code>range-end</code> 16386</td><td></td></tr>
+    <tr><td><code>f32-f16-like</code></td><td>873430</td><td><code>down</code> 759052, <code>away</code> 107998, NaN 비트 6380(1024가지)</td><td>원소 867042: 짝수 867042, 0 쪽 759050, 위 433475, 아래 433567</td></tr>
+    <tr><td><code>f32-f16</code></td><td>1746830</td><td><code>down</code> 1517893, <code>away</code> 216123, NaN 비트 12814(1024가지)</td><td>원소 1733999: 짝수 1733999, 0 쪽 1517889, 위 867082, 아래 866917</td></tr>
+    <tr><td><code>f32-s16-like</code></td><td>454640</td><td><code>down</code> 253619, <code>zero</code> 1665, <code>range-end</code> 199356</td><td></td></tr>
+    <tr><td><code>f32-s16</code></td><td>909279</td><td><code>down</code> 507181, <code>zero</code> 3331, <code>range-end</code> 398767</td><td></td></tr>
+    <tr><td><code>f32-s32-like</code></td><td>436163</td><td><code>down</code> 273136, <code>zero</code> 1670, <code>range-end</code> 161357</td><td></td></tr>
+    <tr><td><code>f32-s32</code></td><td>872334</td><td><code>down</code> 546238, <code>zero</code> 3325, <code>range-end</code> 322771</td><td></td></tr>
+    <tr><td><code>f32-s64-like</code></td><td>382847</td><td><code>down</code> 273050, <code>zero</code> 1644, <code>range-end</code> 1, <code>low-bits</code> 1659, <code>other</code> 106493(2가지)</td><td></td></tr>
+    <tr><td><code>f32-s64</code></td><td>765794</td><td><code>down</code> 546133, <code>zero</code> 3342, <code>range-end</code> 2, <code>low-bits</code> 3338, <code>other</code> 212979(2가지)</td><td></td></tr>
+    <tr><td><code>f32-s8-like</code></td><td>458492</td><td><code>down</code> 232621, <code>zero</code> 1645, <code>range-end</code> 224226</td><td></td></tr>
+    <tr><td><code>f32-s8</code></td><td>916984</td><td><code>down</code> 465453, <code>zero</code> 3318, <code>range-end</code> 448213</td><td></td></tr>
+    <tr><td><code>f32-u16-like</code></td><td>456436</td><td><code>down</code> 233701, <code>zero</code> 124637, <code>range-end</code> 98098</td><td></td></tr>
+    <tr><td><code>f32-u16</code></td><td>912872</td><td><code>down</code> 466954, <code>zero</code> 249282, <code>range-end</code> 196636</td><td></td></tr>
+    <tr><td><code>f32-u32-like</code></td><td>446597</td><td><code>down</code> 242087, <code>zero</code> 124602, <code>range-end</code> 79908</td><td></td></tr>
+    <tr><td><code>f32-u32</code></td><td>893233</td><td><code>down</code> 484632, <code>zero</code> 248927, <code>range-end</code> 159674</td><td></td></tr>
+    <tr><td><code>f32-u64-like</code></td><td>419961</td><td><code>down</code> 242268, <code>zero</code> 124485, <code>other</code> 53208(1가지)</td><td></td></tr>
+    <tr><td><code>f32-u64</code></td><td>839932</td><td><code>down</code> 484313, <code>zero</code> 249116, <code>other</code> 106503(1가지)</td><td></td></tr>
+    <tr><td><code>f32-u8-like</code></td><td>458491</td><td><code>down</code> 223210, <code>zero</code> 124697, <code>range-end</code> 110584</td><td></td></tr>
+    <tr><td><code>f32-u8</code></td><td>916982</td><td><code>down</code> 447081, <code>zero</code> 248872, <code>range-end</code> 221029</td><td></td></tr>
+    <tr><td><code>s16-f16-like</code></td><td>53248</td><td><code>down</code> 26624, <code>away</code> 26624</td><td></td></tr>
+    <tr><td><code>s16-f16</code></td><td>53248</td><td><code>down</code> 26624, <code>away</code> 26624</td><td></td></tr>
+    <tr><td><code>s32-f16-like</code></td><td>8088</td><td><code>down</code> 4027, <code>away</code> 4061</td><td></td></tr>
+    <tr><td><code>s32-f16</code></td><td>8176</td><td><code>down</code> 3996, <code>away</code> 4180</td><td></td></tr>
+    <tr><td><code>s32-f32-like</code></td><td>12065</td><td><code>down</code> 6040, <code>away</code> 6025</td><td></td></tr>
+    <tr><td><code>s32-f32</code></td><td>12097</td><td><code>down</code> 6117, <code>away</code> 5980</td><td></td></tr>
+    <tr><td><code>s64-f16-like</code></td><td>4162</td><td><code>down</code> 2097, <code>away</code> 2065</td><td></td></tr>
+    <tr><td><code>s64-f16</code></td><td>4048</td><td><code>down</code> 2051, <code>away</code> 1997</td><td></td></tr>
+    <tr><td><code>s64-f32-like</code></td><td>38383</td><td><code>down</code> 19339, <code>away</code> 19044</td><td></td></tr>
+    <tr><td><code>s64-f32</code></td><td>38282</td><td><code>down</code> 19246, <code>away</code> 19036</td><td></td></tr>
+    <tr><td><code>u16-f16-like</code></td><td>58368</td><td><code>down</code> 29184, <code>away</code> 29184</td><td></td></tr>
+    <tr><td><code>u16-f16</code></td><td>58368</td><td><code>down</code> 29184, <code>away</code> 29184</td><td></td></tr>
+    <tr><td><code>u32-f16-like</code></td><td>8123</td><td><code>down</code> 4060, <code>away</code> 4063</td><td></td></tr>
+    <tr><td><code>u32-f16</code></td><td>8066</td><td><code>down</code> 4102, <code>away</code> 3964</td><td></td></tr>
+    <tr><td><code>u32-f32-like</code></td><td>12285</td><td><code>down</code> 6076, <code>away</code> 6209</td><td></td></tr>
+    <tr><td><code>u32-f32</code></td><td>12325</td><td><code>down</code> 6207, <code>away</code> 6118</td><td></td></tr>
+    <tr><td><code>u64-f16-like</code></td><td>4109</td><td><code>down</code> 2084, <code>away</code> 2025</td><td></td></tr>
+    <tr><td><code>u64-f16</code></td><td>4044</td><td><code>down</code> 2032, <code>away</code> 2012</td><td></td></tr>
+    <tr><td><code>u64-f32-like</code></td><td>38811</td><td><code>down</code> 19115, <code>away</code> 19696</td><td></td></tr>
+    <tr><td><code>u64-f32</code></td><td>38789</td><td><code>down</code> 19156, <code>away</code> 19633</td><td></td></tr>
+  </table>
+  <p>나머지 164사례는 판정 입력의 모든 원소에서 결과가 하나뿐이다. 정수에서 정수로, 다른 형식에서 논리값으로, 논리값에서 다른 형식으로, <code>s8</code>·<code>u8</code>·<code>s16</code>·<code>u16</code>에서 <code>f32</code>로, <code>s8</code>·<code>u8</code>에서 <code>f16</code>으로 가는 사례다.</p>
+  <p>읽을 점은 다음과 같다. 모두 허용하는 결과다.</p>
+  <ul>
+    <li><code>f32-f16</code>의 방향을 가를 수 있는 원소 1,733,999개와 <code>f32-f16-like</code>의 867,042개는 모두 가까운 짝수와 같다. 본 방향은 둘 다 가까운 짝수다. NaN 입력의 결과는 모두 NaN이다.</li>
+    <li>실수→정수 사례에는 <code>away</code> 갈래가 없다. 담는 범위 안의 값은 0 쪽 이웃(<code>down</code>이나 0)이 되었다.</li>
+    <li><code>other</code>는 모두 범위 밖 입력이다. <code>f32-s64</code>는 2^64 이상에서 <code>ffffffff00000000</code>, -2^64 이하에서 <code>0000000100000000</code>, <code>f32-u64</code>는 2^64 이상에서 <code>ffffffff00000000</code>, <code>f16-s64</code>는 +무한대에서 <code>000000007fffffff</code>, -무한대에서 <code>ffffffff80000000</code>, <code>f16-u64</code>는 +무한대에서 <code>00000000ffffffff</code>가 나왔다.</li>
+  </ul>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>표준 오류에는 <code>placed on</code> 줄과 오류 수준 이상의 ONNX Runtime 로그만 낸다. 배치 로그는 환경(env) 로거를 <code>verbose</code>로 해야 나온다(이유는 <code>openRuntime</code>의 주석에 있다). 입력 줄의 모양을 그대로 모델의 모양으로 쓰고, 세션은 줄마다 새로 만든다. IR 판 8, 그래프 최적화는 기본값, D3D12 계산 큐다. 결과 텐서의 형식이나 모양이 사례와 다르면 출력을 내지 않고 실패한다. 실행 기록의 <code>libraries</code> 버전은 적재한 두 DLL의 파일 버전이다(<code>onnxruntime.dll</code>의 파일 버전 <code>1.17.2609.1409</code>는 Windows가 매긴 번호라 ONNX Runtime의 판 표기 1.17.1과 모양이 다르다). 어느 것도 확인받은 문서와 어긋나지 않는다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td><code>Invoke-Judgement R01-R13</code>(입력 생성, 어댑터 세 번, 판정, 분류, 관찰)</td><td>6분 12초</td><td>입력 219,710,784바이트, 출력 169,710,004바이트, 종료 0</td></tr>
+  <tr><td><code>Invoke-Defects R01-R13 … 400</code></td><td>8초</td><td>50줄, 판정 종료 1, 15,632건</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A30</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>다른 드라이버, <code>onnxruntime.dll</code>, <code>DirectML.dll</code> 판에서의 동작.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), MSVC 19.52.37032, ONNX Runtime(<code>System32</code>) 1.17, DirectML 1.15.6.0, Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>판정의 입력·출력 파일과 확인에 쓴 스크립트는 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>, <code>adapters/onnxruntime/build/</code>, <code>adapters/onnxruntime/third_party/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
