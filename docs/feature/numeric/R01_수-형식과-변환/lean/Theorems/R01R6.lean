@@ -1,6 +1,7 @@
 module
 
-public import ArcModel.Conversion
+public import ArcModel.RoundingCorrect
+public import ArcModel.SignedMagnitude
 
 @[expose] public section
 
@@ -19,4 +20,13 @@ theorem «R01-R6» : ∀ source ∈ FloatFormat.all, ∀ target ∈ FloatFormat.
         target.IsRounded (mode.onMagnitude negative) value magnitude ∧
         result = target.withSign negative
           (target.limitMagnitude (mode.onMagnitude negative) overflow magnitude) := by
-  sorry
+  intro source _ target _ mode overflow bits _
+  dsimp only
+  rw [source.meaning_eq_read]
+  unfold FloatFormat.convert
+  cases source.read bits with
+  | nan => exact target.isNaN_nanMagnitude
+  | infinity negative => rfl
+  | number negative mantissa exponent =>
+    exact ⟨_, target.isRounded_roundMagnitude _ mantissa exponent,
+      target.roundBits_eq mode overflow negative mantissa exponent⟩

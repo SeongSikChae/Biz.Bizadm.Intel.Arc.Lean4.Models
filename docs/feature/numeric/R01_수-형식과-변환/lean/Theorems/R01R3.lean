@@ -1,6 +1,6 @@
 module
 
-public import ArcModel.Rounding
+public import ArcModel.RoundingCorrect
 
 @[expose] public section
 
@@ -19,4 +19,8 @@ theorem «R01-R3» : ∀ format ∈ FloatFormat.all,
       format.roundBits mode overflow negative mantissa exponent =
         format.withSign negative
           (format.limitMagnitude (mode.onMagnitude negative) overflow magnitude) := by
-  sorry
+  intro format _
+  exact ⟨fun rounding x nonneg => format.existsUnique_isRounded rounding x nonneg,
+    fun mode overflow negative mantissa exponent =>
+      ⟨_, format.isRounded_roundMagnitude _ mantissa exponent,
+        format.roundBits_eq mode overflow negative mantissa exponent⟩⟩

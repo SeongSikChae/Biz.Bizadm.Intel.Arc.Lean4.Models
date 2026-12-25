@@ -1,6 +1,7 @@
 module
 
-public import ArcModel.Rounding
+public import ArcModel.GridValue
+public import ArcModel.SignedMagnitude
 
 @[expose] public section
 
@@ -16,4 +17,6 @@ theorem «R01-R4» : ∀ format ∈ FloatFormat.all,
         |rounded - x| ≤ (2 : ℝ) ^ (format.splitMagnitude magnitude).2 / 2 ∧
         (format.gridValue format.minNormalMagnitude ≤ x →
           |rounded - x| ≤ x / 2 ^ (format.fractionBits + 1)) := by
-  sorry
+  intro format _ negative x magnitude nonneg rounded finite
+  exact ⟨format.gridValue magnitude, format.meaning_withSign_of_le negative magnitude finite,
+    format.nearestEven_error x magnitude nonneg rounded⟩

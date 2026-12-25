@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_02 반올림과 변환의 정리</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>V01_02 반올림과 변환의 정리</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 여섯 개가 모두 통과했다. 반올림 두 정리와 변환 네 정리가 승인한 문장 그대로, 허용한 공리만으로 증명되어 있다.</strong></p>
+  <p class="counts"><span class="pass">통과 6</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_02</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-24</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A4</td><td>정리 <code>«R01-R3»</code>(네 방향의 반올림)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>빌드가 종료 0, 경고·오류 0건이고 공리는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>뿐이다. 정리 문장과 정의는 승인한 것과 같다.</td></tr>
+  <tr><td>R01-A5</td><td>정리 <code>«R01-R4»</code>(가까운 짝수의 오차 한계)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>위와 같은 네 단계를 돌려 같은 결과를 얻었다.</td></tr>
+  <tr><td>R01-A6</td><td>정리 <code>«R01-R5»</code>(넓히는 변환은 정확)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>위와 같은 네 단계를 돌려 같은 결과를 얻었다.</td></tr>
+  <tr><td>R01-A7</td><td>정리 <code>«R01-R6»</code>(한 번 반올림하는 변환)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>위와 같은 네 단계를 돌려 같은 결과를 얻었다.</td></tr>
+  <tr><td>R01-A8</td><td>정리 <code>«R01-R7»</code>(두 번 반올림은 이웃 값)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>위와 같은 네 단계를 돌려 같은 결과를 얻었다.</td></tr>
+  <tr><td>R01-A9</td><td>정리 <code>«R01-R8»</code>(실수에서 정수로 가는 변환)이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>위와 같은 네 단계를 돌려 같은 결과를 얻었다. 문장에 쓰는 <code>IsRoundedInteger</code>의 정의도 승인본과 같다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A4</b>~<b>R01-A9</b> 태스크 "검증 방법"의 네 단계</summary>
+  <p>정리마다(<code>n</code>=3~8) 다음을 차례로 돌렸고 여섯 번 모두 결과가 같았다.</p>
+  <ul>
+    <li><code>Test-Statement Theorems/R01R&lt;n&gt;.lean</code>: <code>sameStatement=True</code>(승인본 9485cdc의 첫 정의·정리부터 마지막 <code>:=</code>까지를 그대로 담는다).</li>
+    <li><code>lake build Theorems.R01R&lt;n&gt;</code>: 종료 0, <code>warning:</code>·<code>error:</code> 줄 0건.</li>
+    <li><code>#print axioms «R01-R&lt;n&gt;»</code>: <code>[propext, Classical.choice, Quot.sound]</code>, 종료 0.</li>
+    <li><code>Test-Definitions</code>: <code>FloatFormat</code>, <code>Rounding</code>, <code>Conversion</code> 모두 <code>sameDefinitions=True</code>.</li>
+  </ul>
+</details>
+<details>
+  <summary><b>R01-A4</b>~<b>R01-A9</b> 더 본 것</summary>
+  <p>문장이 글자로 같아도 증명에 쓴 보조 파일이 뜻을 바꿀 수 있어, 승인본의 문장을 정의 파일(<code>ArcModel.Conversion</code>)만 가져다 다시 적고 증명된 정리와 타입을 견주었다. 여섯 정리와 <code>IsRoundedInteger</code>가 모두 같았고, 일부러 다른 정리를 견주면 타입 오류가 났다.</p>
+  <p>새 보조 파일 다섯에는 <code>sorry</code>, <code>axiom</code>, <code>native_decide</code>, <code>set_option</code>, <code>instance</code>, 표기 선언이 없고, 가져다 쓰는 것은 <code>ArcModel</code>과 Mathlib뿐이다.</p>
+</details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
+    <li>기존 빌드 산출물에 기대지 않는지 보려고, 소스만 임시 폴더에 복사해 공용 패키지와 이 스펙의 기본 대상 전체를 처음부터 빌드했다. 둘 다 종료 0이고 <code>warning:</code>·<code>error:</code> 줄이 없었으며 임시 폴더는 지웠다.</li>
+    <li>저장소에는 git이 추적하지 않는 <code>.lake/</code> 빌드 산출물만 남았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
