@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_08 DirectML 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_08 DirectML 어댑터와 A770 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 DirectML <code>CAST</code> 90사례는 판정 입력에서 허용되지 않는 값이 없다. 여러 경로에 걸친 기준은 DirectML 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 8</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_08</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A15</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 <code>CAST</code> 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 42, 128줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 첫 출력의 판정은 <code>cases=128 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (DirectML 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 어댑터 종료 0, BOM 없음, 판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 경우 11개가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (같은 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>실행 기록의 장치는 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버는 운영체제가 알려 준 값과 같다. 소스는 A770의 DXGI 어댑터로만 장치를 만들고 그 큐가 쓴 버퍼를 그대로 출력한다.</td></tr>
+  <tr><td>R01-A27 (같은 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>소스의 표는 형식 10개의 서로 다른 짝 90개를 <code>CAST</code> 하나로 실행한다. 90개 이름을 모두 넣은 입력은 종료 0, 판정 불일치 0이고, 계약에 없는 이름 17개는 모두 실패했다.</td></tr>
+  <tr><td>R01-A28 (같은 몫)</td><td>세 번 실행한 출력이 바이트까지 같거나, 다른 것이 보고서에 불일치로 적혀 있다.</td><td class="pass">통과</td><td>판정 입력의 세 출력(각 102,571,396바이트)의 해시가 같아 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R12</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>분류 프로그램이 <code>mismatchedLines=0 mismatch=0 undecided=0 hidden=0</code>, 종료 0이다. 가릴 불일치가 없다.</td></tr>
+  <tr><td>R01-A33 (같은 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과가 있다.</td><td class="pass">통과</td><td>행 <code>CAST</code>의 결과를 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A35 (같은 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>그런 입력이 있는 66사례의 갈래와 건수를 아래 "자세히"에 적었다. 나머지 24사례는 결과가 하나뿐이다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A15</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"와 "검증 방법"을 문서의 코드 블록 그대로 꺼내 돌렸다. 도구 폴더의 자리 표시와 임시 폴더만 바꿨다. <code>adapters\directml\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>).</p>
+  <p><code>Test-Match R01-R12</code>: <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>.</p>
+  <p>입력 확인(<code>test-inputs R01-R12</code>): <code>names=90 expected=90 missing=0 extra=0</code>, <code>allBits cases=45 missing=0</code>, <code>ties pairs=1 missing=0</code>, <code>integerEnds cases=36 missing=0</code>, <code>integerTies cases=8 missing=0</code>, <code>constraints violations=0</code>. DirectML 경로에는 알려진 결함 입력(<code>C01-E5</code>)이 없다.</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>Test-Shape R01-R12</code>(씨앗 11, 4줄, 상한 300, CRLF 입력): <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>cases=4 mismatches=0</code>, <code>check exit=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code>가 모두 <code>True</code>. <code>Test-Failures</code>: 11경우가 모두 <code>ok</code>(모양이 틀린 호출 4개는 종료 2, 나머지는 종료 1), <code>failures=0</code>.</p>
+  <p>판정에 쓴 실행의 기록: 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 32.0.101.9261, MSVC 19.52.37032, IGC 32.0.101.9261, <code>DirectML.dll</code> 1.15.6.0(<code>System32</code>의 파일 버전과 같고 어댑터 옆에는 다른 <code>DirectML.dll</code>이 없다), <code>buildOptions</code> 빈 글, <code>roundingMode</code>·<code>subnormalMode</code> <code>unspecified</code>, 씨앗 42, 128건, 상한 2,000,000.</p>
+  <p>경계 입력(따로 만든 작은 입력): 원소가 없는 텐서만 든 입력과 섞인 입력, 0차원·2차원·3차원 텐서를 넣은 입력이 모두 종료 0이고 모양이 유지된 출력이 판정 프로그램을 통과했다. 임시 파일은 남지 않았다.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b>·<b>R01-A27</b> 장치, 사례와 연산의 대응</summary>
+  <p><code>adapters/directml/adapter.cpp</code>의 <code>findAdapter</code>는 소프트웨어 어댑터를 건너뛰고 설명에 <code>A770</code>이 든 DXGI 어댑터만 고르며, 없으면 실패한다. <code>openSession</code>은 그 어댑터로만 D3D12·DirectML 장치와 계산 큐를 만든다. <code>readEnvironment</code>는 장치의 LUID로 어댑터를 다시 찾아 이름과 드라이버 버전을 읽는다. <code>CAST</code>는 <code>runCast</code>의 명령 목록으로 그 큐에서만 실행하고, <code>runConversion</code>은 읽기 버퍼를 그대로 복사할 뿐 값을 계산하거나 고치지 않는다.</p>
+  <p><code>conversionTable</code>은 <code>ElementTypes</code>의 10행(<code>f32</code>, <code>f16</code>, <code>s8</code>~<code>u64</code>의 이름, DirectML 데이터 형식, 바이트 수)에서 서로 다른 짝을 만든다. 10행의 이름과 데이터 형식이 모두 맞고, <code>createCast</code>는 <code>DML_OPERATOR_CAST</code>만 만든다. 원소는 <code>C01-E3</code>의 <code>vector</code> 모양대로 한 차원으로 넘긴다. <code>test-inputs</code>의 <code>names=90 expected=90</code>이 Lean의 사례 목록과의 대조다.</p>
+  <p>실패를 본 이름 17개: 같은 형식의 짝 10개, <code>bool-f32</code>, <code>f32-bool</code>, <code>bf16-f32</code>, <code>f32-bf16</code>, <code>f64-f32</code>, <code>f32-f16-rte</code>, <code>e5m2-f32</code>. 모두 출력 파일과 실행 기록을 남기지 않았다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 DirectML 몫</summary>
+  <table>
+    <tr><th>행</th><th>판정한 사례</th><th>결과</th></tr>
+    <tr><td><code>CAST</code></td><td><code>f32</code>, <code>f16</code>, 정수 여덟의 서로 다른 짝 90사례, 128줄</td><td>불일치 0, 판정 불가 0. 세 번 실행한 출력이 같음. 판정 요구는 <code>R01-R12</code></td></tr>
+  </table>
+</details>
+<details open>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수(66사례)</summary>
+  <p>판정 입력의 첫 출력을 <code>observe-conversion R01-R12 … case</code>로 센 것이다. 둘째 칸은 결과를 둘 이상 받거나 아무 값이나 받는 원소 수다. 넷째 칸은 좁히는 실수 변환에서 방향을 가를 수 있는 원소(<code>directions</code>) 가운데 방향마다 같은 값이 나온 수다(짝수는 가까운 짝수).</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>본 결과</th><th>반올림 방향</th></tr>
+    <tr><td><code>u16-s8</code></td><td>65408</td><td><code>range-end</code> 65408</td><td></td></tr>
+    <tr><td><code>s64-u16</code></td><td>48335</td><td><code>zero</code> 856, <code>range-end</code> 98, <code>low-bits</code> 47381</td><td></td></tr>
+    <tr><td><code>f32-s8</code></td><td>916984</td><td><code>down</code> 465408, <code>zero</code> 3301, <code>range-end</code> 448275</td><td></td></tr>
+    <tr><td><code>u64-s64</code></td><td>1221</td><td><code>range-end</code> 2, <code>low-bits</code> 1219</td><td></td></tr>
+    <tr><td><code>u64-u32</code></td><td>32134</td><td><code>zero</code> 504, <code>range-end</code> 65, <code>low-bits</code> 31565</td><td></td></tr>
+    <tr><td><code>s16-f16</code></td><td>106496</td><td><code>down</code> 53248, <code>away</code> 53248</td><td></td></tr>
+    <tr><td><code>s32-u64</code></td><td>1524</td><td><code>range-end</code> 66, <code>low-bits</code> 1458</td><td></td></tr>
+    <tr><td><code>u64-u8</code></td><td>56462</td><td><code>zero</code> 504, <code>range-end</code> 55894, <code>low-bits</code> 64</td><td></td></tr>
+    <tr><td><code>u16-s16</code></td><td>32768</td><td><code>range-end</code> 1, <code>low-bits</code> 32767</td><td></td></tr>
+    <tr><td><code>s8-u64</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>f32-s32</code></td><td>872332</td><td><code>down</code> 546256, <code>zero</code> 3306, <code>range-end</code> 322770</td><td></td></tr>
+    <tr><td><code>f16-s64</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>other</code> 4(2가지)</td><td></td></tr>
+    <tr><td><code>s32-f32</code></td><td>12055</td><td><code>down</code> 6007, <code>away</code> 6048</td><td></td></tr>
+    <tr><td><code>f16-u8</code></td><td>130558</td><td><code>down</code> 77310, <code>zero</code> 36862, <code>range-end</code> 16386</td><td></td></tr>
+    <tr><td><code>f16-s16</code></td><td>106494</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4098</td><td></td></tr>
+    <tr><td><code>f16-f32</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>u8-s8</code></td><td>256</td><td><code>range-end</code> 256</td><td></td></tr>
+    <tr><td><code>s64-f32</code></td><td>38361</td><td><code>down</code> 19228, <code>away</code> 19133</td><td></td></tr>
+    <tr><td><code>u64-s16</code></td><td>49402</td><td><code>zero</code> 857, <code>range-end</code> 23, <code>low-bits</code> 48522</td><td></td></tr>
+    <tr><td><code>u16-f16</code></td><td>58368</td><td><code>down</code> 29184, <code>away</code> 29184</td><td></td></tr>
+    <tr><td><code>u32-u16</code></td><td>30824</td><td><code>zero</code> 353, <code>range-end</code> 99, <code>low-bits</code> 30372</td><td></td></tr>
+    <tr><td><code>f32-s64</code></td><td>765652</td><td><code>down</code> 545964, <code>zero</code> 3338, <code>range-end</code> 2, <code>low-bits</code> 3300, <code>other</code> 213048(2가지)</td><td></td></tr>
+    <tr><td><code>f16-s8</code></td><td>130558</td><td><code>down</code> 89614, <code>zero</code> 4092, <code>range-end</code> 36852</td><td></td></tr>
+    <tr><td><code>f16-u32</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>range-end</code> 2</td><td></td></tr>
+    <tr><td><code>f32-f16</code></td><td>3180555</td><td><code>down</code> 1518211, <code>away</code> 1649567, NaN 비트 12777(1024가지)</td><td>원소 1734183: 짝수 1734183, 0 쪽 1518206, 위 867235, 아래 866948</td></tr>
+    <tr><td><code>s16-s8</code></td><td>65280</td><td><code>range-end</code> 65280</td><td></td></tr>
+    <tr><td><code>s32-u16</code></td><td>30774</td><td><code>zero</code> 355, <code>range-end</code> 98, <code>low-bits</code> 30321</td><td></td></tr>
+    <tr><td><code>s32-u8</code></td><td>46938</td><td><code>range-end</code> 46938</td><td></td></tr>
+    <tr><td><code>f32-u8</code></td><td>916982</td><td><code>down</code> 446761, <code>zero</code> 249247, <code>range-end</code> 220974</td><td></td></tr>
+    <tr><td><code>s16-u8</code></td><td>65280</td><td><code>range-end</code> 65280</td><td></td></tr>
+    <tr><td><code>s32-s8</code></td><td>48848</td><td><code>range-end</code> 48848</td><td></td></tr>
+    <tr><td><code>u64-s8</code></td><td>57488</td><td><code>zero</code> 504, <code>range-end</code> 56821, <code>low-bits</code> 163</td><td></td></tr>
+    <tr><td><code>f16-u64</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>other</code> 2(1가지)</td><td></td></tr>
+    <tr><td><code>u32-f32</code></td><td>12400</td><td><code>down</code> 6176, <code>away</code> 6224</td><td></td></tr>
+    <tr><td><code>s8-u16</code></td><td>256</td><td><code>range-end</code> 256</td><td></td></tr>
+    <tr><td><code>f32-s16</code></td><td>909280</td><td><code>down</code> 506805, <code>zero</code> 3335, <code>range-end</code> 399140</td><td></td></tr>
+    <tr><td><code>s8-u32</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>u64-s32</code></td><td>33217</td><td><code>zero</code> 504, <code>range-end</code> 23, <code>low-bits</code> 32690</td><td></td></tr>
+    <tr><td><code>s16-u16</code></td><td>32768</td><td><code>range-end</code> 1, <code>low-bits</code> 32767</td><td></td></tr>
+    <tr><td><code>f16-s32</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4</td><td></td></tr>
+    <tr><td><code>u32-s8</code></td><td>48954</td><td><code>range-end</code> 48855, <code>low-bits</code> 99</td><td></td></tr>
+    <tr><td><code>f32-u32</code></td><td>893270</td><td><code>down</code> 484310, <code>zero</code> 249151, <code>range-end</code> 159809</td><td></td></tr>
+    <tr><td><code>f16-u16</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 36862, <code>range-end</code> 2</td><td></td></tr>
+    <tr><td><code>f32-u64</code></td><td>839952</td><td><code>down</code> 484199, <code>zero</code> 249249, <code>other</code> 106504(1가지)</td><td></td></tr>
+    <tr><td><code>s8-u8</code></td><td>256</td><td><code>range-end</code> 256</td><td></td></tr>
+    <tr><td><code>s64-u64</code></td><td>1235</td><td><code>range-end</code> 2, <code>low-bits</code> 1233</td><td></td></tr>
+    <tr><td><code>s64-u8</code></td><td>56477</td><td><code>zero</code> 504, <code>range-end</code> 55909, <code>low-bits</code> 64</td><td></td></tr>
+    <tr><td><code>s64-s16</code></td><td>49260</td><td><code>zero</code> 856, <code>range-end</code> 23, <code>low-bits</code> 48381</td><td></td></tr>
+    <tr><td><code>s64-f16</code></td><td>52334</td><td><code>down</code> 2072, <code>away</code> 50262</td><td></td></tr>
+    <tr><td><code>u64-f16</code></td><td>52409</td><td><code>down</code> 2006, <code>away</code> 50403</td><td></td></tr>
+    <tr><td><code>s32-f16</code></td><td>38718</td><td><code>down</code> 4093, <code>away</code> 34625</td><td></td></tr>
+    <tr><td><code>f32-u16</code></td><td>912872</td><td><code>down</code> 467503, <code>zero</code> 248941, <code>range-end</code> 196428</td><td></td></tr>
+    <tr><td><code>s64-s8</code></td><td>57426</td><td><code>zero</code> 504, <code>range-end</code> 56794, <code>low-bits</code> 128</td><td></td></tr>
+    <tr><td><code>s64-u32</code></td><td>32167</td><td><code>zero</code> 504, <code>range-end</code> 65, <code>low-bits</code> 31598</td><td></td></tr>
+    <tr><td><code>u32-f16</code></td><td>38934</td><td><code>down</code> 4148, <code>away</code> 34786</td><td></td></tr>
+    <tr><td><code>s32-u32</code></td><td>1530</td><td><code>range-end</code> 66, <code>low-bits</code> 1464</td><td></td></tr>
+    <tr><td><code>u32-u8</code></td><td>46882</td><td><code>range-end</code> 46882</td><td></td></tr>
+    <tr><td><code>u32-s32</code></td><td>1513</td><td><code>range-end</code> 22, <code>low-bits</code> 1491</td><td></td></tr>
+    <tr><td><code>u64-f32</code></td><td>38778</td><td><code>down</code> 19057, <code>away</code> 19721</td><td></td></tr>
+    <tr><td><code>s32-s16</code></td><td>32574</td><td><code>zero</code> 352, <code>range-end</code> 23, <code>low-bits</code> 32199</td><td></td></tr>
+    <tr><td><code>u16-u8</code></td><td>65280</td><td><code>range-end</code> 65280</td><td></td></tr>
+    <tr><td><code>u64-u16</code></td><td>48391</td><td><code>zero</code> 856, <code>range-end</code> 99, <code>low-bits</code> 47436</td><td></td></tr>
+    <tr><td><code>s16-u64</code></td><td>32768</td><td><code>range-end</code> 1, <code>low-bits</code> 32767</td><td></td></tr>
+    <tr><td><code>s64-s32</code></td><td>32816</td><td><code>zero</code> 504, <code>range-end</code> 22, <code>low-bits</code> 32290</td><td></td></tr>
+    <tr><td><code>u32-s16</code></td><td>32858</td><td><code>zero</code> 352, <code>range-end</code> 24, <code>low-bits</code> 32482</td><td></td></tr>
+    <tr><td><code>s16-u32</code></td><td>32768</td><td><code>range-end</code> 1, <code>low-bits</code> 32767</td><td></td></tr>
+  </table>
+  <p>결과가 하나뿐인 24사례: <code>u8-s32</code>, <code>u32-s64</code>, <code>u8-f16</code>, <code>u8-s64</code>, <code>u32-u64</code>, <code>s8-s64</code>, <code>u8-u64</code>, <code>s8-f32</code>, <code>u16-f32</code>, <code>u8-s16</code>, <code>u16-s64</code>, <code>u16-u64</code>, <code>s16-f32</code>, <code>s8-s16</code>, <code>u8-f32</code>, <code>u16-u32</code>, <code>s8-s32</code>, <code>u8-u16</code>, <code>s32-s64</code>, <code>u8-u32</code>, <code>s8-f16</code>, <code>s16-s64</code>, <code>s16-s32</code>, <code>u16-s32</code>.</p>
+  <p>읽을 점은 다음과 같다. 모두 허용하는 결과다.</p>
+  <ul>
+    <li><code>f32-f16</code>에서 방향을 가를 수 있는 원소 1,734,183개는 모두 가까운 짝수와 같다. NaN 입력의 결과는 <code>f32-f16</code> 12,777개와 <code>f16-f32</code> 4,092개가 모두 NaN이다(비트 값 1,024가지씩).</li>
+    <li>실수→정수 사례에는 <code>away</code> 갈래가 없다. 담는 범위 안의 값은 0 쪽 이웃(<code>down</code>이나 0)이 되었다. <code>zero</code>의 예는 NaN 입력이 0이 된 것이다.</li>
+    <li>정수→실수 사례는 0 쪽 이웃과 반대쪽 이웃이 모두 나왔다.</li>
+    <li>정수→정수의 범위 밖 입력(아무 값이나 받음)은 범위의 끝(<code>range-end</code>)과 아래쪽 비트(<code>low-bits</code>)가 사례에 따라 섞여 나왔다.</li>
+    <li><code>other</code>는 모두 범위 밖 입력이다. <code>f32-s64</code>는 2^64 이상에서 <code>ffffffff00000000</code>, -2^64 이하에서 <code>0000000100000000</code>, <code>f32-u64</code>는 2^64 이상에서 <code>ffffffff00000000</code>, <code>f16-s64</code>는 +무한대에서 <code>000000007fffffff</code>, -무한대에서 <code>ffffffff80000000</code>, <code>f16-u64</code>는 +무한대에서 <code>00000000ffffffff</code>가 나왔다.</li>
+  </ul>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>원소가 없는 텐서는 장치에서 실행하지 않고 같은 모양의 빈 텐서를 낸다. 한 텐서의 원소 수가 <code>UINT32</code>를 넘으면 그 줄을 실패로 끝낸다(상한 2,000,000의 입력에서는 닿지 않아 실행으로 보지 않았다). DirectML 기능 수준 3.1 이상을 요구한다(<code>DML_CAST_OPERATOR_DESC</code> 문서의 "Tensor support" 표에서 1차원과 64비트 정수를 함께 받는 첫 수준이다). 명령 큐는 계산 큐다. 실행 기록의 <code>libraries</code>에는 <code>DirectML.dll</code>만 적는다. 어느 것도 확인받은 문서와 어긋나지 않는다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td><code>Invoke-Judgement R01-R12</code>(입력 생성, 어댑터 세 번, 판정, 분류, 관찰)</td><td>4분 8초</td><td>입력 123,228,556바이트, 출력 102,571,396바이트, 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>다른 드라이버나 <code>DirectML.dll</code> 판에서의 동작.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), MSVC 19.52.37032, DirectML 1.15.6.0, Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>판정의 입력·출력 파일과 확인에 쓴 스크립트는 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>와 <code>adapters/directml/build/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
