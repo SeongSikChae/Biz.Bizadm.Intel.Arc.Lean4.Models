@@ -17,3 +17,7 @@ globs = ["Workaround.+"]
 [[lean_lib]]
 name = "Theorems"
 globs = ["Theorems.+"]
+
+[[lean_exe]]
+name = "test-instructions"
+root = "Tests.Instructions"
