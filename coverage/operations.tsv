@@ -28,8 +28,8 @@ Clamp	OpenVINO GPU 등록	remaining	10
 Col2Im	OpenVINO GPU 등록	remaining	14				
 Concat	OpenVINO GPU 등록	remaining	11				
 Constant	OpenVINO GPU 등록	remaining	25				
-Convert	OpenVINO GPU 등록	remaining	2				
-ConvertLike	OpenVINO GPU 등록	remaining	2				
+Convert	OpenVINO GPU 등록	done	2	numeric/R01	numeric/R01-R15	numeric/V01_11	
+ConvertLike	OpenVINO GPU 등록	done	2	numeric/R01	numeric/R01-R15	numeric/V01_11	
 Convolution	OpenVINO GPU 등록	remaining	14				
 ConvolutionBackpropData	OpenVINO GPU 등록	remaining	14				
 Cos	OpenVINO GPU 등록	remaining	3				
@@ -397,8 +397,8 @@ SWIGLU_OAI	ggml GLU	remaining	10
 GEGLU_ERF	ggml GLU	remaining	10				
 GEGLU_QUICK	ggml GLU	remaining	10				
 SWIGLU_CLAMP	ggml GLU	remaining	10				
-F32	ggml 형식	remaining	2				
-F16	ggml 형식	remaining	2				
+F32	ggml 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_05	
+F16	ggml 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_05	
 Q4_0	ggml 형식	remaining	5				
 Q4_1	ggml 형식	remaining	5				
 Q5_0	ggml 형식	remaining	5				
@@ -419,20 +419,20 @@ IQ4_NL	ggml 형식	remaining	5
 IQ3_S	ggml 형식	remaining	5				
 IQ2_S	ggml 형식	remaining	5				
 IQ4_XS	ggml 형식	remaining	5				
-I8	ggml 형식	remaining	2				
-I16	ggml 형식	remaining	2				
-I32	ggml 형식	remaining	2				
-I64	ggml 형식	remaining	2				
-F64	ggml 형식	remaining	2				
+I8	ggml 형식	done	2	numeric/R01	numeric/R01-R10	numeric/V01_05	
+I16	ggml 형식	done	2	numeric/R01	numeric/R01-R10	numeric/V01_05	
+I32	ggml 형식	done	2	numeric/R01	numeric/R01-R10	numeric/V01_05	
+I64	ggml 형식	done	2	numeric/R01	numeric/R01-R10	numeric/V01_05	
+F64	ggml 형식	unverified	2	numeric/R01		numeric/V01_05	
 IQ1_M	ggml 형식	remaining	5				
-BF16	ggml 형식	remaining	2				
+BF16	ggml 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_05	
 TQ1_0	ggml 형식	remaining	5				
 TQ2_0	ggml 형식	remaining	5				
 MXFP4	ggml 형식	remaining	5				
 NVFP4	ggml 형식	remaining	5				
 Q1_0	ggml 형식	remaining	5				
 Q2_0	ggml 형식	remaining	5				
-F8_E4M3	ggml 형식	remaining	2				
+F8_E4M3	ggml 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
 PTQ1_0	ggml 형식	remaining	5				
 ABS	ggml 지원표	remaining	10				
 ACC	ggml 지원표	remaining	11				
@@ -660,37 +660,37 @@ dnnl_use_shift	oneDNN 정규화 플래그	remaining	12
 dnnl_fuse_norm_relu	oneDNN 정규화 플래그	remaining	12				
 dnnl_fuse_norm_add_relu	oneDNN 정규화 플래그	remaining	12				
 dnnl_rms_norm	oneDNN 정규화 플래그	remaining	12				
-dnnl_f16	oneDNN 형식	remaining	2				
-dnnl_bf16	oneDNN 형식	remaining	2				
-dnnl_f32	oneDNN 형식	remaining	2				
-dnnl_s32	oneDNN 형식	remaining	2				
-dnnl_s8	oneDNN 형식	remaining	2				
-dnnl_u8	oneDNN 형식	remaining	2				
-dnnl_f64	oneDNN 형식	remaining	2				
-dnnl_boolean	oneDNN 형식	remaining	2				
-dnnl_f8_e5m2	oneDNN 형식	remaining	2				
-dnnl_f8_e4m3	oneDNN 형식	remaining	2				
+dnnl_f16	oneDNN 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
+dnnl_bf16	oneDNN 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
+dnnl_f32	oneDNN 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
+dnnl_s32	oneDNN 형식	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
+dnnl_s8	oneDNN 형식	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
+dnnl_u8	oneDNN 형식	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
+dnnl_f64	oneDNN 형식	unverified	2	numeric/R01		numeric/V01_06	
+dnnl_boolean	oneDNN 형식	unverified	2	numeric/R01		numeric/V01_06	
+dnnl_f8_e5m2	oneDNN 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
+dnnl_f8_e4m3	oneDNN 형식	done	2	numeric/R01	numeric/R01-R1	numeric/V01_06	
 dnnl_s4	oneDNN 형식	remaining	5				
 dnnl_u4	oneDNN 형식	remaining	5				
 dnnl_e8m0	oneDNN 형식	remaining	5				
 dnnl_f4_e2m1	oneDNN 형식	remaining	5				
 dnnl_f4_e3m0	oneDNN 형식	remaining	5				
-dnnl_s64	oneDNN 형식	remaining	2				
+dnnl_s64	oneDNN 형식	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
 dnnl_u2	oneDNN 형식	remaining	5				
 dnnl_u3	oneDNN 형식	remaining	5				
-dnnl_fpmath_mode_strict	oneDNN 수치 모드	remaining	2				
-dnnl_fpmath_mode_bf16	oneDNN 수치 모드	remaining	2				
-dnnl_fpmath_mode_f16	oneDNN 수치 모드	remaining	2				
-dnnl_fpmath_mode_any	oneDNN 수치 모드	remaining	2				
-dnnl_fpmath_mode_tf32	oneDNN 수치 모드	remaining	2				
+dnnl_fpmath_mode_strict	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R17	numeric/V01_07	
+dnnl_fpmath_mode_bf16	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R17	numeric/V01_07	
+dnnl_fpmath_mode_f16	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R17	numeric/V01_07	
+dnnl_fpmath_mode_any	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R17	numeric/V01_07	
+dnnl_fpmath_mode_tf32	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R17	numeric/V01_07	
 dnnl_accumulation_mode_strict	oneDNN 수치 모드	remaining	4				
 dnnl_accumulation_mode_relaxed	oneDNN 수치 모드	remaining	4				
 dnnl_accumulation_mode_any	oneDNN 수치 모드	remaining	4				
 dnnl_accumulation_mode_s32	oneDNN 수치 모드	remaining	4				
 dnnl_accumulation_mode_f32	oneDNN 수치 모드	remaining	4				
 dnnl_accumulation_mode_f16	oneDNN 수치 모드	remaining	4				
-dnnl_rounding_mode_environment	oneDNN 수치 모드	remaining	2				
-dnnl_rounding_mode_stochastic	oneDNN 수치 모드	remaining	2				
+dnnl_rounding_mode_environment	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
+dnnl_rounding_mode_stochastic	oneDNN 수치 모드	done	2	numeric/R01	numeric/R01-R16	numeric/V01_07	
 deterministic 속성	oneDNN 수치 모드	remaining	4				
 scales·zero_points 속성	oneDNN 수치 모드	remaining	5				
 post-ops 속성	oneDNN 수치 모드	remaining	25				
@@ -778,7 +778,7 @@ static_transpose	oneDNN 그래프	remaining	11
 subtract	oneDNN 그래프	remaining	10				
 tanh	oneDNN 그래프	remaining	3				
 tanh_backward	oneDNN 그래프	remaining	23				
-type_cast	oneDNN 그래프	remaining	2				
+type_cast	oneDNN 그래프	done	2	numeric/R01	numeric/R01-R11	numeric/V01_06	
 wildcard	oneDNN 그래프	remaining	25				
 gen_index	oneDNN 그래프	remaining	11				
 greater_equal	oneDNN 그래프	remaining	10				
@@ -1209,7 +1209,7 @@ LP_POOLING	DirectML	remaining	14
 MAX_POOLING	DirectML	remaining	14				
 ROI_POOLING	DirectML	remaining	18				
 SLICE	DirectML	remaining	11				
-CAST	DirectML	remaining	2				
+CAST	DirectML	done	2	numeric/R01	numeric/R01-R12	numeric/V01_08	
 SPLIT	DirectML	remaining	11				
 JOIN	DirectML	remaining	11				
 PADDING	DirectML	remaining	11				
@@ -1346,8 +1346,8 @@ BitwiseAnd	ONNX Runtime DirectML EP	remaining	10
 BitwiseNot	ONNX Runtime DirectML EP	remaining	10				
 BitwiseOr	ONNX Runtime DirectML EP	remaining	10				
 BitwiseXor	ONNX Runtime DirectML EP	remaining	10				
-Cast	ONNX Runtime DirectML EP	remaining	2				
-CastLike	ONNX Runtime DirectML EP	remaining	2				
+Cast	ONNX Runtime DirectML EP	done	2	numeric/R01	numeric/R01-R13	numeric/V01_09	
+CastLike	ONNX Runtime DirectML EP	done	2	numeric/R01	numeric/R01-R13	numeric/V01_09	
 Ceil	ONNX Runtime DirectML EP	remaining	10				
 Celu	ONNX Runtime DirectML EP	remaining	10				
 Clip	ONNX Runtime DirectML EP	remaining	10				
@@ -2559,7 +2559,7 @@ OpGroupNonUniformFMax	Vulkan SPIR-V 핵심	remaining	6
 OpFDiv	Vulkan SPIR-V 핵심	remaining	3				
 OpFRem	Vulkan SPIR-V 핵심	remaining	3				
 OpFMod	Vulkan SPIR-V 핵심	remaining	3				
-OpQuantizeToF16	Vulkan SPIR-V 핵심	remaining	2				
+OpQuantizeToF16	Vulkan SPIR-V 핵심	done	2	numeric/R01	numeric/R01-R14	numeric/V01_10	
 OpAtomicCompareExchange	Vulkan SPIR-V 핵심	remaining	6				
 OpAtomicCompareExchangeWeak	Vulkan SPIR-V 핵심	remaining	6				
 OpAtomicFAddEXT	Vulkan SPIR-V 핵심	remaining	6				
@@ -2591,9 +2591,9 @@ cl_ext_float_atomics	드라이버 계층	remaining	6
 VK_EXT_shader_atomic_float·2	드라이버 계층	remaining	6				
 cl_khr_int64_atomics	드라이버 계층	remaining	6				
 VK_KHR_vulkan_memory_model	드라이버 계층	remaining	8				
-VK_KHR_shader_float_controls·2	드라이버 계층	remaining	2				
-cl_intel_bfloat16_conversions	드라이버 계층	remaining	2				
-VK_KHR_shader_bfloat16	드라이버 계층	remaining	2				
+VK_KHR_shader_float_controls·2	드라이버 계층	done	2	numeric/R01	numeric/R01-R14	numeric/V01_10	
+cl_intel_bfloat16_conversions	드라이버 계층	done	2	numeric/R01	numeric/R01-R10	numeric/V01_05	
+VK_KHR_shader_bfloat16	드라이버 계층	done	2	numeric/R01	numeric/R01-R14	numeric/V01_10	
 cl_intel_unified_shared_memory	드라이버 계층	remaining	8				
 SLM 64 KiB와 장벽	드라이버 계층	remaining	8				
 IGC 최적화와 fast-math	드라이버 계층	remaining	9				
