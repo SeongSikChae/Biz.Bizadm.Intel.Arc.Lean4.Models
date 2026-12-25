@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_11 OpenVINO 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_11 OpenVINO 어댑터와 A770 판정</h1>
+
+<div class="summary warn">
+  <p><strong>A770의 OpenVINO 144사례는 판정 입력 256줄에서 불일치가 없다. 결함 입력의 <code>f32-s64</code>, <code>f32-s64-like</code>는 <code>s32</code> 범위 밖의 60,000원소가 모두 불일치다. 원본이나 결과가 <code>u64</code>인 36사례는 미확인이며 아래 통과에 들지 않는다. 여러 경로에 걸친 기준은 OpenVINO 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 16</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_11</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A11</td><td>경로마다의 사례 이름, 형식, 규칙, 모양, 결함 입력이 계약의 표와 같다.</td><td class="pass">통과</td><td>시험의 OpenVINO 표가 계약의 표와 같고 경계값에 지수 칸 157, 158, 189, 190이 있다. <code>test-case-table</code>은 <code>cases=731 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A12</td><td><code>R01-R10</code>~<code>R01-R17</code>의 정리가 허용한 공리만으로 증명되어 있고 연결 검사를 통과한다.</td><td class="pass">통과</td><td>여덟 요구 모두 <code>sameStatement=True</code>, 빌드 문제 0, 정리와 <code>main</code>의 공리 세 개, <code>link exit=0</code>, 복사본 <code>same=True</code>다.</td></tr>
+  <tr><td>R01-A18</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 OpenVINO 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>씨앗 45, 256줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 첫 출력의 판정은 <code>cases=256 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A21</td><td>만든 입력의 사례 이름 모음이 그 경로의 사례에서 모든 입력이 결함인 것을 뺀 것과 같다.</td><td class="pass">통과</td><td>여덟 경로의 입력에서 <code>names=</code>와 <code>expected=</code>가 181, 61, 90, 220, 21, 144, 8, 5이고 <code>missing=0 extra=0</code>이다.</td></tr>
+  <tr><td>R01-A22</td><td>8·16비트 형식의 모든 비트가 사례마다 들어 있다.</td><td class="pass">통과</td><td><code>allBits cases=</code>가 73, 44, 45, 120, 8, 80, 0, 0이고 <code>missing=0</code>, <code>violations=0</code>이다.</td></tr>
+  <tr><td>R01-A23</td><td><code>f32</code>에서 좁은 형식으로 가는 동점과 그 앞뒤가 지수마다 들어 있다.</td><td class="pass">통과</td><td><code>ties pairs=</code>가 16, 6, 1, 2, 9, 2, 8, 8이고 <code>missing=0</code>, 입력 확인 종료 0이다.</td></tr>
+  <tr><td>R01-A24</td><td>정수로 가는 범위 경계와 정수에서 실수로 가는 동점이 들어 있다.</td><td class="pass">통과</td><td><code>integerEnds</code>가 80, 6, 36, 72, 0, 50, 0, 0, <code>integerTies</code>가 8, 5, 8, 16, 0, 12, 0, 0이고 모두 <code>missing=0</code>이다.</td></tr>
+  <tr><td>R01-A25 (OpenVINO 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 어댑터 종료 0, BOM 없음, 판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 경우 11개가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (같은 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>144사례를 담은 256줄에서 실행 장치가 GPU 하나이고 실행 그래프의 입력·결과 형식이 사례와 같다(<code>bad=0</code>). 소스는 어긋나면 실패하고 장치가 쓴 버퍼를 그대로 복사한다.</td></tr>
+  <tr><td>R01-A27 (같은 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>소스의 표는 144개 이름이고 <code>-like</code>만 <code>ConvertLike</code>이며 설정을 주지 않는다. <code>u64</code> 이름 셋이 든 입력이 모두 실패하고 출력을 남기지 않는다.</td></tr>
+  <tr><td>R01-A28 (같은 몫)</td><td>세 번 실행한 출력이 바이트까지 같거나, 다른 것이 보고서에 불일치로 적혀 있다.</td><td class="pass">통과</td><td>판정 입력과 결함 입력의 세 출력이 각각 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A29</td><td>결함 입력에 요구사항의 결함 사례가 모두 있고 원소가 모두 적힌 범위의 입력이다.</td><td class="pass">통과</td><td>네 요구의 결함 입력이 4, 50, 1, 2줄이고 모두 <code>missing=0 outside=0</code>이다. 목록에 없는 요구와 숫자가 아닌 씨앗은 종료 2이고 표준 출력이 비었다.</td></tr>
+  <tr><td>R01-A30 (<code>R01-R15</code> 몫)</td><td>결함 줄마다 판정한 값이 있고, 불일치면 입력·결과 비트와 환경이 함께 있다.</td><td class="pass">통과</td><td>2줄의 세 실행이 모두 어댑터 종료 0, 판정 종료 1이고 두 사례의 불일치가 30,000원소씩이다. 비트와 환경을 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R15</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>판정 입력은 <code>mismatch=0</code>이다. 결함 입력의 60,000원소는 구현 결함으로 가렸고 모형 잘못은 없다.</td></tr>
+  <tr><td>R01-A33 (같은 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과가 있다.</td><td class="pass">통과</td><td>행 <code>Convert</code>, <code>ConvertLike</code>의 판정 입력과 결함 입력 결과, <code>u64</code> 36사례의 미확인 이유를 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A35 (같은 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>판정 입력의 144사례 가운데 그런 입력이 있는 96사례의 갈래와 건수를 아래 "자세히"에 적었다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A11</b>·<b>R01-A12</b> 사례 표, 정리와 연결 검사</summary>
+  <p><code>Tests/ExpectedCases.lean</code>의 <code>openVINO</code>는 원본과 결과에서 <code>u64</code>를 빼고, <code>f32</code>·<code>f16</code> 원본은 <code>neighbours</code>, 정수 원본의 <code>Convert</code>는 <code>wrapNegativeToUnsigned</code>를 더한 것, <code>-like</code>는 <code>neighbours</code>다. <code>f32-s64</code>, <code>f32-s64-like</code>의 결함 범위는 <code>binary32</code> 비트의 구간으로 따로 적었고 <code>Numeric/Cases.lean</code>의 함수와 <code>KnownDefect.Covers</code>를 부르지 않는다.</p>
+  <p><code>test-case-table</code>: <code>R01-R10</code>부터 차례로 181, 61, 90, 220, 22, 144, 8, 5사례, <code>cases=731 mismatches=0</code>. <code>Test-Match R01-R10</code>~<code>R01-R17</code>: 공리는 <code>propext, Classical.choice, Quot.sound</code>뿐이고 <code>link ok</code> 두 줄씩이다. 태스크 표 밖으로 <code>test-allowed-results</code>도 돌려 <code>checked=510 failures=0</code>을 보았다.</p>
+</details>
+<details>
+  <summary><b>R01-A18</b> 전체 판정</summary>
+  <p>태스크의 "공통 준비", "경로 공통 판정 절차", "검증 방법"의 코드를 문서에서 꺼내 돌렸다. 도구 폴더의 자리 표시와 임시 폴더만 바꿨고, 도구 호출 시간 제한 때문에 <code>Invoke-Judgement</code>의 본문은 생성과 어댑터 실행, 판정, 분류, 관찰로 나눠 같은 인자로 돌렸다. 어댑터의 표준 오류는 파일로 받았다.</p>
+  <p>입력 확인(<code>test-inputs R01-R15</code>): <code>names=144 expected=144 missing=0 extra=0</code>, <code>allBits cases=80 missing=0</code>, <code>ties pairs=2 missing=0</code>, <code>integerEnds cases=50 missing=0</code>, <code>integerTies cases=12 missing=0</code>, <code>constraints violations=0</code>. <code>diagnose</code>: <code>mismatch=0 undecided=0</code>, 종료 0.</p>
+  <p>설치 허락: 2026-12-24에 사용자가 내려받기와 설치를 허락했다. 그래서 <code>R01-A32</code>(허락이 없을 때의 이유)는 해당이 없다.</p>
+</details>
+<details>
+  <summary><b>R01-A21</b>~<b>R01-A24</b> 시험 입력</summary>
+  <p>"판정 입력의 값"으로 여덟 경로의 입력을 만들어 <code>test-inputs</code>로 보았고 <code>gen</code>과 입력 확인이 모두 종료 0이다. 값의 차례는 <code>R01-R10</code>부터 <code>R01-R17</code>까지다. <code>Tests/Inputs.lean</code>은 <code>Tests.ExpectedCases</code>만 가져오고 <code>Numeric/Generator.lean</code>을 부르지 않는다. <code>R01-R17</code>의 <code>lowering</code> 줄에서 <code>fpmath-bf16</code>과 <code>fpmath-any</code>에 <code>[2048,32]</code>가 있다.</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>adapters\openvino\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>. <code>vcvars64.bat</code>가 <code>vswhere.exe</code>를 못 찾는다는 줄을 내지만 빌드는 된다). <code>OPENVINO_ROOT</code>가 없으면 이유를 알리고 종료 1이다.</p>
+  <p><code>Test-Shape R01-R15</code>(씨앗 11, 4줄, 상한 300, CRLF 입력): <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>cases=4 mismatches=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code>가 모두 <code>True</code>. <code>Test-Failures</code>: 11경우가 모두 <code>ok</code>(모양이 틀린 호출 4개는 종료 2, 나머지는 종료 1), <code>failures=0</code>.</p>
+  <p>판정에 쓴 실행의 기록: 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 <code>32.0.101.9261</code>, 컴파일러 MSVC 19.52.37032와 IGC 32.0.101.9261, 라이브러리 OpenVINO와 Intel GPU plugin <code>2026.5.1-23908-ab249a03430-releases/2026/5.1</code>, <code>buildOptions</code> 빈 글, <code>roundingMode</code>·<code>subnormalMode</code> <code>unspecified</code>, 씨앗 45, 256건, 상한 2,000,000.</p>
+  <p>경계 입력(따로 만든 작은 입력 6줄): 0차원, 원소가 없는 <code>[0]</code>·<code>[0,3]</code>, 2·3차원 텐서가 종료 0이고 모양이 유지된 출력이 <code>cases=6 mismatches=0</code>이다.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b>·<b>R01-A27</b> 장치, 실행 그래프의 형식, 사례와 연산의 대응</summary>
+  <p>표준 오류의 <code>FULL_DEVICE_NAME</code>은 <code>Intel(R) Arc(TM) A770 Graphics (dGPU)</code>이고 실행 기록의 장치 이름에 <code> (dGPU)</code>를 붙인 글이다. <code>Test-Graph</code>: <code>adapter exit=0</code>, <code>graphLines=256 names=144 bad=0</code>이고 그 출력의 판정은 <code>cases=256 mismatches=0</code>이다. 판정 입력의 256줄도 모두 <code>EXECUTION_DEVICES GPU.0</code>이다.</p>
+  <p><code>adapters/openvino/adapter.cpp</code>: <code>findGpu</code>는 이름에 <code>A770</code>이 든 OpenCL GPU 장치만 고르고 없으면 실패한다. <code>checkOpenVinoGpu</code>와 <code>executionDevice</code>는 OpenVINO의 GPU 장치와 컴파일한 모델의 실행 장치가 그 장치 하나가 아니면 실패한다. <code>boundaryTypes</code>는 컴파일한 모델의 실행 그래프에서 데이터 입력과 결과의 형식을 읽어 사례와 다르면 실패한다. <code>runConversion</code>은 입력 바이트를 텐서로 넘기고 결과 텐서를 그대로 복사한다. <code>conversionTable</code>은 9형식의 서로 다른 짝 72개에 <code>Convert</code>와 <code>ConvertLike</code>를 곱한 144개이고, <code>compile_model</code>에 설정을 주지 않는다.</p>
+  <p><code>Test-Removed</code>: <code>u64-f32</code>, <code>f32-u64</code>, <code>s8-u64-like</code> 줄이 모두 <code>ok unknown case</code>(그 이름이 이 어댑터의 변환 사례가 아니라는 이유, 종료 1), <code>failures=0</code>.</p>
+</details>
+<details open>
+  <summary><b>R01-A30</b> 결함 입력의 판정(<code>C01-E5</code>의 <code>R01-R15</code> 줄)</summary>
+  <p><code>Invoke-Defects R01-R15 … 30000</code>: <code>lines=2</code>, 세 번 모두 어댑터 종료 0, <code>cases=2 mismatches=2</code>(종료 1), <code>mismatchedLines=0 mismatch=60000 undecided=0 hidden=0</code>이고 출력은 <code>identical=True</code>다. 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 32.0.101.9261, OpenVINO <code>2026.5.1-23908-ab249a03430-releases/2026/5.1</code>(씨앗 1, 2건, 상한 30000). 두 줄의 실행 그래프 형식은 <code>Input:f32 Result:i64</code>다.</p>
+  <table>
+    <tr><th>사례</th><th>넣은 원소</th><th>불일치</th><th>첫 불일치(색인, 입력→출력)</th></tr>
+    <tr><td><code>f32-s64</code></td><td>30,000</td><td>30,000</td><td><code>[0] 4f000000→ffffffff80000000</code>, <code>[1] 4f000001→ffffffff80000100</code>, <code>[2] 4f007fff→ffffffff807fff00</code></td></tr>
+    <tr><td><code>f32-s64-like</code></td><td>30,000</td><td>30,000</td><td><code>[0] 4f000000→ffffffff80000000</code>, <code>[1] 4f000001→ffffffff80000100</code>, <code>[2] 4f007fff→ffffffff807fff00</code></td></tr>
+  </table>
+  <p>줄마다 30,000원소 가운데 음수는 5,424개다. 음수의 첫 원소는 <code>[24576] cf000001→000000007fffff00</code>이다. <code>C01-E5</code>의 <code>observed</code>("그 정수의 아래 32비트를 부호 있는 정수로 읽은 값")와 출력을 원소마다 견주어 60,000원소가 모두 같았고, 정확한 값과 같은 원소는 없었다.</p>
+</details>
+<details open>
+  <summary><b>R01-A31</b> 불일치의 원인</summary>
+  <table>
+    <tr><th>불일치</th><th>원인</th><th>근거</th></tr>
+    <tr><td><code>f32-s64</code>, <code>f32-s64-like</code>의 <code>s32</code> 범위 밖 60,000건</td><td>구현 결함</td><td>입력은 <code>s64</code>가 담는 정수라 <code>C01-E2</code>의 <code>neighbours</code>는 그 정수 하나만 받는다. <code>D01_10</code>의 전제: GPU 플러그인은 이 변환을 지원한다고 답하고, <code>Convert</code>·<code>ConvertLike</code> 명세는 값이 달라지는 까닭으로 두 형식의 범위 차이를 들며, 플러그인은 그래프 안의 <code>i64</code>를 <code>i32</code>로 낮춘다.</td></tr>
+  </table>
+  <p>판정 입력은 <code>mismatch=0</code>이다. 모형 잘못은 없어 고친 뒤의 판정은 없다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 OpenVINO 몫</summary>
+  <table>
+    <tr><th>행</th><th>판정 입력</th><th>결함 입력</th><th>미확인</th></tr>
+    <tr><td><code>Convert</code></td><td><code>Convert</code> 72사례, 불일치 0, 판정 불가 0</td><td><code>f32-s64</code> 30,000원소 모두 불일치</td><td><code>u64</code>가 든 18사례</td></tr>
+    <tr><td><code>ConvertLike</code></td><td><code>-like</code> 72사례, 불일치 0, 판정 불가 0</td><td><code>f32-s64-like</code> 30,000원소 모두 불일치</td><td><code>u64</code>가 든 18사례</td></tr>
+  </table>
+  <p>원본이나 결과가 <code>u64</code>인 36사례의 미확인 이유(<code>D01_09</code>): OpenVINO GPU 플러그인은 모델의 <code>u64</code> 입력과 결과를 그래프에서 <code>i32</code>로 두고, 그 사이의 변환을 CPU에서 한다. A770만으로 실행하지 못하므로 통과로 세지 않는다. 이번 검증에서는 그 사례를 실행하지 않았다.</p>
+</details>
+<details>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수</summary>
+  <p>판정 입력의 첫 출력을 <code>observe-conversion R01-R15 … case</code>로 센 것이다(종료 0). <code>multi</code>가 1 이상인 사례는 144 가운데 96이다. "그런 원소"는 결과를 둘 이상 받거나 아무 값이나 받는 원소 수다. 갈래는 <code>down</code>(0 쪽 이웃), <code>away</code>(반대쪽 이웃), <code>zero</code>, <code>range-end</code>(결과 정수 형식의 끝), <code>low-bits</code>(아래쪽 비트만 남긴 값), <code>other</code>(그 밖의 비트)이고, 앞의 갈래에 맞으면 뒤의 갈래로 세지 않는다.</p>
+  <p>읽을 점은 다음과 같다. 모두 허용하는 결과다.</p>
+  <ul>
+    <li><code>f32-f16</code>과 <code>f32-f16-like</code>에서 방향을 가를 수 있는 원소는 모두 가까운 짝수였다(1,733,967개와 1,734,094개).</li>
+    <li>실수에서 정수로 가는 사례에는 <code>away</code>가 하나도 없다. 곧 정수가 아닌 값은 0 쪽으로 버렸다.</li>
+    <li>정수에서 정수로 가는 사례는 대부분 <code>low-bits</code>이고 나머지는 <code>zero</code>와 <code>range-end</code>로 분류되었다. 음수에서 부호 없는 정수로 가는 <code>ConvertLike</code>(<code>s8-u8-like</code> 등)도 같다.</li>
+    <li><code>f16</code>의 무한대가 정수로 가면 <code>other</code>가 나왔다. 예: <code>f16-s64</code>의 <code>7c00→000000007fffffff</code>, <code>fc00→ffffffff80000000</code>, <code>f16-u32</code>의 <code>7c00→7fffffff</code>, <code>fc00→80000000</code>.</li>
+  </ul>
+  <table>
+    <tr><th>사례</th><th>그런 원소</th><th>본 결과</th><th>반올림 방향</th></tr>
+    <tr><td><code>f16-f32</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-f32-like</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-s16</code></td><td>106494</td><td><code>down</code> 98304, <code>zero</code> 4094, <code>range-end</code> 2, <code>low-bits</code> 4092, <code>other</code> 2</td><td></td></tr>
+    <tr><td><code>f16-s16-like</code></td><td>106494</td><td><code>down</code> 98304, <code>zero</code> 4094, <code>range-end</code> 2, <code>low-bits</code> 4092, <code>other</code> 2</td><td></td></tr>
+    <tr><td><code>f16-s32</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4</td><td></td></tr>
+    <tr><td><code>f16-s32-like</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>range-end</code> 4</td><td></td></tr>
+    <tr><td><code>f16-s64</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>other</code> 4</td><td></td></tr>
+    <tr><td><code>f16-s64-like</code></td><td>102400</td><td><code>down</code> 98304, <code>zero</code> 4092, <code>other</code> 4</td><td></td></tr>
+    <tr><td><code>f16-s8</code></td><td>130558</td><td><code>down</code> 89614, <code>zero</code> 5134, <code>range-end</code> 1120, <code>low-bits</code> 34688, <code>other</code> 2</td><td></td></tr>
+    <tr><td><code>f16-s8-like</code></td><td>130558</td><td><code>down</code> 89614, <code>zero</code> 5134, <code>range-end</code> 1120, <code>low-bits</code> 34688, <code>other</code> 2</td><td></td></tr>
+    <tr><td><code>f16-u16</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 4094, <code>range-end</code> 2050, <code>low-bits</code> 30720</td><td></td></tr>
+    <tr><td><code>f16-u16-like</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 4094, <code>range-end</code> 2050, <code>low-bits</code> 30720</td><td></td></tr>
+    <tr><td><code>f16-u32</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 4092, <code>range-end</code> 2048, <code>low-bits</code> 30720, <code>other</code> 4</td><td></td></tr>
+    <tr><td><code>f16-u32-like</code></td><td>116734</td><td><code>down</code> 79870, <code>zero</code> 4092, <code>range-end</code> 2048, <code>low-bits</code> 30720, <code>other</code> 4</td><td></td></tr>
+    <tr><td><code>f16-u8</code></td><td>130558</td><td><code>down</code> 77310, <code>zero</code> 5134, <code>range-end</code> 2098, <code>low-bits</code> 46016</td><td></td></tr>
+    <tr><td><code>f16-u8-like</code></td><td>130558</td><td><code>down</code> 77310, <code>zero</code> 5134, <code>range-end</code> 2098, <code>low-bits</code> 46016</td><td></td></tr>
+    <tr><td><code>f32-f16</code></td><td>3180553</td><td><code>down</code> 1518064, <code>away</code> 1649720, NaN 비트 12769(1024가지)</td><td>원소 1733967: 짝수 1733967, 0 쪽 1518060, 위 866815, 아래 867152</td></tr>
+    <tr><td><code>f32-f16-like</code></td><td>3180553</td><td><code>down</code> 1518073, <code>away</code> 1649666, NaN 비트 12814(1024가지)</td><td>원소 1734094: 짝수 1734094, 0 쪽 1518069, 위 867312, 아래 866782</td></tr>
+    <tr><td><code>f32-s16</code></td><td>909278</td><td><code>down</code> 506957, <code>zero</code> 316675, <code>range-end</code> 4603, <code>low-bits</code> 81043</td><td></td></tr>
+    <tr><td><code>f32-s16-like</code></td><td>909279</td><td><code>down</code> 507188, <code>zero</code> 316476, <code>range-end</code> 4615, <code>low-bits</code> 81000</td><td></td></tr>
+    <tr><td><code>f32-s32</code></td><td>872296</td><td><code>down</code> 546127, <code>zero</code> 263004, <code>range-end</code> 3314, <code>low-bits</code> 59851</td><td></td></tr>
+    <tr><td><code>f32-s32-like</code></td><td>872320</td><td><code>down</code> 546259, <code>zero</code> 262977, <code>range-end</code> 3314, <code>low-bits</code> 59770</td><td></td></tr>
+    <tr><td><code>f32-s64</code></td><td>872358</td><td><code>down</code> 546294, <code>zero</code> 326064</td><td></td></tr>
+    <tr><td><code>f32-s64-like</code></td><td>872300</td><td><code>down</code> 545943, <code>zero</code> 326357</td><td></td></tr>
+    <tr><td><code>f32-s8</code></td><td>916984</td><td><code>down</code> 465573, <code>zero</code> 351236, <code>range-end</code> 5304, <code>low-bits</code> 94871</td><td></td></tr>
+    <tr><td><code>f32-s8-like</code></td><td>916984</td><td><code>down</code> 465390, <code>zero</code> 351132, <code>range-end</code> 5304, <code>low-bits</code> 95158</td><td></td></tr>
+    <tr><td><code>f32-u16</code></td><td>912874</td><td><code>down</code> 467487, <code>zero</code> 316646, <code>range-end</code> 3894, <code>low-bits</code> 124847</td><td></td></tr>
+    <tr><td><code>f32-u16-like</code></td><td>912873</td><td><code>down</code> 467542, <code>zero</code> 316475, <code>range-end</code> 3843, <code>low-bits</code> 125013</td><td></td></tr>
+    <tr><td><code>f32-u32</code></td><td>893245</td><td><code>down</code> 484312, <code>zero</code> 262968, <code>range-end</code> 3096, <code>low-bits</code> 142869</td><td></td></tr>
+    <tr><td><code>f32-u32-like</code></td><td>893207</td><td><code>down</code> 484315, <code>zero</code> 263076, <code>range-end</code> 3026, <code>low-bits</code> 142790</td><td></td></tr>
+    <tr><td><code>f32-u8</code></td><td>916982</td><td><code>down</code> 446743, <code>zero</code> 351161, <code>range-end</code> 8401, <code>low-bits</code> 110677</td><td></td></tr>
+    <tr><td><code>f32-u8-like</code></td><td>916982</td><td><code>down</code> 446588, <code>zero</code> 351347, <code>range-end</code> 8537, <code>low-bits</code> 110510</td><td></td></tr>
+    <tr><td><code>s16-f16</code></td><td>106496</td><td><code>down</code> 53248, <code>away</code> 53248</td><td></td></tr>
+    <tr><td><code>s16-f16-like</code></td><td>106496</td><td><code>down</code> 53248, <code>away</code> 53248</td><td></td></tr>
+    <tr><td><code>s16-s8</code></td><td>130560</td><td><code>zero</code> 510, <code>range-end</code> 1020, <code>low-bits</code> 129030</td><td></td></tr>
+    <tr><td><code>s16-s8-like</code></td><td>130560</td><td><code>zero</code> 510, <code>range-end</code> 1020, <code>low-bits</code> 129030</td><td></td></tr>
+    <tr><td><code>s16-u16-like</code></td><td>65536</td><td><code>range-end</code> 2, <code>low-bits</code> 65534</td><td></td></tr>
+    <tr><td><code>s16-u32-like</code></td><td>65536</td><td><code>range-end</code> 2, <code>low-bits</code> 65534</td><td></td></tr>
+    <tr><td><code>s16-u8</code></td><td>65024</td><td><code>zero</code> 254, <code>range-end</code> 254, <code>low-bits</code> 64516</td><td></td></tr>
+    <tr><td><code>s16-u8-like</code></td><td>130560</td><td><code>zero</code> 510, <code>range-end</code> 510, <code>low-bits</code> 129540</td><td></td></tr>
+    <tr><td><code>s32-f16</code></td><td>77242</td><td><code>down</code> 8238, <code>away</code> 69004</td><td></td></tr>
+    <tr><td><code>s32-f16-like</code></td><td>38689</td><td><code>down</code> 4138, <code>away</code> 34551</td><td></td></tr>
+    <tr><td><code>s32-f32</code></td><td>24099</td><td><code>down</code> 12100, <code>away</code> 11999</td><td></td></tr>
+    <tr><td><code>s32-f32-like</code></td><td>12027</td><td><code>down</code> 6079, <code>away</code> 5948</td><td></td></tr>
+    <tr><td><code>s32-s16</code></td><td>65326</td><td><code>zero</code> 706, <code>range-end</code> 46, <code>low-bits</code> 64574</td><td></td></tr>
+    <tr><td><code>s32-s16-like</code></td><td>32661</td><td><code>zero</code> 352, <code>range-end</code> 21, <code>low-bits</code> 32288</td><td></td></tr>
+    <tr><td><code>s32-s8</code></td><td>97548</td><td><code>zero</code> 1433, <code>range-end</code> 770, <code>low-bits</code> 95345</td><td></td></tr>
+    <tr><td><code>s32-s8-like</code></td><td>48809</td><td><code>zero</code> 717, <code>range-end</code> 350, <code>low-bits</code> 47742</td><td></td></tr>
+    <tr><td><code>s32-u16</code></td><td>58463</td><td><code>zero</code> 331, <code>range-end</code> 35, <code>low-bits</code> 58097</td><td></td></tr>
+    <tr><td><code>s32-u16-like</code></td><td>30809</td><td><code>zero</code> 353, <code>range-end</code> 99, <code>low-bits</code> 30357</td><td></td></tr>
+    <tr><td><code>s32-u32-like</code></td><td>1478</td><td><code>range-end</code> 66, <code>low-bits</code> 1412</td><td></td></tr>
+    <tr><td><code>s32-u8</code></td><td>90875</td><td><code>zero</code> 844, <code>range-end</code> 416, <code>low-bits</code> 89615</td><td></td></tr>
+    <tr><td><code>s32-u8-like</code></td><td>46909</td><td><code>zero</code> 715, <code>range-end</code> 289, <code>low-bits</code> 45905</td><td></td></tr>
+    <tr><td><code>s64-f16</code></td><td>104564</td><td><code>down</code> 4022, <code>away</code> 100542</td><td></td></tr>
+    <tr><td><code>s64-f16-like</code></td><td>52331</td><td><code>down</code> 2031, <code>away</code> 50300</td><td></td></tr>
+    <tr><td><code>s64-f32</code></td><td>76607</td><td><code>down</code> 38176, <code>away</code> 38431</td><td></td></tr>
+    <tr><td><code>s64-f32-like</code></td><td>38335</td><td><code>down</code> 19207, <code>away</code> 19128</td><td></td></tr>
+    <tr><td><code>s64-s16</code></td><td>98645</td><td><code>zero</code> 1714, <code>range-end</code> 49, <code>low-bits</code> 96882</td><td></td></tr>
+    <tr><td><code>s64-s16-like</code></td><td>49303</td><td><code>zero</code> 856, <code>range-end</code> 27, <code>low-bits</code> 48420</td><td></td></tr>
+    <tr><td><code>s64-s32</code></td><td>65714</td><td><code>zero</code> 1008, <code>range-end</code> 44, <code>low-bits</code> 64662</td><td></td></tr>
+    <tr><td><code>s64-s32-like</code></td><td>32899</td><td><code>zero</code> 504, <code>range-end</code> 22, <code>low-bits</code> 32373</td><td></td></tr>
+    <tr><td><code>s64-s8</code></td><td>114887</td><td><code>zero</code> 2495, <code>range-end</code> 905, <code>low-bits</code> 111487</td><td></td></tr>
+    <tr><td><code>s64-s8-like</code></td><td>57428</td><td><code>zero</code> 1250, <code>range-end</code> 445, <code>low-bits</code> 55733</td><td></td></tr>
+    <tr><td><code>s64-u16</code></td><td>94261</td><td><code>zero</code> 857, <code>range-end</code> 97, <code>low-bits</code> 93307</td><td></td></tr>
+    <tr><td><code>s64-u16-like</code></td><td>48350</td><td><code>zero</code> 858, <code>range-end</code> 99, <code>low-bits</code> 47393</td><td></td></tr>
+    <tr><td><code>s64-u32</code></td><td>61891</td><td><code>zero</code> 502, <code>range-end</code> 64, <code>low-bits</code> 61325</td><td></td></tr>
+    <tr><td><code>s64-u32-like</code></td><td>32181</td><td><code>zero</code> 504, <code>range-end</code> 65, <code>low-bits</code> 31612</td><td></td></tr>
+    <tr><td><code>s64-u8</code></td><td>110549</td><td><code>zero</code> 1487, <code>range-end</code> 527, <code>low-bits</code> 108535</td><td></td></tr>
+    <tr><td><code>s64-u8-like</code></td><td>56505</td><td><code>zero</code> 1221, <code>range-end</code> 345, <code>low-bits</code> 54939</td><td></td></tr>
+    <tr><td><code>s8-u16-like</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>s8-u32-like</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>s8-u8-like</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>u16-f16</code></td><td>116736</td><td><code>down</code> 58368, <code>away</code> 58368</td><td></td></tr>
+    <tr><td><code>u16-f16-like</code></td><td>58368</td><td><code>down</code> 29184, <code>away</code> 29184</td><td></td></tr>
+    <tr><td><code>u16-s16</code></td><td>65536</td><td><code>range-end</code> 2, <code>low-bits</code> 65534</td><td></td></tr>
+    <tr><td><code>u16-s16-like</code></td><td>32768</td><td><code>range-end</code> 1, <code>low-bits</code> 32767</td><td></td></tr>
+    <tr><td><code>u16-s8</code></td><td>130816</td><td><code>zero</code> 510, <code>range-end</code> 1022, <code>low-bits</code> 129284</td><td></td></tr>
+    <tr><td><code>u16-s8-like</code></td><td>65408</td><td><code>zero</code> 255, <code>range-end</code> 511, <code>low-bits</code> 64642</td><td></td></tr>
+    <tr><td><code>u16-u8</code></td><td>130560</td><td><code>zero</code> 510, <code>range-end</code> 510, <code>low-bits</code> 129540</td><td></td></tr>
+    <tr><td><code>u16-u8-like</code></td><td>65280</td><td><code>zero</code> 255, <code>range-end</code> 255, <code>low-bits</code> 64770</td><td></td></tr>
+    <tr><td><code>u32-f16</code></td><td>77827</td><td><code>down</code> 8154, <code>away</code> 69673</td><td></td></tr>
+    <tr><td><code>u32-f16-like</code></td><td>38842</td><td><code>down</code> 3979, <code>away</code> 34863</td><td></td></tr>
+    <tr><td><code>u32-f32</code></td><td>24561</td><td><code>down</code> 12175, <code>away</code> 12386</td><td></td></tr>
+    <tr><td><code>u32-f32-like</code></td><td>12300</td><td><code>down</code> 6173, <code>away</code> 6127</td><td></td></tr>
+    <tr><td><code>u32-s16</code></td><td>65585</td><td><code>zero</code> 704, <code>range-end</code> 48, <code>low-bits</code> 64833</td><td></td></tr>
+    <tr><td><code>u32-s16-like</code></td><td>32835</td><td><code>zero</code> 354, <code>range-end</code> 25, <code>low-bits</code> 32456</td><td></td></tr>
+    <tr><td><code>u32-s32</code></td><td>3016</td><td><code>range-end</code> 44, <code>low-bits</code> 2972</td><td></td></tr>
+    <tr><td><code>u32-s32-like</code></td><td>1519</td><td><code>range-end</code> 22, <code>low-bits</code> 1497</td><td></td></tr>
+    <tr><td><code>u32-s8</code></td><td>97895</td><td><code>zero</code> 1407, <code>range-end</code> 779, <code>low-bits</code> 95709</td><td></td></tr>
+    <tr><td><code>u32-s8-like</code></td><td>48899</td><td><code>zero</code> 694, <code>range-end</code> 397, <code>low-bits</code> 47808</td><td></td></tr>
+    <tr><td><code>u32-u16</code></td><td>61540</td><td><code>zero</code> 705, <code>range-end</code> 196, <code>low-bits</code> 60639</td><td></td></tr>
+    <tr><td><code>u32-u16-like</code></td><td>30806</td><td><code>zero</code> 353, <code>range-end</code> 98, <code>low-bits</code> 30355</td><td></td></tr>
+    <tr><td><code>u32-u8</code></td><td>93859</td><td><code>zero</code> 1425, <code>range-end</code> 600, <code>low-bits</code> 91834</td><td></td></tr>
+    <tr><td><code>u32-u8-like</code></td><td>46909</td><td><code>zero</code> 713, <code>range-end</code> 318, <code>low-bits</code> 45878</td><td></td></tr>
+    <tr><td><code>u8-s8</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+    <tr><td><code>u8-s8-like</code></td><td>256</td><td><code>range-end</code> 2, <code>low-bits</code> 254</td><td></td></tr>
+  </table>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>어댑터는 줄마다 모델을 새로 만들어 컴파일한다. 원소가 없는 텐서에는 자리만 있는 포인터를 넘긴다. 출력은 임시 파일에 줄마다 쓴 뒤 실행 기록 다음에 제자리로 옮긴다. OpenVINO의 <code>FULL_DEVICE_NAME</code>이 OpenCL의 장치 이름에 <code> (dGPU)</code>를 붙인 글이 아니면 실패한다. 어느 것도 확인받은 문서와 어긋나지 않는다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>어댑터 판정 실행(세 번, 각각)</td><td>7초</td><td>입력 228,627,804바이트, 출력 171,293,452바이트, 종료 0</td></tr>
+  <tr><td><code>oracle check</code></td><td>2분 2초</td><td><code>cases=256 mismatches=0</code>, 종료 0</td></tr>
+  <tr><td><code>diagnose</code></td><td>2분 14초</td><td><code>mismatch=0 undecided=0</code>, 종료 0</td></tr>
+  <tr><td><code>observe-conversion</code></td><td>5분 30초</td><td>4,524줄, 종료 0</td></tr>
+  <tr><td><code>Invoke-Defects R01-R15</code> 전체</td><td>1분 3초</td><td>어댑터 종료 0, 판정 종료 1이 세 번</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>원본이나 결과가 <code>u64</code>인 36사례(<code>Convert</code> 18, <code>ConvertLike</code> 18). CPU가 변환의 일부를 해 A770만으로 실행하지 못한다(<code>D01_09</code>).</li>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A30</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 각 경로의 보고서가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>다른 드라이버, OpenVINO 판에서의 동작.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7.7.1, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), MSVC 19.52.37032, OpenVINO 2026.5.1(<code>2026.5.1-23908-ab249a03430</code>, 저장소 밖에 푼 공식 Windows 아카이브), Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>어댑터는 <code>PATH</code>에 배포본의 <code>runtime\bin\intel64\Release</code>, <code>runtime\3rdparty\tbb\bin</code>이 없으면 뜨지 않는다(종료 -1073741515).</li>
+    <li>판정의 입력·출력 파일과 확인에 쓴 스크립트는 저장소 밖 세션 임시 폴더에 두었다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>와 <code>adapters/openvino/build/</code>만 더 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>

@@ -21,7 +21,7 @@ def sameRounding : RoundingRule → RoundingRule → Bool
 /-- Boundary values of the exponent and fraction fields of `binary32`, with both signs. -/
 def floatBoundaryPatterns : List Nat :=
   [0, 2 ^ 31].flatMap fun sign =>
-    [0, 1, 126, 127, 128, 254, 255].flatMap fun exponent =>
+    [0, 1, 126, 127, 128, 157, 158, 189, 190, 254, 255].flatMap fun exponent =>
       [0, 1, 0x0fffff, 0x100000, 0x200000, 0x300000, 0x3fffff, 0x400000, 0x700000, 0x7fffff].map
         fun fraction => sign + exponent * 2 ^ 23 + fraction
 

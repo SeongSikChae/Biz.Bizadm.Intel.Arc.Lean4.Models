@@ -9,7 +9,7 @@ inputs the defect is on. -/
 
 def casesWithDefects : List (String × Array Case) :=
   [("R01-R11", Cases.OneDNN.cases), ("R01-R13", Cases.OnnxRuntime.cases),
-    ("R01-R14", Cases.Vulkan.cases)]
+    ("R01-R14", Cases.Vulkan.cases), ("R01-R15", Cases.OpenVINO.cases)]
 
 def fail (reason : String) : IO UInt32 := do
   IO.eprintln s!"{reason}\nusage: generate-known-defects <requirement> <seed> <max-size>"

@@ -23,6 +23,8 @@ inductive KnownDefect where
   | integerOutOfRange
   /-- Inputs other than zero and the numbers from 1 up to 2. -/
   | neitherZeroNorOne
+  /-- Numbers whose integer part fits in a signed 64-bit integer but not in a signed 32-bit one. -/
+  | integerBeyondSigned32
 
 namespace KnownDefect
 
@@ -34,6 +36,7 @@ def number : KnownDefect → Nat
   | .infinityAndNaN => 4
   | .integerOutOfRange => 5
   | .neitherZeroNorOne => 6
+  | .integerBeyondSigned32 => 7
 
 instance : DecidableEq KnownDefect := fun left right =>
   decidable_of_iff (left.number = right.number) (by
@@ -71,6 +74,13 @@ def Covers (defect : KnownDefect) (source target : NumberType) (bits : Nat) : Pr
     | .infinity _ => True
     | .number negative mantissa exponent =>
       mantissa ≠ 0 ∧ roundToInteger .towardZero negative mantissa exponent ≠ 1
+  | .integerBeyondSigned32 =>
+    match source.read bits with
+    | .nan => False
+    | .infinity _ => False
+    | .number negative mantissa exponent =>
+      let value := roundToInteger .towardZero negative mantissa exponent
+      ¬IsInRange true 32 value ∧ IsInRange true 64 value
 
 instance (defect : KnownDefect) (source target : NumberType) (bits : Nat) :
     Decidable (defect.Covers source target bits) := by

@@ -195,13 +195,19 @@ end Vulkan
 
 namespace OpenVINO
 
+def markDefects (case : Case) : Case :=
+  if case.source = f32 ∧ case.target = .integer true 64 then
+    { case with knownDefect := .integerBeyondSigned32 }
+  else case
+
 /-- The specification of `ConvertLike` leaves negative integers to an unsigned type undefined. -/
 def cases : Array Case := List.toArray <|
   let floats := [("f32", f32), ("f16", f16)]
-  let types := floats ++ integers
-  pairs floats types neighbours ++
-  pairs integers types { neighbours with outOfRange := .wrapNegativeToUnsigned } ++
-  pairs types types neighbours "-like"
+  let judgedIntegers := integers.filter (·.1 ≠ "u64")
+  let types := floats ++ judgedIntegers
+  (pairs floats types neighbours ++
+    pairs judgedIntegers types { neighbours with outOfRange := .wrapNegativeToUnsigned } ++
+    pairs types types neighbours "-like").map markDefects
 
 end OpenVINO
 

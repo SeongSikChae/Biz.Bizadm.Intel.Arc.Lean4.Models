@@ -215,13 +215,28 @@ def vulkan : List Expected :=
     named "f32-quantize-rtz" f32 f32 quantize] ++
   floats.flatMap vulkanAddZero
 
+/-- The `binary32` patterns of the integers that are outside the signed 32-bit range and inside the
+signed 64-bit range. `0x4f000000` is `2^31` and `0x5f000000` is `2^63`. -/
+def isOnlyInSigned64 (bits : Nat) : Bool :=
+  let magnitude := bits % 2 ^ 31
+  if bitAt bits 31 then 0x4f000000 < magnitude && magnitude ≤ 0x5f000000
+  else 0x4f000000 ≤ magnitude && magnitude < 0x5f000000
+
+def openVINODefect (row : Expected) : Expected :=
+  if row.case.name = "f32-s64" || row.case.name = "f32-s64-like" then
+    { row with
+      case := { row.case with knownDefect := .integerBeyondSigned32 }
+      isDefectInput := isOnlyInSigned64 }
+  else row
+
 def openVINO : List Expected :=
-  let types := floats ++ integers
-  (differentPairs floats types).map (fun (source, target) => expect source target neighbours) ++
-  (differentPairs integers types).map (fun (source, target) =>
+  let judged := integers.filter (·.1 ≠ "u64")
+  let types := floats ++ judged
+  ((differentPairs floats types).map (fun (source, target) => expect source target neighbours) ++
+  (differentPairs judged types).map (fun (source, target) =>
     expect source target { neighbours with outOfRange := .wrapNegativeToUnsigned }) ++
   (differentPairs types types).map (fun (source, target) =>
-    expect source target neighbours "-like")
+    expect source target neighbours "-like")).map openVINODefect
 
 def stochastic : List Expected :=
   let rule : Rule := { rounding := .stochastic, anyZeroSign := true }
