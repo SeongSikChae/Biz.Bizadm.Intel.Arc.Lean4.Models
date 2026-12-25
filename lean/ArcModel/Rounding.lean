@@ -1,6 +1,6 @@
 module
 
-public import Numeric.FloatFormat
+public import ArcModel.FloatFormat
 
 @[expose] public section
 

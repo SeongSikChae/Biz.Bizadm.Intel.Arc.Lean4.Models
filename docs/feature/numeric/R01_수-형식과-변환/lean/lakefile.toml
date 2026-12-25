@@ -1,5 +1,5 @@
 name = "numericFormats"
-defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17"]
+defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17", "test-format-read", "test-integer-read"]
 
 [[require]]
 name = "arcModel"
@@ -53,3 +53,11 @@ root = "Oracles.R01R16"
 [[lean_exe]]
 name = "oracle-R01-R17"
 root = "Oracles.R01R17"
+
+[[lean_exe]]
+name = "test-format-read"
+root = "Tests.FormatRead"
+
+[[lean_exe]]
+name = "test-integer-read"
+root = "Tests.IntegerRead"

@@ -1,6 +1,6 @@
 module
 
-public import Numeric.FloatFormat
+public import ArcModel.FormatFields
 
 @[expose] public section
 
@@ -24,4 +24,14 @@ theorem «R01-R1» : ∀ format ∈ FloatFormat.all, ∀ bits : Nat, bits < 2 ^ 
       else
         .number negative
           ((1 + (fraction : ℝ) / 2 ^ fractionBits) * (2 : ℝ) ^ ((exponentField : Int) - bias)) := by
-  sorry
+  intro format _ bits h
+  dsimp only
+  have grid := format.gridValue_magnitudeOf bits
+  dsimp only at grid
+  cases infinite : format.hasInfinity
+  · rw [format.meaning_of_not_hasInfinity bits h infinite, grid]
+    simp only [Bool.false_eq_true, and_false, ite_false]
+    split_ifs <;> rfl
+  · rw [format.meaning_of_hasInfinity bits h infinite, grid]
+    simp only [and_true]
+    split_ifs <;> first | rfl | omega

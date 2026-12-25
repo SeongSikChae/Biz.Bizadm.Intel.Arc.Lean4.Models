@@ -1,6 +1,6 @@
 module
 
-public import Numeric.Conversion
+public import ArcModel.Conversion
 
 @[expose] public section
 

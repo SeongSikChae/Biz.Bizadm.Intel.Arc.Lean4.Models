@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_01 수 형식의 뜻과 읽기</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>V01_01 수 형식의 뜻과 읽기</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 세 개가 모두 통과했다. 비트를 읽는 정리가 허용한 공리만으로 증명되어 있고, 프로그램이 읽은 값이 식으로 계산한 값과 모두 같다.</strong></p>
+  <p class="counts"><span class="pass">통과 3</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_01</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-24</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A1</td><td>정리 <code>«R01-R1»</code>이 허용한 공리만으로 증명되어 있다.</td><td class="pass">통과</td><td>빌드가 종료 0, 경고·오류 0건이고 공리는 <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>뿐이다. 정리 문장과 옮긴 정의는 승인한 것과 같다.</td></tr>
+  <tr><td>R01-A2</td><td>프로그램이 읽은 수와 정리가 말하는 수가 8·16비트 형식의 모든 비트와 나머지 형식의 경계값에서 같다.</td><td class="pass">통과</td><td><code>test-format-read</code>가 131,638건을 견주어 다른 것 0건, 종료 0이다.</td></tr>
+  <tr><td>R01-A3</td><td>정수 여덟 형식의 경계값이 2의 보수나 부호 없는 값으로 읽히고, 논리값은 0만 거짓이다.</td><td class="pass">통과</td><td><code>test-integer-read</code>가 296건을 견주어 다른 것 0건, 종료 0이다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A1</b> 비트를 읽는 정리의 증명</summary>
+  <p>태스크 "검증 방법"의 네 단계를 그대로 돌렸다.</p>
+  <ul>
+    <li><code>Test-Statement Theorems/R01R1.lean</code>: <code>sameStatement=True</code>(승인본 9485cdc의 정리 문장 912자를 그대로 담는다). 승인본에서 달라진 곳은 <code>import</code> 한 줄과 증명뿐이다.</li>
+    <li><code>lake build Theorems.R01R1</code>: 종료 0, <code>warning:</code>·<code>error:</code> 줄 0건.</li>
+    <li><code>#print axioms «R01-R1»</code>: <code>[propext, Classical.choice, Quot.sound]</code>, 종료 0.</li>
+    <li><code>Test-Definitions</code>: <code>FloatFormat</code>, <code>Rounding</code>, <code>Conversion</code> 모두 <code>sameDefinitions=True</code>(<code>import</code> 줄을 뺀 109, 127, 132줄이 승인본과 같다).</li>
+  </ul>
+</details>
+<details>
+  <summary><b>R01-A2</b> 실수 형식 읽기</summary>
+  <p>시험의 기대값은 <code>read</code>·<code>meaning</code>을 부르지 않고 유리수 식으로 적혀 있고, 지수 칸과 유효 칸의 폭도 시험에 따로 적혀 있다. 식과 칸 폭은 <code>«R01-R1»</code> 문장과 <code>C01-E1</code>의 표와 같다.</p>
+  <p><code>lake build test-format-read</code>는 종료 0, 경고·오류 0건이었다. 실행 파일의 출력은 <code>checked=131638 mismatches=0</code>, 종료 0이다. 건수는 <code>e5m2</code>·<code>e4m3</code>의 256개씩, <code>f16</code>·<code>bf16</code>의 65,536개씩, <code>tf32</code>·<code>f32</code>·<code>f64</code>의 경계값 18개씩을 더한 값이다.</p>
+</details>
+<details>
+  <summary><b>R01-A3</b> 정수와 논리값 읽기</summary>
+  <p><code>lake build test-integer-read</code>는 종료 0, 경고·오류 0건이었다. 실행 파일의 출력은 <code>checked=296 mismatches=0</code>, 종료 0이다. 건수는 정수 여덟 형식의 경계값 5개씩 40건과 논리값 256건이다.</p>
+</details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
+    <li>태스크 "할 일" 단계 1의 확인도 돌렸다. 공용 패키지, 이 스펙, <code>conformance-core/R01</code>의 <code>lake build</code>가 모두 종료 0이고 <code>error:</code> 줄이 없다. 이 스펙의 <code>warning:</code> 6건은 모두 <code>Theorems/R01R3</code>~<code>R01R8</code>의 <code>sorry</code>이고, 다른 두 곳은 경고가 없다.</li>
+    <li>기존 빌드 산출물에 기대지 않는지 보려고, 소스만 임시 폴더에 복사해 처음부터 빌드한 뒤 공리 검사와 두 시험을 다시 돌렸다. 결과가 같았고 임시 폴더는 지웠다.</li>
+    <li>저장소에는 git이 추적하지 않는 <code>.lake/</code> 빌드 산출물만 남았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 module
 
-public import Numeric.Rounding
+public import ArcModel.Rounding
 
 @[expose] public section
 
