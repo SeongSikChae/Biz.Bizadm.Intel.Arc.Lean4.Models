@@ -32,16 +32,16 @@
 <h1>V01_04 시험 입력과 결함 입력</h1>
 
 <div class="summary">
-  <p><strong>수용 기준 다섯 개가 모두 통과했다. 여덟 경로의 판정 입력이 사례, 8·16비트의 모든 값, 동점, 정수 범위의 경계를 담고, 결함 입력은 계약이 적은 입력만 담는다.</strong></p>
-  <p class="counts"><span class="pass">통과 5</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
-  <p>정해야 할 것: 아래 "정해야 할 것" 1건(수용 기준 밖, <code>T01_05</code> 전에 정한다)</p>
+  <p><strong>수용 기준 여섯 개가 모두 통과했다. 여덟 경로의 판정 입력이 사례, 8·16비트의 모든 값, 동점, 정수 범위의 경계를 담고, 결함 입력은 계약이 적은 입력만 담는다. 생성기에 더한 <code>f32</code>→<code>f16</code> 넘침 경계가 입력에 있고, 연결 검사 여덟도 통과한다.</strong></p>
+  <p class="counts"><span class="pass">통과 6</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
 </div>
 
 <table class="meta">
   <tr><th>태스크</th><td>T01_04</td></tr>
   <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
   <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
-  <tr><th>차수</th><td>1</td></tr>
+  <tr><th>차수</th><td>2</td></tr>
 </table>
 
 <h2>판정</h2>
@@ -52,11 +52,12 @@
   <tr><td>R01-A23</td><td><code>f32</code>가 원본인 사례마다 좁은 실수 형식의 지수마다 동점과 그 앞뒤가 들어 있고, 짝수·홀수 아래 이웃과 양수·음수가 모두 있다.</td><td class="pass">통과</td><td><code>ties pairs=</code>가 16, 6, 1, 2, 9, 2, 8, 8이고 모두 <code>missing=0</code>, 검사의 종료 코드가 모두 0이다.</td></tr>
   <tr><td>R01-A24</td><td>정수로 가는 사례의 범위 경계와 두 정수의 한가운데, 32·64비트 정수가 실수로 가는 사례의 동점 정수가 들어 있다.</td><td class="pass">통과</td><td><code>integerEnds cases=</code> 80, 6, 36, 72, 0, 72, 0, 0과 <code>integerTies cases=</code> 8, 5, 8, 16, 0, 16, 0, 0이 모두 <code>missing=0</code>이다.</td></tr>
   <tr><td>R01-A29</td><td>결함 입력에 그 요구사항의 결함 사례가 모두 있고 원소가 모두 계약이 적은 입력이다.</td><td class="pass">통과</td><td>세 요구사항이 종료 0, 4·50·1줄, <code>missing=0 outside=0</code>이다. 결함이 없는 요구사항과 숫자가 아닌 씨앗은 종료 2, 표준 출력 0줄이다.</td></tr>
+  <tr><td>R01-A12</td><td>판정 요구사항 여덟마다 정리가 허용한 공리만으로 증명되어 있고 연결 검사를 통과한다.</td><td class="pass">통과</td><td>생성기를 고친 뒤 <code>R01-R10</code>~<code>R01-R17</code> 여덟 모두 <code>sameStatement=True</code>, 빌드 통과, 공리 셋 이내, <code>link ok</code> 두 줄과 종료 0, 복사본 <code>same=True</code>다.</td></tr>
 </table>
 
 <h2>정해야 할 것</h2>
 <ul>
-  <li><code>f32</code>→<code>f16</code> 판정 입력에 넘침 경계가 없다. <code>R01-R10</code>의 입력에서 <code>f32-f16</code>, <code>-rtz</code>, <code>-rtp</code> 사례를 세었더니 <code>f16</code>의 가장 큰 유한값 65504(<code>477fe000</code>), 무한대와 갈리는 동점 65520(<code>477ff000</code>)과 그 앞뒤가 0건이었다. 생성기가 붙이는 아래쪽 16비트에 <code>e000</code>, <code>f000</code>이 없어서이며, <code>0x477fc001</code>과 <code>0x477fffff</code> 사이는 난수에만 맡겨져 있다. 승인된 수용 기준은 이웃한 두 유한값의 동점을 지수마다 요구할 뿐이라 통과지만, 장치가 이 경계에서 넘침을 틀리게 처리해도 판정에 걸리지 않을 수 있다. 입력 생성기에 경계값을 더하는 것은 <code>C01</code> 호환 규칙이 허용한다. 더할지 <code>T01_05</code> 전에 정한다.</li>
+  <li>없음</li>
 </ul>
 
 <h2>자세히</h2>
@@ -82,7 +83,7 @@
   <p>태스크 표의 세 순서를 그대로 돌렸다. 결함 입력 파일은 각 판정 프로그램의 <code>check</code>가 읽어 판정까지 갔다(입력 파일을 출력 자리에 주어 종료 1, 읽지 못하면 종료 2). 인자 수가 틀린 것, 음수 씨앗, <code>3e3</code>, 목록에 없는 요구사항도 종료 2였다.</p>
 </details>
 <details>
-  <summary>검사 프로그램이 빠진 것을 잡는지(일부러 망가뜨린 입력)</summary>
+  <summary>검사 프로그램이 빠진 것을 잡는지(일부러 망가뜨린 입력, 1차에 확인)</summary>
   <p>만든 입력에서 원소나 줄을 지우거나 바꾸어 주었더니 모두 종료 1이고 해당 줄의 <code>missing</code>·<code>extra</code>·<code>violations</code>·<code>outside</code>가 늘었다.</p>
   <ul>
     <li><code>R01-R11</code> 입력: 16비트 값 하나, <code>f32-s8</code>의 -128·127·그 바깥 값, 모든 한가운데 값, 한 지수의 동점·바로 아래·바로 위, 0과 가장 작은 비정규수 사이의 동점, 짝수·홀수 아래 이웃의 모든 동점, 모든 음수 동점, 결함 NaN 삽입, 정수 동점, 한 사례의 줄 전부, 모르는 이름</li>
@@ -93,12 +94,22 @@
   </ul>
 </details>
 
+<details>
+  <summary><b>넘침 경계</b> 생성기에 더한 <code>f32</code>→<code>f16</code> 경계값(2차)</summary>
+  <p>1차 뒤에 <code>Numeric/Generator.lean</code>에 좁은 형식의 넘침 경계값을 더했다(<code>C01</code> 호환 규칙). 여덟 입력에서 <code>f32-f16</code>으로 시작하는 사례마다 65504(<code>477fe000</code>), 무한대와 갈리는 동점 65520(<code>477ff000</code>)과 그 앞뒤(<code>477fefff</code>, <code>477ff001</code>), 65536(<code>47800000</code>)과 음수 짝의 건수를 셌다.</p>
+  <p>모든 사례에서 열 값이 모두 1건 이상이다. <code>R01-R10</code>은 <code>f32-f16</code>, <code>-rtz</code>, <code>-rtp</code>를 포함한 14사례가 각각 2건 이상이고(<code>47800000</code>과 그 음수는 4건), <code>R01-R11</code>~<code>R01-R16</code>의 <code>f32</code>→<code>f16</code> 사례도 1건 이상이다. <code>R01-R17</code>에는 그런 이름의 사례가 없다.</p>
+</details>
+<details>
+  <summary><b>R01-A12</b> 연결 검사(2차)</summary>
+  <p><code>T01_03</code>의 <code>Test-Match</code>를 <code>R01-R10</code>부터 <code>R01-R17</code>까지 차례로 돌렸다. 여덟 모두 <code>V01_03</code>과 같이 통과다.</p>
+</details>
+
 <h2>측정</h2>
 <table>
   <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
-  <tr><td><code>R01-R10</code> 입력 생성 / 검사</td><td>73초 / 25초</td><td>647,262,050바이트, 종료 0</td></tr>
-  <tr><td><code>R01-R11</code>~<code>R01-R17</code> 입력 생성</td><td>2~40초</td><td>17~220MB, 종료 0</td></tr>
-  <tr><td><code>R01-R11</code>~<code>R01-R17</code> 검사</td><td>5~12초</td><td>종료 0</td></tr>
+  <tr><td><code>R01-R10</code> 입력 생성 / 검사</td><td>73초 / 22초(2차)</td><td>647,264,546바이트, 종료 0</td></tr>
+  <tr><td><code>R01-R11</code>~<code>R01-R17</code> 입력 생성</td><td>2~40초(1차)</td><td>17~220MB, 종료 0</td></tr>
+  <tr><td><code>R01-R11</code>~<code>R01-R17</code> 검사</td><td>5~12초(1차)</td><td>종료 0</td></tr>
 </table>
 
 <h2>확인하지 못한 것</h2>
@@ -111,14 +122,14 @@
   <summary>확인한 환경, 끝난 뒤의 상태</summary>
   <ul>
     <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
-    <li>남은 빌드 산출물에 기대지 않는지 보려고 소스만 임시 폴더에 복사해 <code>test-inputs</code>와 <code>generate-known-defects</code>를 처음부터 빌드했다. 경고·오류 0건이고 결함 입력 세 파일이 저장소 빌드의 것과 같았다.</li>
+    <li>1차에는 남은 빌드 산출물에 기대지 않는지 보려고 소스만 임시 폴더에 복사해 <code>test-inputs</code>와 <code>generate-known-defects</code>를 처음부터 빌드했다. 경고·오류 0건이고 결함 입력 세 파일이 저장소 빌드의 것과 같았다.</li>
     <li>만든 입력 파일과 임시 사본은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code> 빌드 산출물만 남았고 코드는 고치지 않았다.</li>
   </ul>
 </details>
 
 <h2>앞 차수</h2>
 <ul>
-  <li>없음</li>
+  <li>1차(2026-12-25): <code>R01-A21</code>~<code>A24</code>, <code>A29</code> 통과. 2차에서 달라진 것: 생성기에 넘침 경계값을 더한 뒤 다시 확인했고, 입력에 그 값이 있음과 <code>R01-A12</code>를 더해 적었다.</li>
 </ul>
 
 </body>

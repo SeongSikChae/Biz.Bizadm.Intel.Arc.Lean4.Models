@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_05 OpenCL 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_05 OpenCL 어댑터와 A770 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 OpenCL 변환 181사례는 판정 입력 256줄에서 불일치가 없고 세 번 실행한 출력이 같다. 여러 경로에 걸친 기준은 OpenCL 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 8</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_05</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A13</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 41, 256줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 판정은 <code>cases=256 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (OpenCL 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 종료 0·BOM 없음·판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 11경우가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (OpenCL 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>기록의 장치가 <code>Intel(R) Arc(TM) A770 Graphics</code>, <code>driver=True</code>다. 소스는 GPU 유형의 A770만 고르고 없으면 실패하며, 장치가 쓴 버퍼를 그대로 출력한다.</td></tr>
+  <tr><td>R01-A27 (OpenCL 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>없는 사례 이름은 종료 1로 끝났다. 소스의 대응 표 181개 이름의 함수와 빌드 설정이 <code>C01-E3</code>의 OpenCL 표와 같다.</td></tr>
+  <tr><td>R01-A28 (OpenCL 몫)</td><td>같은 입력을 세 번 실행한 출력이 바이트까지 같다.</td><td class="pass">통과</td><td>세 출력의 해시가 같아 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A31 (OpenCL 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>분류 프로그램이 <code>mismatchedLines=0 mismatch=0 undecided=0 hidden=0</code>, 종료 0이다. 가릴 불일치가 없다.</td></tr>
+  <tr><td>R01-A33 (OpenCL 몫)</td><td>OpenCL이 판정하는 대조표 행마다 판정 결과나 실행하지 못한 이유가 있다.</td><td class="pass">통과</td><td>아홉 행 가운데 여덟 행의 사례가 불일치 0이고, <code>F64</code>는 A770에 <code>cl_khr_fp64</code>가 없어 실행하지 못했다(아래 "자세히").</td></tr>
+  <tr><td>R01-A35 (OpenCL 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>그런 입력이 있는 50사례의 갈래와 건수를 아래 "자세히"에 적었다. 나머지 131사례는 결과가 하나뿐이다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A13</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"를 함수 그대로 돌렸다. 임시 폴더만 세션 임시 폴더로 바꿨다. <code>Test-Match R01-R10</code>은 <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>다.</p>
+  <p>입력 확인은 <code>names=181 expected=181 missing=0 extra=0</code>, <code>allBits cases=73</code>, <code>ties pairs=16</code>, <code>integerEnds cases=80</code>, <code>integerTies cases=8</code>이 모두 <code>missing=0</code>, <code>violations=0</code>이다. 판정한 원소는 80,293,432개다.</p>
+  <p><code>adapters\opencl\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>). 실행 중 <code>'vswhere.exe' is not recognized</code> 알림이 한 번 나오지만 빌드에는 영향이 없었다.</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>Test-Shape</code>는 <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>check exit=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code> 모두 <code>True</code>다. <code>Test-Failures</code>의 11경우가 모두 <code>ok</code>다. 기록의 <code>buildOptions</code>는 <code>clBuildProgram</code>에 넘긴 글을 빌드한 프로그램마다 이어 붙인 것이다(<code>joinedBuildOptions</code>).</p>
+  <p>판정에 쓴 실행의 기록: 장치 A770, 드라이버 32.0.101.9261, 라이브러리 <code>Intel(R) OpenCL Graphics (discrete)</code> <code>OpenCL 3.0</code>, 호스트 컴파일러 MSVC 19.52.37032, 커널 컴파일러 IGC 32.0.101.9261, <code>buildOptions</code> <code>-cl-denorms-are-zero</code>, 반올림·비정규수 <code>unspecified</code>, 씨앗 41, 256건, 상한 2,000,000.</p>
+  <p><code>f32-add</code>가 그대로인지: <code>conformance-core</code> <code>T01_04</code>의 "호출 모양 확인" 세 건과 "기록 확인" 두 건이 모두 종료 0, <code>bom=False</code>, 판정 줄 <code>True</code>, <code>literals=0</code>이다. 같은 태스크의 실패 확인 스크립트 10경우도 <code>failures=0</code>이다.</p>
+  <p>문서가 문장으로 정하지 않은 동작을 직접 호출해 보았다. 입력에 나온 빌드 설정의 프로그램만 빌드하므로 <code>-daz</code> 사례가 없는 실행의 <code>buildOptions</code>는 빈 글이고, 0줄 입력은 종료 0과 빈 출력, 빈 <code>buildOptions</code>의 기록을 남긴다. 둘 다 <code>C00-E7</code>, <code>C00-I4</code>와 어긋나지 않는다. 알 수 없는 연산(<code>unknown operation; only f32-add and convert are supported</code>)과 알 수 없는 사례(<code>input line 1 names no conversion case of this adapter</code>)의 오류 문구는 계약이 정하지 않으며, <code>C00-I4</code>의 "0이 아닌 코드와 표준 오류의 이유"를 지킨다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 OpenCL 몫</summary>
+  <table>
+    <tr><th>행</th><th>이 경로의 결과</th></tr>
+    <tr><td>ggml <code>F32</code></td><td>원본이나 결과가 <code>f32</code>인 57사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>F16</code></td><td><code>f16</code>이 든 29사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>BF16</code></td><td><code>bf16</code>이 든 4사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>I8</code></td><td><code>s8</code>이 든 33사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>I16</code></td><td><code>s16</code>이 든 33사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>I32</code></td><td><code>s32</code>가 든 34사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>I64</code></td><td><code>s64</code>가 든 33사례, 불일치 0</td></tr>
+    <tr><td><code>cl_intel_bfloat16_conversions</code></td><td><code>f32-bf16</code>, <code>bf16-f32</code>와 그 <code>-daz</code> 4사례, 불일치 0</td></tr>
+    <tr><td>ggml <code>F64</code></td><td>실행하지 못함. 이번 확인에서 A770(드라이버 32.0.101.9261)에 <code>cl_khr_fp64</code>가 없고 <code>CL_DEVICE_DOUBLE_FP_CONFIG</code>가 0이었다(<code>D01_11</code>의 전제)</td></tr>
+  </table>
+  <p>ggml 형식 정의 대조(<code>D01_11</code>): <code>ggml-org/llama.cpp</code> 커밋 <code>38eff1303a14f3a2e8fd0f8a3258622b5d633299</code>(2026-12-24)의 파일을 웹에서 읽었다. 여덟 형식의 비트 뜻이 <code>C01-E1</code>과 같다.</p>
+  <table>
+    <tr><th>형식</th><th>같은 곳(<code>ggml/</code> 아래)</th></tr>
+    <tr><td><code>F32</code>, <code>F64</code></td><td><code>include/ggml.h</code>의 <code>enum ggml_type</code>, <code>src/ggml.c</code>의 <code>type_traits</code>(<code>sizeof(float)</code>, <code>sizeof(double)</code>)</td></tr>
+    <tr><td><code>I8</code>, <code>I16</code>, <code>I32</code>, <code>I64</code></td><td>같은 두 곳(<code>sizeof(int8_t)</code>부터 <code>sizeof(int64_t)</code>까지의 2의 보수 정수)</td></tr>
+    <tr><td><code>F16</code></td><td><code>include/ggml.h</code>의 <code>ggml_fp16_t</code>(IEEE 754 half), <code>src/ggml-impl.h</code>의 <code>ggml_compute_fp16_to_fp32</code></td></tr>
+    <tr><td><code>BF16</code></td><td><code>include/ggml.h</code>의 <code>ggml_bf16_t</code>, <code>src/ggml-impl.h</code>의 <code>ggml_compute_bf16_to_fp32</code>(비트를 16칸 밀어 <code>f32</code>로 읽음)</td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R01-A35</b> <code>-daz</code> 사례: 변환은 비정규수를 0으로 바꾸지 않고 덧셈은 바꾼다</summary>
+  <p>판정에 쓴 입력과 1회차 출력에서 비정규수 원소를 모두 셌다. 0으로 바꿨는지 구별되는 원소만 따지면 변환은 0으로 바꾼 것이 한 건도 없고 <code>+0</code> 덧셈은 모두 바꿨다.</p>
+  <table>
+    <tr><th>사례</th><th>구별되는 비정규수 입력에서 본 것</th></tr>
+    <tr><td><code>f32-f16-rtp-daz</code>, <code>-rtn-daz</code></td><td>반올림 방향 쪽 부호의 비정규수가 가장 작은 <code>f16</code> 비정규수로 남았다(6,396건, 6,387건). 0으로 바꾼 것 0건</td></tr>
+    <tr><td><code>f32-bf16-daz</code></td><td>가장 작은 <code>bf16</code> 비정규수의 절반보다 큰 입력 3,589건이 모두 0이 아닌 값이다</td></tr>
+    <tr><td><code>bf16-f32-daz</code></td><td>508건 모두 값을 그대로 남겼다</td></tr>
+    <tr><td><code>f16-f32-daz</code>, <code>f16-f32-load-daz</code></td><td>각 4,092건 모두 값을 남겼다(이 두 사례는 규칙이 결과를 하나만 받는다)</td></tr>
+    <tr><td><code>f32-add-zero-daz</code>, <code>f16-add-zero-daz</code></td><td>3,606건, 4,092건 모두 0이 되었다</td></tr>
+    <tr><td>나머지 <code>f32-f16*-daz</code></td><td>가까운 짝수·0 쪽 반올림은 비정규수 <code>f32</code>가 원래 0이 되어 구별할 수 없다</td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R01-A35</b> 포화 없는 <code>f32</code>→정수의 NaN과 범위 밖</summary>
+  <p>규칙은 이 입력에서 아무 값이나 받는다. 여덟 사례 모두 NaN은 0이 되었다. 범위 밖과 무한대는 다음과 같다(1회차 출력 전체를 셈).</p>
+  <table>
+    <tr><th>결과 형식</th><th>범위 위(<code>+inf</code> 포함)</th><th>범위 아래(<code>-inf</code> 포함)</th></tr>
+    <tr><td><code>s8</code>, <code>s16</code>, <code>s32</code></td><td>가장 큰 값</td><td>가장 작은 값</td></tr>
+    <tr><td><code>u8</code>, <code>u16</code>, <code>u32</code></td><td>가장 큰 값</td><td>0</td></tr>
+    <tr><td><code>u64</code></td><td>가장 큰 값이 아니라 <code>ffffffff00000000</code></td><td>0</td></tr>
+    <tr><td><code>s64</code></td><td>2^63 이상 2^64 미만은 그 정수의 64비트(예: <code>5f000001</code>→<code>8000010000000000</code>), 2^64 이상은 <code>ffffffff00000000</code></td><td>-2^64 초과는 2의 보수의 아래 64비트(예: <code>7fffff0000000000</code>), -2^64 이하는 <code>0000000100000000</code></td></tr>
+  </table>
+</details>
+<details>
+  <summary><b>R01-A35</b> NaN 입력(실수→실수)과 정수→정수</summary>
+  <p>NaN은 모두 NaN이 되었고 부호는 그대로이며, 유효 칸은 결과의 자릿수에 맞춰 위쪽부터 옮겨졌다. signaling NaN은 quiet로 바뀌었고, <code>bf16-f32</code>와 <code>bf16-f32-daz</code>만 signaling인 채로 남았다.</p>
+  <p>포화 없는 정수→정수 56사례는 2,758,400원소가 모두 아래쪽 비트만 남긴 값이다. 아래 표에서 <code>range-end</code>와 <code>zero</code>로 센 것도 아래쪽 비트 값이 그 갈래와 겹친 것이다.</p>
+</details>
+<details>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수(50사례)</summary>
+  <p>갈래는 관찰 프로그램 <code>observe-conversion R01-R10 … case</code>의 것이고, 둘째 칸은 결과를 둘 이상 받는 원소 수다. NaN 결과는 비트 값마다의 갈래를 합쳐 적었다.</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>본 결과</th></tr>
+    <tr><td><code>f32-f16</code></td><td>12783</td><td>NaN 비트 12783(1024가지)</td></tr>
+    <tr><td><code>f32-f16-daz</code></td><td>25606</td><td><code>down</code> 12830, NaN 비트 12776(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rte</code></td><td>12773</td><td>NaN 비트 12773(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rte-daz</code></td><td>25587</td><td><code>down</code> 12821, NaN 비트 12766(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtn</code></td><td>12811</td><td>NaN 비트 12811(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtn-daz</code></td><td>25519</td><td><code>away</code> 6387, <code>down</code> 6362, NaN 비트 12770(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtp</code></td><td>12788</td><td>NaN 비트 12788(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtp-daz</code></td><td>25613</td><td><code>away</code> 6396, <code>down</code> 6425, NaN 비트 12792(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtz</code></td><td>12808</td><td>NaN 비트 12808(1024가지)</td></tr>
+    <tr><td><code>f32-f16-rtz-daz</code></td><td>25617</td><td><code>down</code> 12790, NaN 비트 12827(1024가지)</td></tr>
+    <tr><td><code>f32-f16-store</code></td><td>12806</td><td>NaN 비트 12806(1024가지)</td></tr>
+    <tr><td><code>f32-f16-store-daz</code></td><td>25614</td><td><code>down</code> 12808, NaN 비트 12806(1024가지)</td></tr>
+    <tr><td><code>f32-f16-store-rtz</code></td><td>12799</td><td>NaN 비트 12799(1024가지)</td></tr>
+    <tr><td><code>f32-f16-store-rtz-daz</code></td><td>25610</td><td><code>down</code> 12795, NaN 비트 12815(1024가지)</td></tr>
+    <tr><td><code>f32-bf16</code></td><td>3557</td><td>NaN 비트 3557(128가지)</td></tr>
+    <tr><td><code>f32-bf16-daz</code></td><td>7190</td><td><code>away</code> 1531, <code>down</code> 2070, NaN 비트 3589(128가지)</td></tr>
+    <tr><td><code>bf16-f32</code></td><td>508</td><td>NaN 비트 508(254가지)</td></tr>
+    <tr><td><code>bf16-f32-daz</code></td><td>1016</td><td><code>down</code> 508, NaN 비트 508(254가지)</td></tr>
+    <tr><td><code>f16-f32</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td></tr>
+    <tr><td><code>f16-f32-daz</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td></tr>
+    <tr><td><code>f16-f32-load</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td></tr>
+    <tr><td><code>f16-f32-load-daz</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td></tr>
+    <tr><td><code>f16-add-zero</code></td><td>4092</td><td>NaN 비트 2044(1022가지), <code>same</code> 2048</td></tr>
+    <tr><td><code>f16-add-zero-daz</code></td><td>8184</td><td>NaN 비트 2044(1022가지), <code>same</code> 2048, <code>zero</code> 4092</td></tr>
+    <tr><td><code>f32-add-zero</code></td><td>3583</td><td>NaN 비트 1816(1050가지), <code>same</code> 1767</td></tr>
+    <tr><td><code>f32-add-zero-daz</code></td><td>7181</td><td>NaN 비트 1787(1021가지), <code>same</code> 1788, <code>zero</code> 3606</td></tr>
+    <tr><td><code>f32-s16</code></td><td>402031</td><td><code>range-end</code> 398708, <code>zero</code> 3323</td></tr>
+    <tr><td><code>f32-s32</code></td><td>326355</td><td><code>range-end</code> 323053, <code>zero</code> 3302</td></tr>
+    <tr><td><code>f32-s64</code></td><td>219629</td><td><code>low-bits</code> 3303, <code>other:0000000100000000</code> 106549, <code>other:ffffffff00000000</code> 106459, <code>range-end</code> 2, <code>zero</code> 3316</td></tr>
+    <tr><td><code>f32-s8</code></td><td>451559</td><td><code>range-end</code> 448253, <code>zero</code> 3306</td></tr>
+    <tr><td><code>f32-u16</code></td><td>445357</td><td><code>range-end</code> 196208, <code>zero</code> 249149</td></tr>
+    <tr><td><code>f32-u32</code></td><td>408699</td><td><code>range-end</code> 159676, <code>zero</code> 249023</td></tr>
+    <tr><td><code>f32-u64</code></td><td>355509</td><td><code>other:ffffffff00000000</code> 106539, <code>zero</code> 248970</td></tr>
+    <tr><td><code>f32-u8</code></td><td>470137</td><td><code>range-end</code> 220973, <code>zero</code> 249164</td></tr>
+    <tr><td><code>s16-s8</code></td><td>65280</td><td><code>low-bits</code> 64515, <code>range-end</code> 510, <code>zero</code> 255</td></tr>
+    <tr><td><code>s32-s16</code></td><td>32613</td><td><code>low-bits</code> 32240, <code>range-end</code> 21, <code>zero</code> 352</td></tr>
+    <tr><td><code>s32-s8</code></td><td>48786</td><td><code>low-bits</code> 47688, <code>range-end</code> 369, <code>zero</code> 729</td></tr>
+    <tr><td><code>s64-s16</code></td><td>49301</td><td><code>low-bits</code> 48421, <code>range-end</code> 24, <code>zero</code> 856</td></tr>
+    <tr><td><code>s64-s32</code></td><td>32906</td><td><code>low-bits</code> 32380, <code>range-end</code> 22, <code>zero</code> 504</td></tr>
+    <tr><td><code>s64-s8</code></td><td>57464</td><td><code>low-bits</code> 55723, <code>range-end</code> 496, <code>zero</code> 1245</td></tr>
+    <tr><td><code>u16-s16</code></td><td>32768</td><td><code>low-bits</code> 32767, <code>range-end</code> 1</td></tr>
+    <tr><td><code>u16-s8</code></td><td>65408</td><td><code>low-bits</code> 64642, <code>range-end</code> 511, <code>zero</code> 255</td></tr>
+    <tr><td><code>u32-s16</code></td><td>32751</td><td><code>low-bits</code> 32372, <code>range-end</code> 26, <code>zero</code> 353</td></tr>
+    <tr><td><code>u32-s32</code></td><td>1528</td><td><code>low-bits</code> 1506, <code>range-end</code> 22</td></tr>
+    <tr><td><code>u32-s8</code></td><td>48937</td><td><code>low-bits</code> 47817, <code>range-end</code> 412, <code>zero</code> 708</td></tr>
+    <tr><td><code>u64-s16</code></td><td>49351</td><td><code>low-bits</code> 48469, <code>range-end</code> 25, <code>zero</code> 857</td></tr>
+    <tr><td><code>u64-s32</code></td><td>33173</td><td><code>low-bits</code> 32646, <code>range-end</code> 23, <code>zero</code> 504</td></tr>
+    <tr><td><code>u64-s64</code></td><td>1230</td><td><code>low-bits</code> 1228, <code>range-end</code> 2</td></tr>
+    <tr><td><code>u64-s8</code></td><td>57484</td><td><code>low-bits</code> 55780, <code>range-end</code> 440, <code>zero</code> 1264</td></tr>
+    <tr><td><code>u8-s8</code></td><td>256</td><td><code>low-bits</code> 254, <code>range-end</code> 2</td></tr>
+  </table>
+  <p>좁히는 <code>-daz</code> 사례에서 결과가 둘 이상인 유한한 원소의 방향별 건수(<code>directions</code>)는 사례의 반올림 방향과 전부 같다. 예: <code>f32-f16-rtp-daz</code>는 12,821건 가운데 <code>towardPositive=12821</code>, <code>f32-f16-rtn-daz</code>는 12,749건 가운데 <code>towardNegative=12749</code>다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>전체 판정 절차(입력 생성부터 기록 확인까지)</td><td>25분 49초</td><td>종료 0. 다른 빌드와 검사를 함께 돌린 상태다</td></tr>
+  <tr><td>입력 생성 / 검사</td><td>73초 / 22초</td><td>647,264,546바이트, 종료 0</td></tr>
+  <tr><td>어댑터 한 번</td><td>3~4초</td><td>428,566,474바이트, 종료 0</td></tr>
+  <tr><td>판정 / 분류 / 관찰</td><td>6분 35초 / 5분 31초 / 11분 56초</td><td>모두 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7.7.1, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>판정의 입력·출력 파일과 분석에 쓴 코드는 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>와 <code>adapters/opencl/build/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
