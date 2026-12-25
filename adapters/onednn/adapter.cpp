@@ -1,7 +1,9 @@
 // oneDNN adapter: <exe> <operation> --seed S --count N --max-size M <input-file> <output-file>
 //
-// convert: each input line holds the name of a conversion case and one tensor; each output line
-// holds the converted tensor.
+// convert, convert-stochastic, fpmath: each input line holds the name of a conversion case and one
+// tensor; each output line holds the converted tensor. convert-stochastic rounds with random numbers
+// whose seed differs from line to line. fpmath multiplies a matrix by the identity matrix under the
+// floating-point math mode of the case.
 //
 // Every output element is computed by the A770 through oneDNN. A successful run also writes
 // <output-file>.run.json. A failed run whose arguments have the expected shape leaves neither file.
@@ -22,6 +24,7 @@
 #include <array>
 #include <charconv>
 #include <cstddef>
+#include <cstdint>
 #include <exception>
 #include <filesystem>
 #include <fstream>
@@ -31,6 +34,7 @@
 #include <string>
 #include <string_view>
 #include <system_error>
+#include <unordered_map>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -226,24 +230,33 @@ constexpr std::array<ElementType, 8> ConvertedTypes{{{"f32", DataType::f32, 4},
 constexpr ElementType F32 = ConvertedTypes[0];
 constexpr ElementType F16 = ConvertedTypes[1];
 constexpr ElementType Bf16 = ConvertedTypes[2];
+constexpr ElementType E5m2 = ConvertedTypes[3];
+constexpr ElementType E4m3 = ConvertedTypes[4];
 // `reorder` only copies this one. The C++ enumeration does not name it.
 constexpr ElementType S64{"s64", static_cast<DataType>(dnnl_s64), 8};
 
-enum class Method { Reorder, GraphTypeCast };
+// The matrix methods multiply a matrix of rows and columns by the identity matrix of the columns.
+enum class Method { Reorder, GraphTypeCast, StochasticReorder, StochasticMatmul, FpmathMatmul };
+
+bool takesMatrix(Method method) {
+    return method == Method::StochasticMatmul || method == Method::FpmathMatmul;
+}
 
 struct Conversion {
     std::string name;
     ElementType source;
     ElementType target;
     Method method;
+    // Read by `FpmathMatmul` alone.
+    dnnl::fpmath_mode fpmathMode = dnnl::fpmath_mode::strict;
 };
 
 std::string caseName(ElementType source, ElementType target) {
     return std::string(source.caseName) + "-" + std::string(target.caseName);
 }
 
-// Every conversion case that this adapter runs: its name, its data types and the oneDNN operation
-// that converts. None of them is given attributes.
+// The cases of each operation: their names, their data types and the oneDNN operation that converts.
+// The cases of `convert` are given no attributes.
 std::vector<Conversion> conversionTable() {
     std::vector<Conversion> table;
     for (const ElementType& source : ConvertedTypes) {
@@ -262,10 +275,35 @@ std::vector<Conversion> conversionTable() {
     return table;
 }
 
+// The destination of these cases has the stochastic rounding mode.
+std::vector<Conversion> stochasticTable() {
+    std::vector<Conversion> table;
+    for (const ElementType& target : {F16, Bf16, E5m2, E4m3}) {
+        const std::string name = caseName(F32, target);
+        table.push_back({name + "-reorder", F32, target, Method::StochasticReorder});
+        table.push_back({name + "-matmul", F32, target, Method::StochasticMatmul});
+    }
+    return table;
+}
+
+std::vector<Conversion> fpmathTable() {
+    std::vector<Conversion> table;
+    for (const auto& [mode, fpmathMode] :
+         {std::pair{"strict", dnnl::fpmath_mode::strict},
+          std::pair{"bf16", dnnl::fpmath_mode::bf16}, std::pair{"f16", dnnl::fpmath_mode::f16},
+          std::pair{"tf32", dnnl::fpmath_mode::tf32}, std::pair{"any", dnnl::fpmath_mode::any}}) {
+        table.push_back(
+            {std::string("fpmath-") + mode, F32, F32, Method::FpmathMatmul, fpmathMode});
+    }
+    return table;
+}
+
 // What one input line asks of the device. `conversion` is an index into the table of the plan.
 struct Step {
     std::size_t conversion;
     Tensor input;
+    // Read by the stochastic methods alone.
+    std::int32_t roundingSeed = 0;
 };
 
 // The work of one run, and what its record says about the settings of the arithmetic.
@@ -318,19 +356,50 @@ Result<Step> parseConversion(const std::vector<Conversion>& table, std::string_v
     if (!elements) {
         return Failure{"cannot be read"};
     }
+    if (takesMatrix(found->method) && elements->shape.size() != 2) {
+        return Failure{"does not hold a matrix"};
+    }
     return Step{static_cast<std::size_t>(found - table.begin()), std::move(*elements)};
 }
 
-Result<Plan> planConversion(std::string_view text) {
-    std::vector<Conversion> table = conversionTable();
+Result<Plan> planCases(std::vector<Conversion> table, std::string_view text,
+                       std::string_view roundingMode, std::string_view subnormalMode) {
     auto steps = parseSteps(
         text, [&table](std::string_view line) { return parseConversion(table, line); });
     if (const Failure* failure = std::get_if<Failure>(&steps)) {
         return *failure;
     }
+    return Plan{std::move(table), std::move(std::get<std::vector<Step>>(steps)), roundingMode,
+                subnormalMode};
+}
+
+Result<Plan> planConversion(std::string_view text, std::string_view) {
     // The cases of one run differ in rounding and subnormal settings.
-    return Plan{std::move(table), std::move(std::get<std::vector<Step>>(steps)), "unspecified",
-                "unspecified"};
+    return planCases(conversionTable(), text, "unspecified", "unspecified");
+}
+
+// The seed of the random numbers of one input line: the lowest 32 bits of `--seed` plus the line
+// number. `seed` is a decimal number.
+std::int32_t roundingSeed(std::string_view seed, std::size_t line) {
+    std::uint32_t value = 0;
+    for (const char digit : seed) {
+        value = value * 10 + static_cast<std::uint32_t>(digit - '0');
+    }
+    return static_cast<std::int32_t>(value + static_cast<std::uint32_t>(line));
+}
+
+Result<Plan> planStochastic(std::string_view text, std::string_view seed) {
+    Result<Plan> plan = planCases(stochasticTable(), text, "stochastic", "unspecified");
+    if (Plan* read = std::get_if<Plan>(&plan)) {
+        for (std::size_t i = 0; i < read->steps.size(); ++i) {
+            read->steps[i].roundingSeed = roundingSeed(seed, i + 1);
+        }
+    }
+    return plan;
+}
+
+Result<Plan> planFpmath(std::string_view text, std::string_view) {
+    return planCases(fpmathTable(), text, "unspecified", "unspecified");
 }
 
 // ---- Device ---------------------------------------------------------------------------------
@@ -403,18 +472,103 @@ DeviceBuffer deviceBuffer(const Session& session, std::size_t size) {
 
 // ---- Conversion -----------------------------------------------------------------------------
 
+// A oneDNN view of a device buffer that holds a dense tensor in row-major order.
+dnnl::memory memoryOf(const Session& session, const dnnl::memory::dims& sizes, DataType type,
+                      void* buffer) {
+    const dnnl::memory::desc description(
+        sizes, type,
+        sizes.size() == 1 ? dnnl::memory::format_tag::a : dnnl::memory::format_tag::ab);
+    return dnnl::sycl_interop::make_memory(description, session.engine,
+                                           dnnl::sycl_interop::memory_kind::usm, buffer);
+}
+
 void reorder(Session& session, const Conversion& conversion, dnnl::memory::dim count, void* source,
              void* target) {
-    const auto memoryOf = [&session, count](ElementType type, void* buffer) {
-        const dnnl::memory::desc description({count}, type.dataType,
-                                             dnnl::memory::format_tag::a);
-        return dnnl::sycl_interop::make_memory(description, session.engine,
-                                               dnnl::sycl_interop::memory_kind::usm, buffer);
-    };
-    dnnl::memory sourceMemory = memoryOf(conversion.source, source);
-    dnnl::memory targetMemory = memoryOf(conversion.target, target);
+    dnnl::memory sourceMemory = memoryOf(session, {count}, conversion.source.dataType, source);
+    dnnl::memory targetMemory = memoryOf(session, {count}, conversion.target.dataType, target);
     dnnl::reorder(sourceMemory, targetMemory).execute(session.stream, sourceMemory, targetMemory);
     session.stream.wait();
+}
+
+dnnl::primitive_attr stochasticDestination() {
+    dnnl::primitive_attr attributes;
+    attributes.set_rounding_mode(DNNL_ARG_DST, dnnl::rounding_mode::stochastic);
+    return attributes;
+}
+
+// The single `s32` value that seeds the random numbers of one execution.
+std::optional<Failure> addRoundingSeed(Session& session, std::int32_t seed,
+                                       const DeviceBuffer& buffer,
+                                       std::unordered_map<int, dnnl::memory>& arguments) {
+    if (!buffer) {
+        return Failure{"cannot allocate device memory"};
+    }
+    session.queue.memcpy(buffer.get(), &seed, sizeof(seed)).wait_and_throw();
+    arguments.emplace(DNNL_ARG_ATTR_ROUNDING_SEED,
+                      memoryOf(session, {1}, DataType::s32, buffer.get()));
+    return std::nullopt;
+}
+
+std::optional<Failure> stochasticReorder(Session& session, const Conversion& conversion,
+                                         dnnl::memory::dim count, std::int32_t seed, void* source,
+                                         void* target) {
+    dnnl::memory sourceMemory = memoryOf(session, {count}, conversion.source.dataType, source);
+    dnnl::memory targetMemory = memoryOf(session, {count}, conversion.target.dataType, target);
+    const dnnl::reorder::primitive_desc description(session.engine, sourceMemory.get_desc(),
+                                                    session.engine, targetMemory.get_desc(),
+                                                    stochasticDestination());
+    std::unordered_map<int, dnnl::memory> arguments{{DNNL_ARG_FROM, sourceMemory},
+                                                    {DNNL_ARG_TO, targetMemory}};
+    const DeviceBuffer seedBuffer = deviceBuffer(session, sizeof(seed));
+    if (auto failure = addRoundingSeed(session, seed, seedBuffer, arguments)) {
+        return failure;
+    }
+    dnnl::reorder(description).execute(session.stream, arguments);
+    session.stream.wait();
+    return std::nullopt;
+}
+
+// The product of the `rows` by `columns` matrix at `source` and the identity matrix, so that each
+// element of the product is one element of the source converted as `attributes` say.
+std::optional<Failure> identityMatmul(Session& session, const Conversion& conversion,
+                                      dnnl::memory::dim rows, dnnl::memory::dim columns,
+                                      const dnnl::primitive_attr& attributes,
+                                      std::optional<std::int32_t> seed, void* source,
+                                      void* target) {
+    const auto side = static_cast<std::size_t>(columns);
+    std::vector<float> identity(side * side, 0.0F);
+    for (std::size_t i = 0; i < side; ++i) {
+        identity[i * side + i] = 1.0F;
+    }
+    const DeviceBuffer weights = deviceBuffer(session, identity.size() * sizeof(float));
+    if (!weights) {
+        return Failure{"cannot allocate device memory"};
+    }
+    session.queue.memcpy(weights.get(), identity.data(), identity.size() * sizeof(float))
+        .wait_and_throw();
+
+    dnnl::memory sourceMemory =
+        memoryOf(session, {rows, columns}, conversion.source.dataType, source);
+    dnnl::memory weightsMemory =
+        memoryOf(session, {columns, columns}, DataType::f32, weights.get());
+    dnnl::memory targetMemory =
+        memoryOf(session, {rows, columns}, conversion.target.dataType, target);
+    const dnnl::matmul::primitive_desc description(session.engine, sourceMemory.get_desc(),
+                                                   weightsMemory.get_desc(),
+                                                   targetMemory.get_desc(), attributes);
+    std::unordered_map<int, dnnl::memory> arguments{{DNNL_ARG_SRC, sourceMemory},
+                                                    {DNNL_ARG_WEIGHTS, weightsMemory},
+                                                    {DNNL_ARG_DST, targetMemory}};
+    std::optional<DeviceBuffer> seedBuffer;
+    if (seed) {
+        seedBuffer.emplace(deviceBuffer(session, sizeof(*seed)));
+        if (auto failure = addRoundingSeed(session, *seed, *seedBuffer, arguments)) {
+            return failure;
+        }
+    }
+    dnnl::matmul(description).execute(session.stream, arguments);
+    session.stream.wait();
+    return std::nullopt;
 }
 
 std::optional<Failure> graphTypeCast(Session& session, const Conversion& conversion,
@@ -445,7 +599,8 @@ std::optional<Failure> graphTypeCast(Session& session, const Conversion& convers
     return std::nullopt;
 }
 
-Result<Tensor> runConversion(Session& session, const Conversion& conversion, const Tensor& input) {
+Result<Tensor> runConversion(Session& session, const Conversion& conversion, const Step& step) {
+    const Tensor& input = step.input;
     const std::size_t count = input.count();
     std::vector<std::byte> result(count * conversion.target.bytes);
     // There is nothing to allocate or to run for an empty tensor.
@@ -458,16 +613,38 @@ Result<Tensor> runConversion(Session& session, const Conversion& conversion, con
         session.queue.memcpy(source.get(), input.bytes.data(), input.bytes.size())
             .wait_and_throw();
         const auto size = static_cast<dnnl::memory::dim>(count);
+        // A matrix is not empty here, so both of its sizes are at most `count`.
+        const auto columns = [&input] {
+            return static_cast<dnnl::memory::dim>(std::stoull(input.shape[1]));
+        };
+        std::optional<Failure> failure;
         switch (conversion.method) {
             case Method::Reorder:
                 reorder(session, conversion, size, source.get(), target.get());
                 break;
             case Method::GraphTypeCast:
-                if (auto failure =
-                        graphTypeCast(session, conversion, size, source.get(), target.get())) {
-                    return std::move(*failure);
-                }
+                failure = graphTypeCast(session, conversion, size, source.get(), target.get());
                 break;
+            case Method::StochasticReorder:
+                failure = stochasticReorder(session, conversion, size, step.roundingSeed,
+                                            source.get(), target.get());
+                break;
+            case Method::StochasticMatmul:
+                failure = identityMatmul(session, conversion, size / columns(), columns(),
+                                         stochasticDestination(), step.roundingSeed, source.get(),
+                                         target.get());
+                break;
+            case Method::FpmathMatmul: {
+                // The mode is set even when it is the default.
+                dnnl::primitive_attr attributes;
+                attributes.set_fpmath_mode(conversion.fpmathMode);
+                failure = identityMatmul(session, conversion, size / columns(), columns(),
+                                         attributes, std::nullopt, source.get(), target.get());
+                break;
+            }
+        }
+        if (failure) {
+            return std::move(*failure);
         }
         session.queue.memcpy(result.data(), target.get(), result.size()).wait_and_throw();
     }
@@ -704,7 +881,7 @@ std::optional<Failure> writeResults(const fs::path& path, Session& session, cons
                            ") failed: " + reason};
         };
         try {
-            const auto result = runConversion(session, conversion, plan.steps[i].input);
+            const auto result = runConversion(session, conversion, plan.steps[i]);
             if (const Failure* failure = std::get_if<Failure>(&result)) {
                 return failed(failure->reason);
             }
@@ -724,21 +901,24 @@ std::optional<Failure> writeResults(const fs::path& path, Session& session, cons
 
 // ---- Run ------------------------------------------------------------------------------------
 
-using Planner = Result<Plan> (*)(std::string_view text);
+// `seed` is the decimal text of `--seed`.
+using Planner = Result<Plan> (*)(std::string_view text, std::string_view seed);
 
 struct Operation {
     std::wstring_view name;
     Planner plan;
 };
 
-constexpr std::array<Operation, 1> Operations{{{L"convert", planConversion}}};
+constexpr std::array<Operation, 3> Operations{{{L"convert", planConversion},
+                                               {L"convert-stochastic", planStochastic},
+                                               {L"fpmath", planFpmath}}};
 
-Result<Plan> readPlan(const fs::path& path, Planner plan) {
+Result<Plan> readPlan(const fs::path& path, Planner plan, std::string_view seed) {
     const auto text = readFile(path);
     if (const Failure* failure = std::get_if<Failure>(&text)) {
         return *failure;
     }
-    return plan(std::get<std::string>(text));
+    return plan(std::get<std::string>(text), seed);
 }
 
 std::optional<Failure> run(const Invocation& call) {
@@ -747,7 +927,8 @@ std::optional<Failure> run(const Invocation& call) {
             return entry.name == call.operation;
         });
     if (operation == Operations.end()) {
-        return Failure{"unknown operation; only convert is supported"};
+        return Failure{"unknown operation; only convert, convert-stochastic and fpmath are "
+                       "supported"};
     }
     const auto seed = canonicalDecimal(call.seed);
     const auto count = canonicalDecimal(call.count);
@@ -756,7 +937,7 @@ std::optional<Failure> run(const Invocation& call) {
         return Failure{"--seed, --count and --max-size take non-negative decimal numbers"};
     }
 
-    const auto read = readPlan(call.input, operation->plan);
+    const auto read = readPlan(call.input, operation->plan, *seed);
     if (const Failure* failure = std::get_if<Failure>(&read)) {
         return *failure;
     }

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_07 oneDNN 확률 반올림과 fpmath 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_07 oneDNN 확률 반올림과 fpmath 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 oneDNN 확률 반올림 8사례와 <code>fpmath</code> 5사례는 판정 입력에서 허용되지 않는 값이 없다. 확률 반올림 <code>matmul</code>은 같은 씨앗에서도 실행마다 일부 원소가 이웃 값 사이에서 달라 불일치(구현 결함)로 적는다. 여러 경로에 걸친 기준은 oneDNN <code>convert-stochastic</code>·<code>fpmath</code> 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 9</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 아래 "정해야 할 것" 1건</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_07</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A19</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 확률 반올림 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 36, 16줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 세 출력 모두 <code>cases=16 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A20</td><td>낮추는 모양이 든 입력으로 A770이 낸 <code>fpmath</code> 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>씨앗 37, 32줄, 상한 65,536의 입력에 <code>fpmath-bf16</code>과 <code>fpmath-any</code>의 <code>[2048,32]</code>가 있다. 어댑터 세 번이 종료 0, <code>cases=32 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (oneDNN <code>convert-stochastic</code>·<code>fpmath</code> 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>두 연산의 출력 모양 확인이 종료 0·BOM 없음·판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 경우는 연산마다 11개가 모두 <code>ok</code>다. 줄 씨앗은 <code>--seed</code>와 줄 번호로만 정해진다.</td></tr>
+  <tr><td>R01-A26 (같은 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>oneDNN 실행 기록의 <code>exec</code>가 16줄과 32줄이고 모두 <code>gpu</code>다. 기록의 장치는 <code>Intel(R) Arc(TM) A770 Graphics</code>이며, 소스는 장치가 쓴 버퍼를 그대로 출력한다.</td></tr>
+  <tr><td>R01-A27 (같은 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>없는 사례 이름은 종료 1이다. 소스의 이름 8개와 5개가 계약의 표와 같고, 입력 48줄을 실행 기록과 차례로 맞춰 연산·형식·속성이 어긋난 줄이 0이다.</td></tr>
+  <tr><td>R01-A28 (같은 몫)</td><td>세 번 실행한 출력이 바이트까지 같거나, 다른 것이 보고서에 불일치로 적혀 있다.</td><td class="pass">통과</td><td><code>fpmath</code>는 <code>identical=True</code>다. 확률 반올림은 <code>identical=False</code>이며 다른 8줄, 107원소를 아래에 불일치로 적었다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R16</code>·<code>R01-R17</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>분류 프로그램은 두 요구사항 모두 <code>mismatch=0</code>이다. 실행마다 다른 출력은 구현 결함으로 가리고 근거와 그 한계를 아래에 적었다. 모형 잘못은 없다.</td></tr>
+  <tr><td>R01-A33 (같은 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과가 있다.</td><td class="pass">통과</td><td>여섯 행의 사례와 결과를 아래에 적었다.</td></tr>
+  <tr><td>R01-A35 (같은 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력에서 본 결과가 있다. 확률 반올림은 끝수마다 올라간 비율, <code>fpmath</code>는 설정마다 낮추었는지가 있다.</td><td class="pass">통과</td><td>형식·연산·끝수 152가지의 올라간 건수, 무한대·NaN 입력의 결과, 설정마다의 갈래와 낮춘 모양을 아래에 적었다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>확률 반올림 <code>matmul</code>의 출력이 실행마다 다른 것을 이슈 #30의 결함 후보(지금 6건)에 더하고 스펙 "범위 밖"의 목록을 맞출지. 이슈 수정은 사람이 한다. 더하지 않으면 이 결함은 이 보고서에만 남는다.</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A19</b>·<b>R01-A20</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"와 "검증 방법"을 함수 그대로 돌렸다. 임시 폴더만 세션 임시 폴더로 바꿨다. <code>Test-Match R01-R16</code>과 <code>Test-Match R01-R17</code>은 <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>다.</p>
+  <p>입력 확인: <code>R01-R16</code>은 <code>names=8 expected=8</code>, <code>ties pairs=8 missing=0</code>, <code>violations=0</code>. <code>R01-R17</code>은 <code>names=5 expected=5</code>, <code>ties pairs=8 missing=0</code>, <code>violations=0</code>이고 <code>lowering</code> 줄이 <code>fpmath-bf16=[256,256] [2048,32] [512,128] [128,512]</code>, <code>fpmath-any=[2048,32] [256,256] [512,128]</code>이다. <code>adapters\onednn\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>).</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록, 씨앗</summary>
+  <p><code>Test-Shape</code>(씨앗 11, 4줄, 상한 300)는 두 연산 모두 <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>cases=4 mismatches=0</code>, <code>check exit=0</code>이고 <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code>가 모두 <code>True</code>다. <code>Test-Failures</code>는 두 연산 모두 11경우가 <code>ok</code>, <code>failures=0</code>이다.</p>
+  <p>판정에 쓴 실행의 기록: <code>R01-R16</code>은 <code>roundingMode</code> <code>stochastic</code>, <code>subnormalMode</code> <code>unspecified</code>, 씨앗 36, 16건, 상한 2,000,000. <code>R01-R17</code>은 둘 다 <code>unspecified</code>, 씨앗 37, 32건, 상한 65,536.</p>
+  <p>씨앗(<code>adapters/onednn/adapter.cpp</code>의 <code>roundingSeed</code>, <code>planStochastic</code>): <code>--seed</code>의 아래 32비트에 줄 번호를 더한 값이다. 같은 <code>reorder</code> 줄 둘을 <code>--seed</code> 1과 2로 실행해, 한 실행의 두 줄은 다르고 <code>--seed 1</code>의 2번 줄과 <code>--seed 2</code>의 1번 줄은 같음을 보았다.</p>
+  <p><code>convert</code>가 그대로인지: <code>Test-Shape R01-R11</code>은 <code>check exit=0</code>과 기록 <code>True</code>, <code>Test-Failures R01-R11</code>은 <code>failures=0</code>이다. 판정 입력(씨앗 31, 128줄)의 출력 81,590,044바이트가 <code>T01_06</code> 때의 소스로 빌드한 어댑터의 출력과 같다.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b>·<b>R01-A27</b> 장치, 사례와 연산의 대응</summary>
+  <p><code>ONEDNN_VERBOSE=1</code>로 판정 입력을 다시 실행했다. <code>R01-R16</code>은 <code>exec=16 notGpu=0</code>, <code>R01-R17</code>은 <code>exec=32 notGpu=0</code>이고 두 실행 기록의 장치·드라이버가 <code>True</code>다.</p>
+  <p>줄마다 차례가 같다. 확률 반올림의 <code>exec</code> 줄은 모두 <code>attr-rounding-mode:dst:stochastic</code>이고 연산이 사례의 <code>reorder</code>(<code>jit:ir</code>)·<code>matmul</code>(<code>jit:gemm:any</code>)과 같다. <code>fpmath</code>의 줄은 모두 원본·가중치·결과가 <code>f32</code>인 <code>matmul</code>이고 <code>attr-fpmath</code>가 사례의 설정과 같으며 <code>fpmath-strict</code>에는 <code>attr-fpmath</code>가 없다.</p>
+  <p>소스의 <code>stochasticTable</code>은 <code>f16</code>, <code>bf16</code>, <code>e5m2</code>, <code>e4m3</code>마다 <code>-reorder</code>와 <code>-matmul</code>의 8개, <code>fpmathTable</code>은 <code>strict</code>, <code>bf16</code>, <code>f16</code>, <code>tf32</code>, <code>any</code>의 5개다. <code>C01-E3</code>의 두 표와 같다.</p>
+</details>
+<details open>
+  <summary><b>R01-A28</b>·<b>R01-A31</b> 실행마다 다른 확률 반올림 출력(불일치, 구현 결함)</summary>
+  <p>판정 입력을 세 번 실행한 출력이 <code>matmul</code> 8줄 모두에서 달랐고 <code>reorder</code> 8줄은 같았다. 다른 원소의 값은 모두 입력의 이웃 두 값이며 세 출력 모두 판정 프로그램을 통과한다. 원소 수는 실행할 때마다 달라질 수 있다.</p>
+  <table>
+    <tr><th>줄</th><th>사례</th><th>모양</th><th>다른 원소</th><th>보기(원소 색인, 입력, 세 번의 결과)</th></tr>
+    <tr><td>1</td><td><code>f32-f16-matmul</code></td><td><code>[3200,512]</code></td><td>7</td><td>1133994, <code>b891bfff</code>, <code>848e</code>/<code>848d</code>/<code>848e</code></td></tr>
+    <tr><td>3</td><td><code>f32-e4m3-matmul</code></td><td><code>[3200,512]</code></td><td>7</td><td>404340, <code>41cf5fff</code>, <code>5c</code>/<code>5d</code>/<code>5c</code></td></tr>
+    <tr><td>5</td><td><code>f32-e5m2-matmul</code></td><td><code>[12800,128]</code></td><td>2</td><td>1224948, <code>c75f5fff</code>, <code>fa</code>/<code>fa</code>/<code>fb</code></td></tr>
+    <tr><td>7</td><td><code>f32-bf16-matmul</code></td><td><code>[51200,32]</code></td><td>1</td><td>1024778, <code>a6cbffff</code>, <code>a6cb</code>/<code>a6cc</code>/<code>a6cc</code></td></tr>
+    <tr><td>9</td><td><code>f32-f16-matmul</code></td><td><code>[3200,512]</code></td><td>17</td><td>347193, <code>38821fff</code>, <code>0411</code>/<code>0410</code>/<code>0410</code></td></tr>
+    <tr><td>11</td><td><code>f32-e4m3-matmul</code></td><td><code>[12800,128]</code></td><td>5</td><td>1167724, <code>be0f1000</code>, <code>a1</code>/<code>a1</code>/<code>a0</code></td></tr>
+    <tr><td>13</td><td><code>f32-e5m2-matmul</code></td><td><code>[3200,512]</code></td><td>67</td><td>357867, <code>3a3f0fff</code>, <code>12</code>/<code>11</code>/<code>11</code></td></tr>
+    <tr><td>15</td><td><code>f32-bf16-matmul</code></td><td><code>[51200,32]</code></td><td>1</td><td>1005386, <code>a3a3ffff</code>, <code>a3a4</code>/<code>a3a4</code>/<code>a3a3</code></td></tr>
+  </table>
+  <p><strong>재현 입력:</strong> <code>f32-f16-matmul 32[512,512]:</code> 뒤에 <code>397a1fff</code>를 262,144번 적은 한 줄. <code>onednn-adapter convert-stochastic --seed 37 --count 1 --max-size 262144 &lt;입력&gt; &lt;출력&gt;</code>을 여섯 번 실행해 서로 다른 출력 5가지를 보았다. 값은 <code>0bd0</code>과 <code>0bd1</code>뿐이다. 같은 값의 <code>f32-f16-reorder 32[262144]</code>는 여섯 번이 같았다.</p>
+  <p><strong>환경:</strong> Intel Arc A770, 드라이버 32.0.101.9261, oneDNN 3.11.4, DPC++ SYCL runtime 2026.1.0.0, IGC 32.0.101.9261, <code>matmul</code> 구현 <code>jit:gemm:any</code>.</p>
+  <p><strong>따로 만든 진단 프로그램</strong>(어댑터 코드를 쓰지 않고 <code>matmul</code> 하나를 만들어 같은 프로세스, 같은 버퍼, 같은 씨앗으로 되풀이 실행. 저장소에는 두지 않았다):</p>
+  <table>
+    <tr><th>조건(따로 적지 않으면 <code>[512,512]</code>, <code>f32</code>→<code>f16</code>)</th><th>첫 실행과 다른 실행</th></tr>
+    <tr><td><code>397a1fff</code>, 기본 설정</td><td>12번 가운데 6번, 원소 4개까지</td></tr>
+    <tr><td><code>397a1fff</code>, <code>deterministic</code> 속성 켬</td><td>12번 가운데 11번, 원소 6개까지</td></tr>
+    <tr><td>끝수 63/64, 씨앗 버퍼를 실행마다 다시 쓰고 실행 뒤 값이 그대로인지 확인, 기본 설정과 <code>deterministic</code></td><td>각 20번 가운데 19번, 원소 306개까지</td></tr>
+    <tr><td>확률 반올림을 끄고 환경의 반올림</td><td>8번 모두 같음</td></tr>
+    <tr><td>끝수 63/64, <code>e5m2</code>, <code>e4m3</code></td><td>8번 가운데 7번. <code>bf16</code>은 이 끝수에서 한 번도 올라가지 않아 가를 수 없음</td></tr>
+    <tr><td>끝수 63/64, <code>f16</code>, 다른 모양</td><td><code>[1024,256]</code>은 다름. <code>[2048,32]</code>, <code>[32,32]</code>, <code>[64,512]</code>, <code>[128,128]</code>, <code>[256,256]</code>은 8번 모두 같음</td></tr>
+  </table>
+  <p>어댑터로 끝수 63/64의 <code>reorder</code>를 네 형식마다 8번 실행한 출력은 모두 같았다.</p>
+  <p><strong>원인: 구현 결함</strong>(oneDNN 3.11.4의 A770 확률 반올림 <code>matmul</code>). 근거는 다음과 같다.</p>
+  <ul>
+    <li>oneDNN v3.11.4 <code>doc/programming_model/attributes_rounding_mode.md</code>의 "Rounding Mode" 절(<code>https://uxlfoundation.github.io/oneDNN/dev_guide_attributes_rounding_mode.html</code>, 2026-12-25에 읽음)은 확률 반올림의 편향을 "generated in a deterministic way"라고 적고, 씨앗은 실행 인자 <code>DNNL_ARG_ATTR_ROUNDING_SEED</code>로 준다. 단위행렬과의 곱은 반올림 전에 정확하고 확률 반올림을 끄면 출력이 같으므로, 달라진 것은 편향이다.</li>
+    <li>같은 판의 <code>attributes_deterministic.md</code>는 <code>deterministic</code> 속성을 켜면 결정적으로 실행하는 구현을 고른다고 적는다. 켜도 출력이 달랐다.</li>
+  </ul>
+  <p><strong>근거의 한계:</strong> 판정한 어댑터는 <code>deterministic</code>의 기본값(끔)을 쓴다. 같은 문서는 기본값에서 일부 구현이 실행마다 다른 출력을 낼 수 있다고 적으므로, 기본 설정의 차이만 보면 "규격이 정하지 않음"으로 읽을 수 있다. 구현 결함으로 가른 것은 씨앗에서 결정적으로 만든다는 문장과, 속성을 켠 진단 프로그램의 결과에 기댄다. 편향이 원소에 어떻게 붙는지(원인의 코드 위치)는 확인하지 않았다.</p>
+  <p>모형 잘못이 아니다(다른 값이 모두 허용하는 이웃 값이고, 실행마다 같음은 모형의 관계에 없다). 어댑터의 잘못이 아니다(어댑터 코드 없이 재현되고 씨앗은 같은 값이다). <code>C01-E5</code>는 규칙에 어긋나는 값의 목록이라 이 입력을 더하지 않는다.</p>
+  <p>판정 입력의 분류 프로그램 결과는 두 요구사항 모두 <code>mismatchedLines=0 mismatch=0 undecided=0 hidden=0</code>이다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 oneDNN 몫</summary>
+  <table>
+    <tr><th>행</th><th>판정한 사례</th><th>결과</th></tr>
+    <tr><td><code>dnnl_rounding_mode_stochastic</code></td><td><code>f32</code>→<code>f16</code>·<code>bf16</code>·<code>e5m2</code>·<code>e4m3</code>의 <code>reorder</code>·<code>matmul</code> 8사례, 16줄</td><td>허용되지 않는 값 0. <code>matmul</code>은 실행마다 다름(위의 구현 결함)</td></tr>
+    <tr><td><code>dnnl_fpmath_mode_strict</code></td><td><code>fpmath-strict</code> 8줄, 524,288원소</td><td>불일치 0, 낮추지 않음</td></tr>
+    <tr><td><code>dnnl_fpmath_mode_bf16</code></td><td><code>fpmath-bf16</code> 8줄, 524,288원소</td><td>불일치 0, <code>[2048,32]</code>에서 <code>bf16</code>으로 낮춤</td></tr>
+    <tr><td><code>dnnl_fpmath_mode_f16</code></td><td><code>fpmath-f16</code> 8줄, 524,288원소</td><td>불일치 0, 낮추지 않음</td></tr>
+    <tr><td><code>dnnl_fpmath_mode_any</code></td><td><code>fpmath-any</code> 4줄, 262,144원소</td><td>불일치 0, <code>[2048,32]</code>에서 <code>bf16</code>으로 낮춤</td></tr>
+    <tr><td><code>dnnl_fpmath_mode_tf32</code></td><td><code>fpmath-tf32</code> 4줄, 262,144원소</td><td>불일치 0, 낮추지 않음</td></tr>
+  </table>
+</details>
+<details open>
+  <summary><b>R01-A35</b> 확률 반올림의 올라간 비율</summary>
+  <p>측정 입력(<code>--seed 1</code>, 152줄, 줄마다 65,536개, <code>matmul</code>은 <code>[2048,32]</code>)의 올라간 건수다. 나머지는 모두 내려갔다. 판정은 <code>cases=152 mismatches=0</code>, 종료 0이고 두 번 실행한 출력이 같았다. 끝수는 결과 형식의 마지막 자리 한 칸에 대한 비율이다.</p>
+  <table>
+    <tr><th>끝수</th><th><code>f16</code> reorder</th><th><code>f16</code> matmul</th><th><code>bf16</code> reorder</th><th><code>bf16</code> matmul</th><th><code>e5m2</code> reorder</th><th><code>e5m2</code> matmul</th><th><code>e4m3</code> reorder</th><th><code>e4m3</code> matmul</th></tr>
+    <tr><td>1/16~15/16(15가지)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>31/32</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>32,768 (50.0%)</td><td>30,720 (46.9%)</td></tr>
+    <tr><td>63/64</td><td>32,768 (50.0%)</td><td>35,840 (54.7%)</td><td>0</td><td>0</td><td>24,576 (37.5%)</td><td>30,720 (46.9%)</td><td>53,248 (81.3%)</td><td>51,200 (78.1%)</td></tr>
+    <tr><td>127/128</td><td>53,248 (81.3%)</td><td>59,392 (90.6%)</td><td>0</td><td>0</td><td>57,344 (87.5%)</td><td>57,344 (87.5%)</td><td>61,440 (93.8%)</td><td>54,272 (82.8%)</td></tr>
+    <tr><td>511/512</td><td>65,536 (100%)</td><td>60,416 (92.2%)</td><td>28,672 (43.8%)</td><td>31,744 (48.4%)</td><td>65,536 (100%)</td><td>61,440 (93.8%)</td><td>65,536 (100%)</td><td>58,368 (89.1%)</td></tr>
+  </table>
+  <p>올라간 비율은 끝수와 같지 않다. 통과 조건이 아니며(<code>D01_07</code>) 이슈 #30의 결함 후보에 이미 있다.</p>
+</details>
+<details>
+  <summary><b>R01-A35</b> 확률 반올림의 무한대·NaN 입력과 갈래</summary>
+  <p>무한대와 NaN은 <code>reorder</code> 사례에만 있다(<code>matmul</code>은 유한한 원소만 받는다). 판정 입력의 첫 실행에서 본 결과다. NaN은 부호와 상관없이 음의 가장 큰 유한값이 되었다.</p>
+  <table>
+    <tr><th>결과 형식</th><th>+무한대</th><th>-무한대</th><th>양의 NaN</th><th>음의 NaN</th></tr>
+    <tr><td><code>f16</code></td><td><code>7bff</code> (2)</td><td><code>fbff</code> (2)</td><td><code>fbff</code> (6,408)</td><td><code>fbff</code> (6,375)</td></tr>
+    <tr><td><code>bf16</code></td><td><code>7f7f</code> (2)</td><td><code>ff7f</code> (2)</td><td><code>ff7f</code> (1,777)</td><td><code>ff7f</code> (1,773)</td></tr>
+    <tr><td><code>e5m2</code></td><td><code>7b</code> (2)</td><td><code>fb</code> (2)</td><td><code>fb</code> (1,791)</td><td><code>fb</code> (1,803)</td></tr>
+    <tr><td><code>e4m3</code></td><td><code>7e</code> (2)</td><td><code>fe</code> (2)</td><td><code>fe</code> (1,790)</td><td><code>fe</code> (1,808)</td></tr>
+  </table>
+  <p>결과를 둘 이상 받는 원소의 갈래(<code>observe-conversion R01-R16 … case</code>, 첫 실행). "무한대·NaN"은 위 표의 원소다. <code>matmul</code>의 건수는 실행마다 조금 달라질 수 있다.</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>둘 이상</th><th>내려감(<code>down</code>)</th><th>올라감(<code>away</code>)</th><th><code>zero</code></th><th>무한대·NaN</th></tr>
+    <tr><td><code>f32-f16-reorder</code></td><td>3,276,820</td><td>3,184,654</td><td>2,292,301</td><td>92,412</td><td>787,154</td><td>12,787</td></tr>
+    <tr><td><code>f32-f16-matmul</code></td><td>3,276,800</td><td>3,184,635</td><td>2,305,452</td><td>91,936</td><td>787,247</td><td>0</td></tr>
+    <tr><td><code>f32-bf16-reorder</code></td><td>917,520</td><td>787,465</td><td>649,993</td><td>130,336</td><td>3,582</td><td>3,554</td></tr>
+    <tr><td><code>f32-bf16-matmul</code></td><td>3,276,800</td><td>3,146,234</td><td>3,002,686</td><td>130,829</td><td>12,719</td><td>0</td></tr>
+    <tr><td><code>f32-e5m2-reorder</code></td><td>917,524</td><td>917,040</td><td>705,732</td><td>1,538</td><td>206,172</td><td>3,598</td></tr>
+    <tr><td><code>f32-e5m2-matmul</code></td><td>3,276,800</td><td>3,276,316</td><td>2,536,403</td><td>3,972</td><td>735,941</td><td>0</td></tr>
+    <tr><td><code>f32-e4m3-reorder</code></td><td>917,524</td><td>917,044</td><td>689,533</td><td>1,528</td><td>222,381</td><td>3,602</td></tr>
+    <tr><td><code>f32-e4m3-matmul</code></td><td>3,276,800</td><td>3,276,320</td><td>2,478,021</td><td>4,668</td><td>793,631</td><td>0</td></tr>
+  </table>
+</details>
+<details open>
+  <summary><b>R01-A35</b> <code>fpmath</code>의 설정마다 낮춤</summary>
+  <p>판정 입력의 첫 실행에서 본 것이다. <code>other:</code> 갈래는 어느 설정에도 없다. <code>zero</code>는 -0 입력이 +0이 된 것이다.</p>
+  <table>
+    <tr><th>설정</th><th>갈래와 건수</th><th>낮춘 모양</th><th>낮추지 않은 모양</th></tr>
+    <tr><td><code>strict</code></td><td><code>same</code> 8, <code>zero</code> 8</td><td>없음</td><td><code>[128,512]</code>, <code>[256,256]</code>, <code>[512,128]</code>, <code>[2048,32]</code></td></tr>
+    <tr><td><code>bf16</code></td><td><code>same</code> 376,792, <code>narrowed-bf16</code> 103,740, <code>narrowed-bf16+tf32</code> 21,854, <code>zero</code> 8</td><td><code>[2048,32]</code> 2줄, <code>bf16</code>(가까운 짝수), 줄마다 62,797원소</td><td><code>[128,512]</code>, <code>[256,256]</code>, <code>[512,128]</code></td></tr>
+    <tr><td><code>f16</code></td><td><code>same</code> 393,186, <code>zero</code> 8</td><td>없음</td><td><code>[128,512]</code>, <code>[256,256]</code>, <code>[512,128]</code>, <code>[2048,32]</code></td></tr>
+    <tr><td><code>tf32</code></td><td><code>same</code> 196,592, <code>zero</code> 4</td><td>없음</td><td><code>[128,512]</code>, <code>[256,256]</code></td></tr>
+    <tr><td><code>any</code></td><td><code>same</code> 188,395, <code>narrowed-bf16</code> 51,870, <code>narrowed-f16+bf16+tf32</code> 10,927, <code>zero</code> 5</td><td><code>[2048,32]</code> 1줄, <code>bf16</code>(가까운 짝수), 62,797원소</td><td><code>[256,256]</code>, <code>[512,128]</code></td></tr>
+  </table>
+  <p>낮춘 갈래는 모두 <code>bf16</code>이 든 것이고 <code>bf16</code>이 없는 낮춤 갈래는 없다. <code>f16</code>과 <code>tf32</code>는 이 입력(크기가 <code>2^-14</code> 이상 <code>2^15</code> 미만인 값)에서 같은 값이 되어 갈라지지 않는다. <code>f16</code>, <code>tf32</code> 설정에서는 낮춘 것이 없다.</p>
+  <p>보충 확인(판정 입력이 아니다): 같은 값을 <code>[32,32]</code>, <code>[512,512]</code>, <code>[2048,32]</code>에 담아 다섯 설정을 모두 실행했다. <code>bf16</code>과 <code>any</code>는 세 모양 모두 <code>bf16</code>(가까운 짝수)으로 낮췄고 <code>strict</code>, <code>f16</code>, <code>tf32</code>는 -0 말고 바뀐 원소가 없었다. 판정은 <code>cases=15 mismatches=0</code>이다.</p>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>줄 씨앗은 <code>--seed</code>+줄 번호다(<code>C01-I1</code>의 "<code>--seed</code>와 줄 번호로만"에 맞다. 이웃한 <code>--seed</code>의 실행은 줄 씨앗이 겹친다). 행렬을 곱하는 사례에 2차원이 아닌 텐서가 오면 "does not hold a matrix"로 종료 1이고 출력 파일을 만들지 않는다(<code>C01-E4</code>, <code>C00-I4</code>). 원소가 없는 텐서는 장치에서 실행하지 않고 빈 텐서를 내며 판정 프로그램이 <code>mismatches=0</code>으로 읽는다. 단위행렬은 호스트에서 만들어 장치에 복사한다(출력 값을 호스트가 계산하지 않는다). 다른 연산의 사례 이름이 든 입력은 종료 1이다. 어느 것도 확인받은 문서와 어긋나지 않는다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td><code>Invoke-Judgement R01-R16</code>(입력 생성, 어댑터 세 번, 판정, 분류, 관찰)</td><td>19분 35초</td><td>입력 153,093,176바이트, 출력 59,769,260바이트, 종료 0</td></tr>
+  <tr><td><code>Invoke-Judgement R01-R17</code>(같은 순서)</td><td>2분 43초</td><td>입력 16,778,020바이트, 출력 16,777,632바이트, 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>확률 반올림 <code>matmul</code>의 출력이 실행마다 다른 까닭(구현 안의 위치)과, 다른 드라이버나 oneDNN 판에서의 동작.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), oneDNN 3.11.4, Intel oneAPI DPC++ 2026.1.1, Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>판정의 입력·출력 파일, 확인에 쓴 스크립트, 진단 프로그램은 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>와 <code>adapters/onednn/build/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
