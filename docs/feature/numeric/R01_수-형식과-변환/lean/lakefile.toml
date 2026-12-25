@@ -1,5 +1,5 @@
 name = "numericFormats"
-defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17", "test-format-read", "test-integer-read"]
+defaultTargets = ["Numeric", "Theorems", "Conformance", "oracle-R01-R10", "oracle-R01-R11", "oracle-R01-R12", "oracle-R01-R13", "oracle-R01-R14", "oracle-R01-R15", "oracle-R01-R16", "oracle-R01-R17", "test-format-read", "test-integer-read", "test-case-table", "test-allowed-results", "diagnose-R01-R10", "diagnose-R01-R11", "diagnose-R01-R12", "diagnose-R01-R13", "diagnose-R01-R14", "diagnose-R01-R15", "diagnose-R01-R16", "diagnose-R01-R17", "observe-conversion"]
 
 [[require]]
 name = "arcModel"
@@ -21,6 +21,10 @@ globs = ["Theorems.+"]
 [[lean_lib]]
 name = "Conformance"
 roots = ["Conformance.Oracle", "Conformance.Link"]
+
+[[lean_lib]]
+name = "Tests"
+roots = ["Tests.ExpectedCases"]
 
 [[lean_exe]]
 name = "oracle-R01-R10"
@@ -61,3 +65,47 @@ root = "Tests.FormatRead"
 [[lean_exe]]
 name = "test-integer-read"
 root = "Tests.IntegerRead"
+
+[[lean_exe]]
+name = "test-case-table"
+root = "Tests.CaseTable"
+
+[[lean_exe]]
+name = "test-allowed-results"
+root = "Tests.AllowedResults"
+
+[[lean_exe]]
+name = "diagnose-R01-R10"
+root = "Diagnose.R01R10"
+
+[[lean_exe]]
+name = "diagnose-R01-R11"
+root = "Diagnose.R01R11"
+
+[[lean_exe]]
+name = "diagnose-R01-R12"
+root = "Diagnose.R01R12"
+
+[[lean_exe]]
+name = "diagnose-R01-R13"
+root = "Diagnose.R01R13"
+
+[[lean_exe]]
+name = "diagnose-R01-R14"
+root = "Diagnose.R01R14"
+
+[[lean_exe]]
+name = "diagnose-R01-R15"
+root = "Diagnose.R01R15"
+
+[[lean_exe]]
+name = "diagnose-R01-R16"
+root = "Diagnose.R01R16"
+
+[[lean_exe]]
+name = "diagnose-R01-R17"
+root = "Diagnose.R01R17"
+
+[[lean_exe]]
+name = "observe-conversion"
+root = "Observe.Main"

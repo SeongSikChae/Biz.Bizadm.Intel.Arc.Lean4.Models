@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_03 허용 결과와 판정·분류·관찰 프로그램</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>V01_03 허용 결과와 판정·분류·관찰 프로그램</h1>
+
+<div class="summary">
+  <p><strong>수용 기준 세 개가 모두 통과했다. 사례마다의 허용 결과와 사례 표가 계약과 같고, 판정 정리 여덟 개가 허용한 공리만으로 증명되어 연결 검사를 통과한다.</strong></p>
+  <p class="counts"><span class="pass">통과 3</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 아래 "정해야 할 것" 1건(수용 기준 밖, <code>T01_07</code> 전에 정한다)</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_03</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A10</td><td>규칙마다 허용해야 하는 결과를 모두 받고, 허용하지 않아야 하는 결과를 받지 않는다.</td><td class="pass">통과</td><td>벡터 파일 208줄이 태스크의 목록과 같다. <code>test-allowed-results</code>가 <code>checked=510 failures=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A11</td><td>경로마다의 사례 이름, 형식, 규칙, 모양, 결함 입력이 계약의 표와 같다.</td><td class="pass">통과</td><td>시험의 기대 표를 <code>C01-E3</code>·<code>C01-E5</code>와 행마다 견주어 같았다. <code>test-case-table</code>이 여덟 경로 <code>cases=767 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A12</td><td><code>R01-R10</code>~<code>R01-R17</code>의 정리가 허용한 공리만으로 증명되어 있고 연결 검사를 통과한다.</td><td class="pass">통과</td><td>여덟 모두 정리 문장이 승인본과 같고, 빌드의 경고·오류가 0건이며, 정리와 <code>main</code>의 공리가 허용한 셋뿐이다. <code>link ok</code> 두 줄, 종료 0, 도구 복사본이 원본과 같다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>관찰 프로그램은 <code>narrowed-&lt;형식&gt;</code>을 좁힌 형식으로 <b>가까운 짝수</b> 반올림한 값에만 붙인다. 같은 규칙이 받는 다른 이웃 값은 <code>other:</code>로 센다(<code>fpmath-bf16</code>에서 <code>3f801001</code>이 <code>3f810000</code>으로, <code>fpmath-f16</code>에서 <code>3f800000</code>으로 나온 경우). <code>T01_07</code>의 <code>R01-A35</code>는 <code>narrowed-…</code> 갈래의 유무로 낮추었는지를 읽으므로, 장치가 다른 방향으로 낮추면 "낮춘 것이 없음"으로 잘못 적힐 수 있다. <code>T01_07</code> 전에, 이웃 두 값 모두에 <code>narrowed-</code>를 붙이게 고칠지, 그대로 두고 <code>other:</code>의 값까지 읽을지 정한다.</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A10</b> 허용 결과 벡터</summary>
+  <p>태스크 문서의 목록과 <code>Tests/AllowedResults.txt</code>를 차례까지 견주어 다른 줄이 없었다. 태스크 문서는 확인 스냅숏과 상태 줄만 다르다. 시험이 어긋남을 실제로 잡는지 보려고 일부러 틀린 벡터 한 줄을 주었더니 <code>failures=2</code>, 종료 1이었다.</p>
+</details>
+<details>
+  <summary><b>R01-A11</b> 사례 표</summary>
+  <p><code>Tests/ExpectedCases.lean</code>은 <code>Numeric.Relation</code>만 가져다 쓰고 <code>Numeric/Cases.lean</code>의 함수를 부르지 않는다. 경로별 건수는 <code>R01-R10</code>부터 차례로 181, 61, 90, 220, 22, 180, 8, 5다.</p>
+  <p><code>C01-E3</code>이 반올림을 적지 않은 행(정수끼리, 논리값, <code>s64-s64</code>)은 반올림을 견주지 않는다. 이는 <code>C01-E3</code>의 "어느 값이어도 결과가 같다"와 맞는다.</p>
+</details>
+<details>
+  <summary><b>R01-A12</b> 정리와 연결 검사</summary>
+  <p>요구사항마다 문장 비교, <code>lake build Theorems.R01R&lt;n&gt;</code>, <code>#print axioms</code>, 판정 프로그램 빌드, <code>lake env lean Check\R01R&lt;n&gt;.lean</code>, <code>main</code>의 공리 검사, 복사본 해시 비교를 돌렸다. 출력 판정은 <code>R01-A13</code>~<code>R01-A20</code>의 몫이라 하지 않았다.</p>
+</details>
+<details>
+  <summary>수용 기준 밖: 분류 프로그램(태스크 단계 3의 확인)</summary>
+  <p><code>diagnose-R01-R10</code>에 태스크의 입력과 출력을 주었더니 맞는 출력은 종료 0, 한 비트 다른 출력은 <code>mismatch</code> 한 줄과 종료 1, 폭이 다른 출력은 줄 전체 <code>mismatch</code>와 종료 1, 두 줄 출력은 줄 수를 적고 종료 1, 빈 입력은 종료 2였다. 같은 입력의 판정 프로그램 종료 코드와 일치한다.</p>
+  <p><code>conformance-core</code> 스펙과 공용 패키지의 빌드는 종료 0, 경고·오류 0건이고 <code>diagnose-sample</code>의 동작이 그대로다. <code>Diagnose.lean</code>의 기존 본체는 바뀌지 않았다. <code>C00-I1</code>의 "바뀔 것" 줄은 본문에 합쳤다.</p>
+</details>
+<details>
+  <summary>수용 기준 밖: 관찰 프로그램(태스크 단계 4의 확인)</summary>
+  <p>태스크의 세 입력에서 적힌 값이 모두 나왔다. <code>directions elements=5 nearestEven=5 towardZero=3 towardPositive=4 towardNegative=1</code>, <code>multi=2</code>와 <code>range-end count=1</code>·<code>other:05 count=1</code>, <code>multi=2</code>와 <code>same count=1</code>·<code>narrowed-bf16 count=1</code>.</p>
+  <p><code>down</code>·<code>away</code>는 <code>through</code>가 있으면 그 형식의 이웃을 보고 NaN은 이웃에서 빼며, <code>low-bits</code>는 값 양옆의 두 정수를 본다. 태스크와 <code>C01-E2</code>에 어긋나지 않았다. <code>line</code> 묶음 이름은 <code>&lt;줄 번호&gt;/&lt;사례&gt;/&lt;모양&gt;</code>이다.</p>
+  <p>태스크가 정하지 않은 동작: 빈 입력은 종료 2다. <code>line</code>에서 뒤쪽 줄을 읽지 못하면 앞 묶음은 출력한 채 종료 2이고, <code>case</code>에서는 아무것도 출력하지 않고 종료 2다.</p>
+</details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본). 장치는 쓰지 않았다.</li>
+    <li>남은 빌드 산출물에 기대지 않는지 보려고, 소스만 임시 폴더에 복사해 이 스펙의 기본 대상을 처음부터 빌드했다. 종료 0, 경고·오류 0건이고 시험 네 개의 결과가 같았으며 임시 폴더는 지웠다.</li>
+    <li>저장소에는 git이 추적하지 않는 <code>.lake/</code> 빌드 산출물만 남았다. 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>

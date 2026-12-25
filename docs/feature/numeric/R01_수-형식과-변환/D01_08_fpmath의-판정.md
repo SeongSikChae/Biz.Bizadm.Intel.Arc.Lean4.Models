@@ -41,3 +41,4 @@ oneDNN `fpmath` 설정 다섯을 어떻게 판정할지 정해야 했다. 관련
 ## 코드
 
 - 이 스펙 폴더의 `lean/Numeric/Cases.lean`의 `fpmathCases`
+- 낮춘 것을 세는 곳: 이 스펙 폴더의 `lean/Observe/Main.lean`
