@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V01_06 oneDNN 변환 어댑터와 A770 판정</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; color: #1f2933; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 32px; border-bottom: 1px solid #d9dee4; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d9dee4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; white-space: nowrap; }
+  .pass { color: #0b7a3b; font-weight: 600; white-space: nowrap; }
+  .fail { color: #b42318; font-weight: 600; white-space: nowrap; }
+  .skip { color: #8a6100; font-weight: 600; white-space: nowrap; }
+  .summary { border: 1px solid #d9dee4; border-left: 6px solid #0b7a3b; background: #f7faf8; padding: 12px 16px; margin: 12px 0 20px; }
+  .summary.bad { border-left-color: #b42318; background: #fdf6f5; }
+  .summary.warn { border-left-color: #8a6100; background: #fdfaf2; }
+  .summary p { margin: 4px 0; }
+  .counts span { display: inline-block; margin-right: 16px; }
+  .meta { width: auto; font-size: 13px; color: #52606d; }
+  .meta th, .meta td { border: none; padding: 2px 12px 2px 0; background: none; }
+  details { border: 1px solid #d9dee4; border-radius: 4px; margin: 8px 0; padding: 0 12px; }
+  details[open] { padding-bottom: 8px; }
+  summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+  summary b { margin-right: 8px; }
+  details p, details li { font-size: 14px; }
+  details table { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>V01_06 oneDNN 변환 어댑터와 A770 판정</h1>
+
+<div class="summary">
+  <p><strong>A770의 oneDNN <code>reorder</code>·그래프 <code>TypeCast</code> 61사례는 판정 입력 128줄에서 불일치가 없고 세 번 실행한 출력이 같다. 결함 입력에서는 <code>e5m2</code>가 든 네 사례의 1,040원소가 모두 불일치이며 <code>C01-E5</code>의 관찰과 같다. 여러 경로에 걸친 기준은 oneDNN <code>convert</code> 몫만 통과로 적는다.</strong></p>
+  <p class="counts"><span class="pass">통과 9</span><span class="fail">미달 0</span><span class="skip">미확인 0</span></p>
+  <p>정해야 할 것: 없음</p>
+</div>
+
+<table class="meta">
+  <tr><th>태스크</th><td>T01_06</td></tr>
+  <tr><th>확인한 날짜</th><td>2026-12-25</td></tr>
+  <tr><th>확인한 커밋</th><td>8ba28c2 + 작업 트리</td></tr>
+  <tr><th>차수</th><td>1</td></tr>
+</table>
+
+<h2>판정</h2>
+<table>
+  <tr><th>ID</th><th>기준</th><th>결과</th><th>근거</th></tr>
+  <tr><td>R01-A14</td><td>사례와 시험 값을 모두 채운 입력으로 A770이 낸 출력이 판정 프로그램을 통과한다.</td><td class="pass">통과</td><td>정리와 연결 검사가 통과하고 씨앗 31, 128줄, 상한 2,000,000의 입력에서 <code>gen</code>·<code>test-inputs</code>·어댑터 세 번이 종료 0이다. 판정은 <code>cases=128 mismatches=0</code>, 종료 0이다.</td></tr>
+  <tr><td>R01-A25 (oneDNN <code>convert</code> 몫)</td><td>어댑터의 인자, 출력 파일, 종료 코드, 실행 기록이 계약대로이고 판정 프로그램이 출력을 고치지 않고 읽는다.</td><td class="pass">통과</td><td>출력 모양 확인이 종료 0·BOM 없음·판정 종료 0이고 기록의 판정 줄이 모두 <code>True</code>다. 실패 11경우가 모두 <code>ok</code>, <code>failures=0</code>이다.</td></tr>
+  <tr><td>R01-A26 (oneDNN <code>convert</code> 몫)</td><td>변환을 A770이 실행했고 CPU나 다른 장치가 대신하지 않았다.</td><td class="pass">통과</td><td>oneDNN 실행 기록의 <code>exec</code> 136줄이 모두 <code>gpu</code>이고 그래프가 8줄이다. 기록의 장치는 <code>Intel(R) Arc(TM) A770 Graphics</code>이며, 소스는 장치가 쓴 버퍼를 그대로 출력한다.</td></tr>
+  <tr><td>R01-A27 (oneDNN <code>convert</code> 몫)</td><td>사례마다 쓴 연산과 설정이 계약의 표와 같고, 없는 사례 이름이 든 입력은 실패한다.</td><td class="pass">통과</td><td>없는 사례 이름은 종료 1로 끝났다. 소스의 표 61개 이름이 계약의 표와 같고, 입력 128줄을 실행 기록과 차례로 맞춰 형식·원소 수·연산이 어긋난 줄이 0이다.</td></tr>
+  <tr><td>R01-A28 (oneDNN <code>convert</code> 몫)</td><td>같은 입력을 세 번 실행한 출력이 바이트까지 같다.</td><td class="pass">통과</td><td>판정 입력과 결함 입력의 세 출력이 각각 <code>identical=True</code>다.</td></tr>
+  <tr><td>R01-A30 (<code>R01-R11</code> 몫)</td><td><code>C01-E5</code>의 줄마다 판정한 값이 있고, 불일치면 입력·결과 비트와 환경이 함께 있다.</td><td class="pass">통과</td><td>결함 입력 4줄의 세 실행이 모두 어댑터 종료 0, 판정 종료 1이다. 사례별 건수, 비트, 환경을 아래 "자세히"에 적었다.</td></tr>
+  <tr><td>R01-A31 (<code>R01-R11</code> 몫)</td><td>판정에서 나온 불일치마다 원인과 근거가 있다.</td><td class="pass">통과</td><td>판정 입력은 <code>mismatch=0</code>이다. 결함 입력의 1,040원소는 네 사례 모두 구현 결함으로 가렸고 모형 잘못은 없다.</td></tr>
+  <tr><td>R01-A33 (oneDNN <code>convert</code> 몫)</td><td>이 경로가 판정하는 대조표 행마다 판정 결과나 실행하지 못한 이유가 있다.</td><td class="pass">통과</td><td>열네 행 가운데 열두 행에 판정 결과를, <code>dnnl_f64</code>·<code>dnnl_boolean</code>에 실행하지 못한 이유를 적었다.</td></tr>
+  <tr><td>R01-A35 (oneDNN <code>convert</code> 몫)</td><td>결과를 둘 이상 받거나 아무 값이나 받는 입력이 있는 사례마다 본 결과가 있다.</td><td class="pass">통과</td><td>그런 입력이 있는 47사례의 갈래와 건수를 아래 "자세히"에 적었다. 나머지 14사례는 결과가 하나뿐이다.</td></tr>
+</table>
+
+<h2>정해야 할 것</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+<h2>자세히</h2>
+<details>
+  <summary><b>R01-A14</b> 전체 판정</summary>
+  <p>태스크의 "경로 공통 판정 절차"와 "검증 방법"을 함수 그대로 돌렸다. 임시 폴더만 세션 임시 폴더로 바꿨다. <code>Test-Match R01-R11</code>은 <code>sameStatement=True</code>, 빌드 <code>exit=0 problems=0</code>, 정리와 <code>main</code>의 공리 <code>propext, Classical.choice, Quot.sound</code>, <code>link ok</code> 두 줄과 <code>link exit=0</code>, 복사본 두 파일 <code>same=True</code>다.</p>
+  <p>입력 확인은 <code>names=61 expected=61 missing=0 extra=0</code>, <code>allBits cases=44</code>, <code>ties pairs=6</code>, <code>integerEnds cases=6</code>, <code>integerTies cases=5</code>가 모두 <code>missing=0</code>, <code>violations=0</code>이다. 관찰 프로그램이 센 원소는 21,248,168개다.</p>
+  <p><code>adapters\onednn\build.cmd</code>는 종료 0이다(<code>/W4 /WX</code>). 실행 중 <code>'vswhere.exe' is not recognized</code> 알림이 한 번 나오지만 빌드에는 영향이 없었다. 판정 입력에서 분류 프로그램은 <code>mismatchedLines=0 mismatch=0 undecided=0 hidden=0</code>이다.</p>
+</details>
+<details>
+  <summary><b>R01-A25</b> 호출 모양, 실패, 실행 기록</summary>
+  <p><code>Test-Shape</code>(씨앗 11, 4줄, 상한 300, CRLF 입력)는 <code>adapter exit=0</code>, <code>lines=True bom=False</code>, <code>check exit=0</code>, <code>device</code>·<code>driver</code>·<code>compilers</code>·<code>libraries</code>·<code>settings</code>·<code>input</code>·<code>buildOptions</code> 모두 <code>True</code>다. <code>Test-Failures</code>의 11경우가 모두 <code>ok</code>다(값이 틀린 7경우는 종료 1, 모양이 틀린 4경우는 종료 2).</p>
+  <p>판정에 쓴 실행의 기록: 장치 A770, 드라이버 32.0.101.9261, 라이브러리 oneDNN 3.11.4·DPC++ SYCL runtime 2026.1.0.0·<code>Intel(R) OpenCL Graphics (discrete)</code> OpenCL 3.0, 호스트 컴파일러 Intel oneAPI DPC++/C++ 2026.1.1, 커널 컴파일러 IGC 32.0.101.9261, <code>buildOptions</code> 빈 글, 반올림·비정규수 <code>unspecified</code>, 씨앗 31, 128건, 상한 2,000,000.</p>
+</details>
+<details>
+  <summary><b>R01-A26</b> 장치와 실행 기록</summary>
+  <p><code>ONEDNN_VERBOSE=1</code>로 판정 입력을 다시 실행했다. 출력은 판정에 쓴 첫 실행과 같다. <code>exec=136 notGpu=0 graph=8</code>이다.</p>
+  <p>136줄은 <code>reorder</code> 사례 120줄의 <code>primitive</code> 기록과, 그래프 사례 8줄마다의 기록 둘(oneDNN이 파티션 안에서 부른 <code>reorder</code> primitive 하나와 <code>graph</code> 하나)이다. 내부 <code>reorder</code>도 <code>gpu</code>이므로 이 기준의 판정은 달라지지 않는다. 실행 기록 머리에 나오는 CPU 장치 목록은 oneDNN이 알려 주는 장치 정보이고 <code>exec</code> 줄이 아니다.</p>
+  <p>소스(<code>adapters/onednn/adapter.cpp</code>): <code>findDevice</code>는 OpenCL 백엔드의 GPU 가운데 이름에 <code>A770</code>이 든 것만 고르고 없으면 실패한다. 엔진은 그 장치로만 만들고 CPU 엔진은 만들지 않는다. <code>runConversion</code>은 입력을 장치 메모리에 복사하고 oneDNN을 실행한 뒤 결과 메모리를 그대로 읽어 온다.</p>
+</details>
+<details>
+  <summary><b>R01-A27</b> 사례와 연산의 대응</summary>
+  <p><code>conversionTable</code>은 여덟 형식의 서로 다른 짝 56개(<code>reorder</code>), <code>-graph</code> 4개(그래프 <code>TypeCast</code>), <code>s64-s64</code>(<code>reorder</code>)의 61개이고 속성을 주지 않는다. <code>C01-E3</code>의 oneDNN 첫 표와 같다.</p>
+  <p>입력 128줄과 <code>exec</code> 줄을 차례로 맞췄다. 줄마다 사례 이름의 원본·결과 형식, 원소 수, 연산이 기록과 같다(어긋남 0, 남은 <code>exec</code> 줄 0). <code>reorder</code> 사례의 형식 짝은 서로 다른 형식 56짝과 <code>s64</code>→<code>s64</code>이고, 그래프 <code>cast</code> 짝은 <code>f32</code>→<code>f16</code>, <code>f32</code>→<code>bf16</code>, <code>f16</code>→<code>f32</code>, <code>bf16</code>→<code>f32</code>다.</p>
+</details>
+<details>
+  <summary><b>R01-A30</b> 결함 입력의 판정</summary>
+  <p><code>Invoke-Defects R01-R11 … 3000</code>: <code>lines=4</code>, 세 번 모두 <code>cases=4 mismatches=4</code>(종료 1), <code>mismatch=1040 undecided=0 hidden=0</code>이고 출력은 <code>identical=True</code>다. 네 사례 모두 넣은 원소가 전부 불일치다.</p>
+  <table>
+    <tr><th>사례</th><th>불일치 / 원소</th><th>처음 셋(입력→출력)</th><th>출력의 분포</th></tr>
+    <tr><td><code>f32-e5m2</code></td><td>456 / 456</td><td><code>7fb00000→80</code>, <code>7fb00001→80</code>, <code>7fb07fff→80</code></td><td>양의 NaN 232개는 <code>80</code>(-0), 음의 NaN 224개는 <code>00</code>(0)</td></tr>
+    <tr><td><code>f16-e5m2</code></td><td>512 / 512</td><td><code>7c01→7c</code>, <code>7c02→7c</code>, <code>7c03→7c</code></td><td><code>7c</code> 128개, <code>fc</code> 128개(부호가 같은 무한대), 양의 NaN의 <code>80</code> 128개, 음의 NaN의 <code>00</code> 128개</td></tr>
+    <tr><td><code>bf16-e5m2</code></td><td>64 / 64</td><td><code>7fb0→80</code>, <code>7fb1→80</code>, <code>7fb2→80</code></td><td>양의 NaN 32개는 <code>80</code>, 음의 NaN 32개는 <code>00</code></td></tr>
+    <tr><td><code>e5m2-bf16</code></td><td>8 / 8</td><td><code>7c→4780</code>, <code>7d→47a0</code>, <code>7e→47c0</code></td><td>무한대와 NaN이 65536, 81920, 98304, 114688과 그 음수(<code>4780</code>, <code>47a0</code>, <code>47c0</code>, <code>47e0</code>, <code>c780</code>…<code>c7e0</code>)</td></tr>
+  </table>
+  <p>결함 입력의 관찰 프로그램 결과: <code>f32-e5m2</code> <code>multi=456</code>(<code>zero</code> 456), <code>f16-e5m2</code> <code>multi=512</code>(<code>zero</code> 256, <code>other:7c</code> 128, <code>other:fc</code> 128), <code>bf16-e5m2</code> <code>multi=64</code>(<code>zero</code> 64), <code>e5m2-bf16</code> <code>multi=6</code>(<code>other</code> <code>47a0</code>, <code>47c0</code>, <code>47e0</code>, <code>c7a0</code>, <code>c7c0</code>, <code>c7e0</code> 각 1). 무한대 입력 <code>7c</code>, <code>fc</code>는 결과를 하나만 받으므로 <code>multi</code>에 들지 않는다.</p>
+  <p>환경: 장치 <code>Intel(R) Arc(TM) A770 Graphics</code>, 드라이버 32.0.101.9261, oneDNN 3.11.4, DPC++ SYCL runtime 2026.1.0.0, <code>Intel(R) OpenCL Graphics (discrete)</code> OpenCL 3.0, IGC 32.0.101.9261.</p>
+</details>
+<details>
+  <summary><b>R01-A31</b> 불일치의 원인</summary>
+  <table>
+    <tr><th>사례</th><th>원인</th><th>근거</th><th><code>C01-E5</code>의 관찰과</th></tr>
+    <tr><td><code>f32-e5m2</code>, <code>bf16-e5m2</code></td><td>구현 결함</td><td><code>C01-E2</code> 불변 조건: NaN 입력은 실수 형식에서 NaN만 받는다. <code>e5m2</code>는 NaN이 있는 형식이다(<code>C01-E1</code>).</td><td>같음(0이나 -0)</td></tr>
+    <tr><td><code>f16-e5m2</code></td><td>구현 결함</td><td>위와 같다.</td><td>같음(무한대, 0이나 -0)</td></tr>
+    <tr><td><code>e5m2-bf16</code></td><td>구현 결함</td><td><code>C01-E2</code> 불변 조건: 무한대 입력은 같은 부호의 무한대, NaN 입력은 NaN만 받는다. <code>e5m2</code>의 지수 칸이 모두 1인 비트는 무한대나 NaN이다(<code>C01-E1</code>).</td><td>같음(65536 이상의 유한한 수)</td></tr>
+  </table>
+  <p>oneDNN의 데이터 형식 문서(<code>https://uxlfoundation.github.io/oneDNN/dev_guide_data_types.html</code>, 2026-12-25에 읽음)는 <code>f8_e5m2</code>를 OCP의 OFP8 표준 형식이라고 적는다. 그 쪽에는 NaN과 무한대를 어떻게 바꾸는지의 문장이 없다.</p>
+</details>
+<details>
+  <summary><b>R01-A33</b> 대조표 행의 oneDNN 몫</summary>
+  <table>
+    <tr><th>행</th><th>이 경로의 결과</th></tr>
+    <tr><td><code>F8_E4M3</code></td><td><code>e4m3</code>이 든 14사례, 불일치 0. ggml의 비트 뜻은 <code>C01-E1</code>과 같다(아래)</td></tr>
+    <tr><td><code>dnnl_f32</code></td><td><code>f32</code>가 든 18사례, 판정 입력에서 불일치 0. 결함 입력 <code>f32-e5m2</code> 456건 불일치</td></tr>
+    <tr><td><code>dnnl_f16</code></td><td>16사례, 불일치 0. 결함 입력 <code>f16-e5m2</code> 512건 불일치</td></tr>
+    <tr><td><code>dnnl_bf16</code></td><td>16사례, 불일치 0. 결함 입력 <code>bf16-e5m2</code> 64건, <code>e5m2-bf16</code> 8건 불일치</td></tr>
+    <tr><td><code>dnnl_f8_e5m2</code></td><td>14사례, 불일치 0. 결함 입력의 네 사례(1,040건)가 모두 이 형식이다</td></tr>
+    <tr><td><code>dnnl_f8_e4m3</code></td><td>14사례, 불일치 0</td></tr>
+    <tr><td><code>dnnl_s32</code>, <code>dnnl_s8</code>, <code>dnnl_u8</code></td><td>형식마다 14사례, 불일치 0</td></tr>
+    <tr><td><code>dnnl_s64</code></td><td><code>s64-s64</code> 1사례(<code>gpu:direct_copy</code>), 불일치 0</td></tr>
+    <tr><td><code>dnnl_rounding_mode_environment</code></td><td>속성 없이 실행한 <code>reorder</code> 57사례, 불일치 0. 실수 형식 사이 사례에서 방향을 가를 수 있는 원소는 <code>f32-e5m2</code> 1,061건과 <code>f32-e4m3</code> 527건을 빼고 모두 가까운 짝수로 나왔다(<code>R01-A35</code>의 표)</td></tr>
+    <tr><td><code>type_cast</code></td><td>그래프 <code>TypeCast</code> 4사례, 불일치 0</td></tr>
+    <tr><td><code>dnnl_f64</code></td><td>실행하지 못함. A770은 <code>f64</code> 계산을 지원하지 않고 oneDNN GPU는 <code>f64</code>를 같은 형식으로만 복사한다(<code>D01_11</code>의 전제)</td></tr>
+    <tr><td><code>dnnl_boolean</code></td><td>실행하지 못함. primitive로 메모리를 만들지 못하고 그래프 <code>TypeCast</code>로도 연산을 만들지 못한다(<code>D01_11</code>의 전제)</td></tr>
+  </table>
+  <p>ggml <code>F8_E4M3</code> 대조: <code>ggml-org/llama.cpp</code> 커밋 <code>38eff1303a14f3a2e8fd0f8a3258622b5d633299</code>의 <code>ggml/src/ggml-impl.h</code>를 웹에서 읽었다. <code>ggml_f8_e4m3_to_fp32</code>는 크기 비트가 모두 1인 것만 NaN으로 읽고, 지수 칸 0은 <code>M * 2^-9</code>, 그 밖은 <code>(1 + M / 8) * 2^(E - 7)</code>로 읽는다. <code>C01-E1</code>의 <code>float8E4M3</code>(치우침 7, 무한대 없음, 가장 큰 유한값 448)과 같다.</p>
+</details>
+<details>
+  <summary><b>R01-A35</b> 사례마다의 갈래와 건수(47사례)</summary>
+  <p>갈래는 관찰 프로그램 <code>observe-conversion R01-R11 … case</code>의 것이고, 둘째 칸은 결과를 둘 이상 받는 원소 수다. NaN 결과는 비트 값마다의 갈래를 합쳐 적었다. 넷째 칸은 좁히는 실수 변환에서 방향을 가를 수 있는 원소(<code>directions</code>)다.</p>
+  <table>
+    <tr><th>사례</th><th>원소</th><th>본 결과</th><th>반올림 방향</th></tr>
+    <tr><td><code>bf16-e4m3</code></td><td>130564</td><td><code>down</code> 64228, <code>away</code> 4804, NaN 비트 61532(2가지)</td><td>전부 가까운 짝수(69000)</td></tr>
+    <tr><td><code>bf16-e5m2</code></td><td>73228</td><td><code>down</code> 64264, <code>away</code> 8456, NaN 비트 508(4가지)</td><td>전부 가까운 짝수(72596)</td></tr>
+    <tr><td><code>bf16-f16</code></td><td>56316</td><td><code>down</code> 53760, <code>away</code> 2048, NaN 비트 508(128가지)</td><td>전부 가까운 짝수(55808)</td></tr>
+    <tr><td><code>bf16-f32</code></td><td>508</td><td>NaN 비트 508(254가지)</td><td></td></tr>
+    <tr><td><code>bf16-f32-graph</code></td><td>508</td><td>NaN 비트 508(254가지)</td><td></td></tr>
+    <tr><td><code>bf16-s32</code></td><td>68604</td><td><code>down</code> 66048, <code>away</code> 2048, <code>zero</code> 508</td><td></td></tr>
+    <tr><td><code>bf16-s8</code></td><td>68602</td><td><code>down</code> 66048, <code>away</code> 2046, <code>zero</code> 508</td><td></td></tr>
+    <tr><td><code>bf16-u8</code></td><td>34556</td><td><code>down</code> 33024, <code>away</code> 1024, <code>zero</code> 508</td><td></td></tr>
+    <tr><td><code>e4m3-bf16</code></td><td>4</td><td>NaN 비트 4(2가지)</td><td></td></tr>
+    <tr><td><code>e4m3-e5m2</code></td><td>240</td><td><code>down</code> 120, <code>away</code> 116, NaN 비트 4(1가지)</td><td>전부 가까운 짝수(236)</td></tr>
+    <tr><td><code>e4m3-f16</code></td><td>4</td><td>NaN 비트 4(1가지)</td><td></td></tr>
+    <tr><td><code>e4m3-f32</code></td><td>4</td><td>NaN 비트 4(1가지)</td><td></td></tr>
+    <tr><td><code>e4m3-s32</code></td><td>292</td><td><code>down</code> 224, <code>away</code> 64, <code>zero</code> 4</td><td></td></tr>
+    <tr><td><code>e4m3-s8</code></td><td>292</td><td><code>down</code> 224, <code>away</code> 64, <code>zero</code> 4</td><td></td></tr>
+    <tr><td><code>e4m3-u8</code></td><td>148</td><td><code>down</code> 112, <code>away</code> 32, <code>zero</code> 4</td><td></td></tr>
+    <tr><td><code>e5m2-e4m3</code></td><td>240</td><td><code>down</code> 88, <code>away</code> 24, NaN 비트 128(2가지)</td><td>전부 가까운 짝수(112)</td></tr>
+    <tr><td><code>e5m2-f16</code></td><td>12</td><td>NaN 비트 12(6가지)</td><td></td></tr>
+    <tr><td><code>e5m2-f32</code></td><td>12</td><td>NaN 비트 12(4가지)</td><td></td></tr>
+    <tr><td><code>e5m2-s32</code></td><td>268</td><td><code>down</code> 232, <code>away</code> 24, <code>zero</code> 12</td><td></td></tr>
+    <tr><td><code>e5m2-s8</code></td><td>268</td><td><code>down</code> 232, <code>away</code> 24, <code>zero</code> 12</td><td></td></tr>
+    <tr><td><code>e5m2-u8</code></td><td>140</td><td><code>down</code> 116, <code>away</code> 12, <code>zero</code> 12</td><td></td></tr>
+    <tr><td><code>f16-bf16</code></td><td>113660</td><td><code>down</code> 54784, <code>away</code> 54784, NaN 비트 4092(128가지)</td><td>전부 가까운 짝수(109568)</td></tr>
+    <tr><td><code>f16-e4m3</code></td><td>130564</td><td><code>down</code> 56836, <code>away</code> 40196, NaN 비트 33532(2가지)</td><td>전부 가까운 짝수(96776)</td></tr>
+    <tr><td><code>f16-e5m2</code></td><td>130572</td><td><code>down</code> 63240, <code>away</code> 63240, NaN 비트 4092(6가지)</td><td>전부 가까운 짝수(125460)</td></tr>
+    <tr><td><code>f16-f32</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-f32-graph</code></td><td>4092</td><td>NaN 비트 4092(1024가지)</td><td></td></tr>
+    <tr><td><code>f16-s32</code></td><td>102396</td><td><code>down</code> 75776, <code>away</code> 22528, <code>zero</code> 4092</td><td></td></tr>
+    <tr><td><code>f16-s8</code></td><td>93662</td><td><code>down</code> 71410, <code>away</code> 18160, <code>zero</code> 4092</td><td></td></tr>
+    <tr><td><code>f16-u8</code></td><td>50670</td><td><code>down</code> 36602, <code>away</code> 9976, <code>zero</code> 4092</td><td></td></tr>
+    <tr><td><code>f32-bf16</code></td><td>1573899</td><td><code>down</code> 783241, <code>away</code> 783533, NaN 비트 7125(128가지)</td><td>전부 가까운 짝수(1566700)</td></tr>
+    <tr><td><code>f32-bf16-graph</code></td><td>3574</td><td>NaN 비트 3574(128가지)</td><td></td></tr>
+    <tr><td><code>f32-e4m3</code></td><td>917012</td><td><code>down</code> 451013, <code>away</code> 35150, NaN 비트 430849(2가지)</td><td>485907 가운데 가까운 짝수 485380</td></tr>
+    <tr><td><code>f32-e5m2</code></td><td>1031897</td><td><code>down</code> 903052, <code>away</code> 121680, NaN 비트 7165(4가지)</td><td>1022944 가운데 가까운 짝수 1021883</td></tr>
+    <tr><td><code>f32-f16</code></td><td>3493578</td><td><code>down</code> 3035680, <code>away</code> 432251, NaN 비트 25647(1024가지)</td><td>전부 가까운 짝수(3467898)</td></tr>
+    <tr><td><code>f32-f16-graph</code></td><td>12772</td><td>NaN 비트 12772(1024가지)</td><td></td></tr>
+    <tr><td><code>f32-s32</code></td><td>549459</td><td><code>down</code> 480571, <code>away</code> 65580, <code>zero</code> 3308</td><td></td></tr>
+    <tr><td><code>f32-s8</code></td><td>468636</td><td><code>down</code> 440087, <code>away</code> 25232, <code>zero</code> 3317</td><td></td></tr>
+    <tr><td><code>f32-u8</code></td><td>238947</td><td><code>down</code> 221621, <code>away</code> 13974, <code>zero</code> 3352</td><td></td></tr>
+    <tr><td><code>s32-bf16</code></td><td>88719</td><td><code>down</code> 44486, <code>away</code> 44233</td><td></td></tr>
+    <tr><td><code>s32-e4m3</code></td><td>105799</td><td><code>down</code> 7817, <code>away</code> 7681, NaN 비트 90301(2가지)</td><td></td></tr>
+    <tr><td><code>s32-e5m2</code></td><td>48459</td><td><code>down</code> 24060, <code>away</code> 24399</td><td></td></tr>
+    <tr><td><code>s32-f16</code></td><td>16160</td><td><code>down</code> 8116, <code>away</code> 8044</td><td></td></tr>
+    <tr><td><code>s32-f32</code></td><td>24150</td><td><code>down</code> 12078, <code>away</code> 12072</td><td></td></tr>
+    <tr><td><code>s8-e4m3</code></td><td>352</td><td><code>down</code> 176, <code>away</code> 176</td><td></td></tr>
+    <tr><td><code>s8-e5m2</code></td><td>416</td><td><code>down</code> 208, <code>away</code> 208</td><td></td></tr>
+    <tr><td><code>u8-e4m3</code></td><td>416</td><td><code>down</code> 208, <code>away</code> 208</td><td></td></tr>
+    <tr><td><code>u8-e5m2</code></td><td>456</td><td><code>down</code> 228, <code>away</code> 228</td><td></td></tr>
+  </table>
+  <p>결과가 하나뿐인 14사례: <code>u8-s32</code>, <code>u8-s8</code>, <code>s64-s64</code>, <code>s8-u8</code>, <code>s8-f16</code>, <code>s8-bf16</code>, <code>s32-u8</code>, <code>u8-f16</code>, <code>e5m2-bf16</code>, <code>s32-s8</code>, <code>s8-f32</code>, <code>s8-s32</code>, <code>u8-bf16</code>, <code>u8-f32</code>.</p>
+</details>
+<details>
+  <summary>문서가 문장으로 정하지 않은 동작</summary>
+  <p>어댑터를 직접 호출해 보았다. 0줄 입력(<code>--count 0</code>)은 종료 0, 빈 출력, 실행 기록을 남긴다. 원소가 없는 텐서는 모양을 그대로 둔 빈 텐서를 낸다(<code>reorder</code>, 그래프, <code>s64-s64</code>). 0차원과 다차원 입력은 원소를 1차원으로 늘어놓아 실행하고 모양을 그대로 낸다(<code>C01-E3</code>의 <code>vector</code>). 원소가 없는·0차원·다차원 입력의 출력은 판정 프로그램이 모두 <code>mismatches=0</code>, 종료 0으로 읽었다. 어느 것도 <code>C00-E5</code>, <code>C00-I4</code>, <code>C01-I1</code>과 어긋나지 않는다.</p>
+  <p>SYCL 장치는 OpenCL 백엔드에서만 고른다. 태스크의 "확인한 환경"이 A770의 OpenCL 장치를 적었고 기록의 드라이버 버전이 Windows의 그래픽 드라이버와 같다. <code>buildOptions</code>는 늘 빈 글이다(어댑터가 커널 컴파일러에 설정을 넘기지 않는다). 알 수 없는 연산의 문구(<code>unknown operation; only convert is supported</code>)는 계약이 정하지 않으며 <code>C00-I4</code>의 "0이 아닌 코드와 표준 오류의 이유"를 지킨다.</p>
+</details>
+
+<h2>측정</h2>
+<table>
+  <tr><th>실행</th><th>걸린 시간</th><th>결과</th></tr>
+  <tr><td>검증 순서 전체(<code>R01-A14</code>의 1부터 결함 입력의 관찰까지, 어댑터 빌드 제외)</td><td>10분 22초</td><td>종료 0</td></tr>
+  <tr><td>입력 생성(도구 빌드 확인 포함)</td><td>25초</td><td>162,561,674바이트, 종료 0</td></tr>
+  <tr><td>어댑터 한 번</td><td>약 1초</td><td>81,590,044바이트, 종료 0</td></tr>
+  <tr><td>판정, 분류, 관찰(합)</td><td>9분 19초</td><td>모두 종료 0</td></tr>
+</table>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+  <li><code>R01-A25</code>~<code>A28</code>, <code>A30</code>, <code>A31</code>, <code>A33</code>, <code>A35</code>의 다른 경로와 다른 연산(<code>convert-stochastic</code>, <code>fpmath</code>) 몫. 뒤 태스크가 판정하고 전체 판정은 <code>T01_12</code>가 한다.</li>
+  <li>OFP8 규격 원문의 문장. 원인의 근거는 승인된 계약(<code>C01-E1</code>, <code>C01-E2</code>)과 oneDNN 문서의 형식 표기다.</li>
+</ul>
+
+<h2>환경과 남긴 것</h2>
+<details>
+  <summary>확인한 환경, 끝난 뒤의 상태</summary>
+  <ul>
+    <li>Windows, PowerShell 7, Lean 4.37.1, Mathlib v4.37.1(미리 빌드한 공유본), oneDNN 3.11.4, Intel oneAPI DPC++ 2026.1.1, Intel Arc A770 드라이버 32.0.101.9261.</li>
+    <li>어댑터는 <code>PATH</code>에 oneAPI의 <code>dnnl</code>, <code>compiler</code>, <code>tbb</code>의 <code>latest\bin</code>이 없으면 종료 -1073741515로 뜨지 않는다.</li>
+    <li>판정의 입력·출력 파일과 확인에 쓴 스크립트는 저장소 밖 세션 임시 폴더에 두었고 큰 파일은 지웠다. 저장소에는 git이 추적하지 않는 <code>.lake/</code>와 <code>adapters/onednn/build/</code>만 남았고 코드는 고치지 않았다.</li>
+  </ul>
+</details>
+
+<h2>앞 차수</h2>
+<ul>
+  <li>없음</li>
+</ul>
+
+</body>
+</html>
